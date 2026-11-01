@@ -1,6 +1,6 @@
 {
     "name": "@funxdata/template",
-    "version": "0.1.10",
+    "version": "0.1.11",
     "license": "MIT",
     "exports": {
       "./uiele":"./element/index.ts",

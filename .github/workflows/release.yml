@@ -47,6 +47,6 @@ jobs:
           fi
 
       - name: Publish to JSR
-        run: npx jsr publish
+        run: deno publish --allow-slow-types
         env:
           JSR_TOKEN: ${{ secrets.JSR_TOKEN }}

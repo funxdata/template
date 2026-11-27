@@ -57,31 +57,63 @@ export const templateStyleSheets = {
   ],
   /**
    * tpl-* 结构样式的线上产物：
-   * `deno task pack ./styles/template.css` 生成，按发布版本取实际文件名。
+   * `deno task pack ./styles/template.css` 生成，版本号中的 `.` 会替换为 `_`。
    */
   tplProduction: {
     entry: "styles/template.css",
-    output: "template_template_<version>.css",
+    output: "template_template_<version_with_underscores>.css",
   },
 };
+
+/** 生成 tpl-* 结构样式的产物文件名（版本号中的 `.` 用 `_` 替换）。 */
+export const templateProductionFileName = (version: string): string =>
+  `template_template_${version.replaceAll(".", "_")}.css`;
+
+/**
+ * 生成 tpl-* 结构样式的线上地址。
+ * 默认与 vango 产物放在同一 CDN 目录；发布路径不同可自行传入 base。
+ */
+export const templateProductionUrl = (
+  version: string,
+  base = "https://static.funxdata.com/release/css",
+): string => `${base.replace(/\/+$/, "")}/${templateProductionFileName(version)}`;
 
 export type BindStyleOptions = {
   /** true 注入本地源文件，false 注入 CDN；默认 true */
   local?: boolean;
   /** 追加的自定义样式表 */
   extra?: string[];
+  /** 线上 tpl-* 结构样式的完整地址（优先于 version） */
+  tplStylesheet?: string;
+  /** 线上版本号，用于按约定生成 tpl-* 地址 */
+  version?: string;
 };
 
 /**
  * 注入 template 所需样式，按 data-tpl-style 去重。
  * 在 template 入口（src/app.ts）调用一次即可。
+ *
+ * 线上模式（`{ local: false }`）需要提供 `tplStylesheet` 或 `version`，
+ * 否则 tpl-* 结构样式不会被注入（会输出警告，避免静默缺样式）。
  */
 export const bindTemplateStyles = (
   options: BindStyleOptions = {},
   doc: Document = document,
 ): void => {
+  const online = options.local === false;
+  const tplHref = options.tplStylesheet ??
+    (options.version ? templateProductionUrl(options.version) : undefined);
+
+  if (online && !tplHref) {
+    console.warn(
+      "[template] bindTemplateStyles({ local: false }) 未提供 tplStylesheet/version，" +
+        "tpl-* 结构样式不会被注入",
+    );
+  }
+
   const hrefs = [
-    ...(options.local === false ? templateStyleSheets.cdn : templateStyleSheets.local),
+    ...(online ? templateStyleSheets.cdn : templateStyleSheets.local),
+    ...(online && tplHref ? [tplHref] : []),
     ...(options.extra ?? []),
   ];
 

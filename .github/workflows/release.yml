@@ -2,6 +2,8 @@ name: Release (JSR)
 
 on:
   push:
+    branches:
+      - main
     tags:
       - "v*"
   workflow_dispatch:
@@ -52,7 +54,23 @@ jobs:
       - name: Lint
         run: deno lint
 
+      - name: Check if version is already published
+        id: published
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./deno.json').version")
+          code=$(curl -s -o /dev/null -w "%{http_code}" "https://jsr.io/@funxdata/template/${version}_meta.json" || true)
+          if [ "$code" = "200" ]; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "版本 ${version} 已发布，跳过 JSR 发布"
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+            echo "版本 ${version} 未发布，准备发布"
+          fi
+
       - name: Publish to JSR
+        if: steps.published.outputs.published == 'false'
         run: deno publish --allow-slow-types
         env:
           JSR_TOKEN: ${{ secrets.JSR_TOKEN }}

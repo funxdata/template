@@ -1,7 +1,12 @@
 ### @funxdata/template
 
-基于 Deno + `@funxdata/pages` 的模板库：把页面结构做成可组合的 EJS 风格模板，
-与 `stylesheet` 的主题、控件样式绑定使用。
+基于 Deno + `@funxdata/pages` 的前端结构模板库：把页面结构做成可组合的 EJS 风格模板，
+为业务项目提供页面骨架、组件模板与类型规范。
+
+- 本库只提供结构、组件与类型契约，不维护 CSS。
+- 所有样式统一由 [`funxdata/stylesheet`](https://github.com/funxdata/stylesheet) 提供；
+  样式问题请提交到该仓库的 issues。
+- `src/` 是演示与验证入口，相当于项目中的测试文件，不发布。
 
 #### 安装
 
@@ -12,11 +17,13 @@ deno add jsr:@funxdata/template
 ```json
 {
   "imports": {
-    "@funxdata/template/uicomps": "jsr:@funxdata/template@^0.1.10/uicomps",
-    "@funxdata/template/uitpl": "jsr:@funxdata/template@^0.1.10/uitpl",
-    "@funxdata/template/uistyles": "jsr:@funxdata/template@^0.1.10/uistyles",
-    "@funxdata/template/uiele": "jsr:@funxdata/template@^0.1.10/uiele",
-    "@funxdata/template/uipagetypes": "jsr:@funxdata/template@^0.1.10/uipagetypes"
+    "@funxdata/template/uicomps": "jsr:@funxdata/template@^0.1.14/uicomps",
+    "@funxdata/template/uitpl": "jsr:@funxdata/template@^0.1.14/uitpl",
+    "@funxdata/template/uiele": "jsr:@funxdata/template@^0.1.14/uiele",
+    "@funxdata/template/uicompstypes": "jsr:@funxdata/template@^0.1.14/uicompstypes",
+    "@funxdata/template/uipagetypes": "jsr:@funxdata/template@^0.1.14/uipagetypes",
+    "@funxdata/template/uitpltypes": "jsr:@funxdata/template@^0.1.14/uitpltypes",
+    "@funxdata/template/uieletypes": "jsr:@funxdata/template@^0.1.14/uieletypes"
   }
 }
 ```
@@ -41,7 +48,8 @@ deno add jsr:@funxdata/template
 - 表单：`tpl_search`、`tpl_input`、`tpl_form_row`、`tpl_upload_row`
 - 布局：`tpl_shell`（三栏壳）、`tpl_thread`（会话区）、`tpl_thread_message`
 - 对话框：`tpl_dialog_alert`、`tpl_dialog_confirm`、`tpl_dialog_form`，以及 `openDialog()`
-- 原有：`message`、`DxDate`、`formatfileSize`、`pagination`、`select_option`、`DialogBox`、`DialogPreview`
+- 原有：`message`、`DxDate`、`formatfileSize`、`pagination`、`select_option`、`loading_tpl`、`DialogBox`、`DialogPreview`
+- 元素：`Link`、`button_tpl`
 
 #### 快速开始
 
@@ -49,9 +57,6 @@ deno add jsr:@funxdata/template
 import type { Tpl } from "@funxdata/pages/tplstype";
 import { app_tpl } from "@funxdata/template/uitpl";
 import { registerTemplates } from "./templates.ts"; // 见 src/templates.ts
-import { bindTemplateStyles } from "@funxdata/template/uistyles";
-
-bindTemplateStyles(); // 本地注入 ./styles/template.css；线上传 { local: false }
 
 const tpl = (globalThis as any).TplToHtml as Tpl;
 registerTemplates(tpl);
@@ -77,15 +82,19 @@ document.getElementById("app")!.innerHTML = html;
 - `<%~ %>` 原始输出（用于 svg、已消毒的 HTML）
 - `<%~ include("模板名", data) %>` 组合模板
 
-#### 与 styles 的绑定
+#### 样式来源
 
-- `comps/*` 只写结构，使用 `tpl-*`（页面骨架）和 `vg-*`（控件）。
-- 所有颜色来自 `stylesheet/styles/light/color.css` 的 token，`tpl-*` 的实现位于
-  [`styles/template.css`](./styles/template.css)。
-- `vg-*` 控件来自 vango 的 `css-manage<version>.css`，图标来自 `icons.css`。
-- 完整映射表见 [`docs/style-binding.md`](./docs/style-binding.md)。
-- 页面说明见 [`docs/pages.md`](./docs/pages.md)，组件说明见 [`docs/components.md`](./docs/components.md)，
-  布局体系与「无动画」约定见 [`docs/layout.md`](./docs/layout.md)。
+本库不包含 `styles/` 目录，也不提供 `bindTemplateStyles()`。
+`tpl-*` 结构类、`vg-*` 控件类、颜色/尺寸 token 与图标统一由
+[`funxdata/stylesheet`](https://github.com/funxdata/stylesheet) 维护：
+
+- 业务项目直接引用 stylesheet 的发布产物（如 `css-manage<version>.css`、`icons.css`）。
+- 模板只输出 class，不写颜色值、不写内联样式。
+- 发现样式问题（缺失类、token、间距、响应式等）请到
+  [`funxdata/stylesheet/issues`](https://github.com/funxdata/stylesheet/issues) 提交，
+  不在本库修改 CSS。
+- class 契约见 [`docs/style-binding.md`](./docs/style-binding.md)，
+  布局约定见 [`docs/layout.md`](./docs/layout.md)。
 
 #### 目录
 
@@ -93,10 +102,9 @@ document.getElementById("app")!.innerHTML = html;
 comps/        组件模板（page/nav/card/form/dialog/…）
 template/     页面模板（app/material/project/workspace/setting/chat）
 element/      基础元素模板
-styles/       样式绑定声明与注入函数
 types/        页面与组件类型
-src/          本地演示入口（不发布）
-docs/         class 映射与使用说明
+src/          演示与验证入口（相当于测试文件，不发布）
+docs/         规范与使用说明
 ```
 
 #### 本地演示
@@ -107,5 +115,13 @@ deno task view
 
 演示入口 `src/app.ts` 通过 hash 切换页面：`#material`、`#project`、`#workspace`、`#setting`、`#docs`。
 示例数据在 `src/demo.ts`，模板注册表在 `src/templates.ts`。
-`bindTemplateStyles()` 会注入 `./styles/template.css`；主题 token 由 `index.html` 的
-`css-manage` 与内联兜底变量提供，正式项目应以 `stylesheet` 的 token 为准。
+`index.html` 直接引用 stylesheet 的发布产物，仓库内不维护样式；`src/` 只用于人工验证
+模板结构与交互，不进入 JSR 发布包。
+
+#### 规范文档
+
+- [`docs/standards.md`](./docs/standards.md)：项目定位、目录职责与开发规范
+- [`docs/pages.md`](./docs/pages.md)：页面模板与数据契约
+- [`docs/components.md`](./docs/components.md)：组件模板与 include/事件约定
+- [`docs/layout.md`](./docs/layout.md)：布局体系与无动画约定
+- [`docs/style-binding.md`](./docs/style-binding.md)：样式来源与 class 契约

@@ -1,10 +1,7 @@
 import type {
-  EmptyState,
   PageAction,
   PageBase,
-  PaginationInfo,
   ProjectCardItem,
-  SearchConfig,
 } from "@/types/page.ts";
 
 /**
@@ -15,9 +12,6 @@ export type ProjectPageData = PageBase & {
   items?: ProjectCardItem[];
   addCard?: { key: string; title: string; icon?: string };
   filters?: PageAction[];
-  pagination?: PaginationInfo;
-  search?: SearchConfig;
-  empty?: EmptyState;
 };
 
 export const project_tpl: string = `

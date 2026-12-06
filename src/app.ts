@@ -1,12 +1,8 @@
 import type { Tpl } from "@funxdata/pages/tplstype";
 
-import { bindTemplateStyles } from "@/styles/index.ts";
 import { app_tpl } from "@/template/app/index.ts";
 import { aside, pageMap, pages } from "./demo.ts";
 import { registerTemplates } from "./templates.ts";
-
-// 注入 template 需要的样式（默认指向 stylesheet 仓库内的源文件）
-bindTemplateStyles();
 
 // deno-lint-ignore no-explicit-any
 const TplToHtml = (globalThis as any)["TplToHtml"] as Tpl;
@@ -61,12 +57,12 @@ if (!TplToHtml) {
     document.addEventListener("click", (event) => {
       if ((event.target as HTMLElement).closest(".vg-dropdowns")) return;
       document
-        .querySelectorAll(".vg-dropdowns-content.hide")
-        .forEach((el) => el.classList.remove("hide"));
+        .querySelectorAll(".vg-dropdowns-content:not(.hide)")
+        .forEach((el) => el.classList.add("hide"));
     });
   };
 
   void render();
   bindEvents();
-  window.addEventListener("hashchange", () => void render());
+  globalThis.addEventListener("hashchange", () => void render());
 }

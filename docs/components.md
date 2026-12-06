@@ -132,5 +132,6 @@ app.addEventListener("click", (event) => {
 新增组件时：
 
 1. 先看现有 `tpl-*` 类能否复用；
-2. 需要新类时同时更新 `styles/template.css` 与 `docs/style-binding.md`；
+2. 需要新类时，到 [`funxdata/stylesheet`](https://github.com/funxdata/stylesheet) 提 issue/PR，
+   并同步 `docs/style-binding.md` 的 class 映射；
 3. 不引入 transition / animation。

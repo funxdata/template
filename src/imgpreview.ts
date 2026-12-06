@@ -1,9 +1,4 @@
-import { select_option } from "@/comps/select/index.ts";
-import { selecttpltype } from "@/comps/select/types.ts";
-import { DialogPreview } from "@/comps/dialog/index.ts"
-import { Tpl } from "@funxdata/pages/tplstype";
-
-// deno-lint-ignore no-explicit-any
+// 预览演示入口（保留供本地调试）
 // const TplToHtml = (globalThis as any)["TplToHtml"] as Tpl;
 // const data:selecttpltype = {
 //     option_uid:"", 

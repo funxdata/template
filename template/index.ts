@@ -22,3 +22,4 @@ export type { ProjectPageData } from "./project/index.ts";
 export type { WorkspacePageData } from "./workspace/index.ts";
 export type { SettingPageData } from "./setting/index.ts";
 export type { DocsPageData, DocItem, DocSection } from "./docs/index.ts";
+export type { ChatPageData } from "./chat/types.ts";

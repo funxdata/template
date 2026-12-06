@@ -1,10 +1,7 @@
 import type {
-  EmptyState,
   MediaCardItem,
   PageAction,
   PageBase,
-  PaginationInfo,
-  SearchConfig,
   TabItem,
 } from "@/types/page.ts";
 
@@ -19,9 +16,6 @@ export type MaterialPageData = PageBase & {
   items?: MediaCardItem[];
   /** 工具条左侧额外筛选 */
   filters?: PageAction[];
-  pagination?: PaginationInfo;
-  search?: SearchConfig;
-  empty?: EmptyState;
 };
 
 export const material_tpl: string = `

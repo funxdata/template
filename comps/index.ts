@@ -3,6 +3,7 @@ import { formatfileSize } from "./formate/size.ts";
 import { DxDate } from "./formate/date.ts";
 import { pagination } from "./pagination/index.ts";
 import { select_option } from "./select/index.ts";
+import { loading_tpl } from "./loading/index.ts";
 import { DialogBox, DialogPreview, openDialog } from "./dialog/index.ts";
 
 // 页面骨架
@@ -50,6 +51,7 @@ export {
   DxDate,
   pagination,
   select_option,
+  loading_tpl,
   DialogBox,
   DialogPreview,
   openDialog,

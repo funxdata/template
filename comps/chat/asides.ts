@@ -5,10 +5,10 @@ export const aside_header = `
                 <div class="mr-6 row align-left w-auto">
                     <img width="28" src="https://book.funxdata.com/public/img/webmanage/logo-sm.png" alt="logo">
                 </div>
-            </a>
             <button class="vg-aside-chatgpt-header-right row align-center justify-center h-36 w-36 ml-4 border-radius-lg">
                 <i class="vg-icon ic-list font-size-18"></i>
             </button>
+            </div>
         </div>
         <ul class="flex flex-col mt-4 space-y-1 px-2">
             <li>
@@ -34,7 +34,7 @@ export const aside_header = `
 `
 export const aside_body = `
     <div class="vg-aside-chatgpt-body row rowcolumn flex1 overflow-y">
-        <div class="pcol-8 mt2 mb-8 h-auto">
+        <div class="pcol-8 mt-2 mb-8 h-auto">
             <div class="row align-center">
                 <div class="row align-center justify-center prow-8 pl-12 w-auto">
                     <i class="vg-icon ic-search font-size-16"></i>

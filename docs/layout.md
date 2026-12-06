@@ -21,7 +21,7 @@
 
 ## 2. 尺寸变量
 
-定义在 `template/styles/template.css` 的 `:root`：
+以下变量由 [`funxdata/stylesheet`](https://github.com/funxdata/stylesheet) 的 `tpl-*` 样式提供，本库只使用变量名：
 
 | 变量 | 值 | 对应来源 |
 | --- | --- | --- |
@@ -36,8 +36,8 @@
 | `--tpl-radius-sm` / `--tpl-radius` / `--tpl-radius-lg` | `0.375 / 0.5 / 0.75rem` | `rounded-md / lg / xl` |
 | `--tpl-card-min` | `11.25rem` | 卡片网格最小宽度 |
 
-颜色变量（`--primary`、`--neutral`、`--surface` 等）不在这里定义，来自
-`stylesheet/styles/light/color.css`。
+颜色变量（`--primary`、`--neutral`、`--surface` 等）由
+[`funxdata/stylesheet`](https://github.com/funxdata/stylesheet) 提供。
 
 ---
 
@@ -116,13 +116,13 @@
 | `max-width: 1024px` | 隐藏 `tpl-shell-panel` |
 | `max-width: 768px` | 侧栏收窄到 `--tpl-aside-collapsed`；页头/工具条/内容区左右 12px；卡片网格最小 140px；消息区与输入区左右 12px |
 
-断点值取自 Tailwind 默认的 `lg` 与 `md`，不额外引入容器查询。
+断点值取自 Tailwind 默认的 `lg` 与 `md`，不额外引入容器查询。具体的媒体查询实现由 stylesheet 维护。
 
 ---
 
 ## 6. 无动画约定
 
-template 的布局样式**不包含**：
+template 的布局**约定**不包含：
 
 - `transition` / `animation` / `@keyframes`
 - `transform` 位移或缩放（包括 hover 抬升、`active:scale`）
@@ -131,7 +131,7 @@ template 的布局样式**不包含**：
 允许的交互反馈只有静态状态切换：颜色、边框、背景、阴影、`opacity` 的即时变化。
 需要动效时由业务方在自己的样式里加，不进入 template 基线。
 
-`message` / `chat-message` 的提示条也已改为直接插入、到期移除，不再做淡入淡出。
+`message` 的提示条也已改为直接插入、到期移除，不再做淡入淡出。
 
 ---
 

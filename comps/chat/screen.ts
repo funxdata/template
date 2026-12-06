@@ -9,11 +9,12 @@ export const screen_header = `
                 <div class="vg-dropdowns-modules dropdowns-inline dropdowns-width-lg mr-8" fxtag="userModel">
                     <div class="vg-dropdowns-title">
                         <div class="hover-bg h-36 pcol-12 prow-6 row align-center font-size-14 border-radius-lg">
-                        <p class="mr-4 flex1 text-overflow font-weight-xl">YFHJKSHKJ</p>
-                        <i class="vg-icon ic-down ml-8"></i>
+                            <p class="mr-4 flex1 text-overflow font-weight-xl">YFHJKSHKJ</p>
+                            <i class="vg-icon ic-down ml-8"></i>
+                        </div>
                     </div>
+                    <ul class="vg-dropdowns-content hide" fxtag="select_content"></ul>
                 </div>
-                <ul class="vg-dropdowns-content hide" fxtag="select_content"></ul>
             </div>
         </div>
     </div>
@@ -32,9 +33,8 @@ export const screen_header = `
                     <i class="vg-icon ic-setting-horizontal font-size-20"></i>
                 </a>
             </div>
-            <ul class="vg-dropdowns-content hide"></ul>    
+            <ul class="vg-dropdowns-content hide"></ul>
         </div>
-    </div>
     </div>
 </div>
 `;

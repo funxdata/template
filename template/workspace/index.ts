@@ -1,8 +1,6 @@
 import type {
   BreadcrumbItem,
   DesignFileItem,
-  EmptyState,
-  PageAction,
   PageBase,
   TabItem,
 } from "@/types/page.ts";
@@ -18,8 +16,6 @@ export type WorkspacePageData = PageBase & {
   activeTab?: string;
   breadcrumbs?: BreadcrumbItem[];
   files?: DesignFileItem[];
-  actions?: PageAction[];
-  empty?: EmptyState;
 };
 
 export const workspace_tpl: string = `

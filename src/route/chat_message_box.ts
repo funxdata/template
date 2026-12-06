@@ -4,7 +4,7 @@ export const chat_message_box = (root:HTMLElement)=>{
     // let app = document
     root.innerHTML = chat_message_box_html;
     const chat_input = root.querySelector(".chat-message-box-input textarea") as HTMLTextAreaElement;
-    chat_input.addEventListener("input", (event:any) => {
+    chat_input.addEventListener("input", (event: Event) => {
       const textarea = event.target as HTMLTextAreaElement;
       check_autoResize(textarea);
       checkLength(textarea)

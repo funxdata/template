@@ -163,7 +163,7 @@ document.getElementById("app")!.innerHTML = html;
 3. 在 `template/index.ts` 导出模板与类型。
 4. 在 `src/templates.ts` 的 `templates` 注册表加一项。
 5. 在 `src/demo.ts` 的 `pages` / `pageMap` 加演示数据（仅 demo 需要）。
-6. 在 `docs/style-binding.md` 补页面结构映射。
+6. 在 `docs/style-binding.md` 补 class 映射；需要新样式时到 `funxdata/stylesheet` 提 issue/PR。
 
 约束：
 

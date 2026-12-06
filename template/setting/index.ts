@@ -1,5 +1,4 @@
 import type {
-  EmptyState,
   PageBase,
   SettingItem,
   TabItem,
@@ -21,7 +20,6 @@ export type SettingPageData = PageBase & {
     extra?: string;
     items: SettingItem[];
   }>;
-  empty?: EmptyState;
 };
 
 export const setting_tpl: string = `

@@ -1,10 +1,7 @@
 import type { dialogtpl, Callback, DialogBox as DialogBoxType } from "./type.ts";
 import { dialog } from "./tpl.ts";
-import type { Tpl } from "@funxdata/pages/tplstype";
-import { message } from "../message/index.ts"
-
-// deno-lint-ignore no-explicit-any
-const TplToHtml = (globalThis as any)["TplToHtml"] as Tpl;
+import { message } from "../message/index.ts";
+import { getTpl } from "../utils/tpl.ts";
 
 export const DialogBox: DialogBoxType = async (
   node: HTMLElement,
@@ -13,7 +10,7 @@ export const DialogBox: DialogBoxType = async (
   change_cb: Callback | null
 ) => {
   try {
-    node.innerHTML = await TplToHtml.renderString(dialog, cfg_data);
+    node.innerHTML = await getTpl().renderString(dialog, cfg_data);
 
     const input = node.querySelector<HTMLInputElement>("input");
     const cancel_btn = node.querySelector<HTMLButtonElement>("#cancel");

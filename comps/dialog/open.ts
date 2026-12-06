@@ -1,8 +1,5 @@
-import type { Tpl } from "@funxdata/pages/tplstype";
 import { tpl_dialog_alert, tpl_dialog_confirm, tpl_dialog_form } from "./extra.ts";
-
-// deno-lint-ignore no-explicit-any
-const TplToHtml = (globalThis as any)["TplToHtml"] as Tpl;
+import { getTpl } from "../utils/tpl.ts";
 
 export type DialogField = {
   name: string;
@@ -61,7 +58,7 @@ export const openDialog = async (
     ? tpl_dialog_alert
     : tpl_dialog_confirm;
 
-  node.innerHTML = await TplToHtml.renderString(template, {
+  node.innerHTML = await getTpl().renderString(template, {
     ...options,
     fields: options.fields ?? [],
   });

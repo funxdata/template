@@ -9,7 +9,7 @@ export const dialog =`
             </div>
         </div>
         <div class="vg-dialog-footer">
-            <button class="vg-btn btn-type-brand" id="sure" disable>确定</button>
+            <button class="vg-btn btn-type-brand" id="sure" disabled>确定</button>
             <button class="vg-btn" id="cancel">取消</button>
         </div>
     </div>

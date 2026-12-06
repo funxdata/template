@@ -1,34 +1,49 @@
-# template × styles 绑定说明
+# 样式来源与 class 契约
 
-本文件回答两个问题：
+本文件说明 template 使用的 class 由哪里提供，以及页面结构与组件模板的对应关系。
 
-1. template 里的类名分别由哪份样式负责？
-2. project 中用到的页面结构，在 template 的哪个位置？
+本库不维护 CSS，也不提供样式注入函数。所有样式统一由
+[`funxdata/stylesheet`](https://github.com/funxdata/stylesheet) 提供。
 
 ---
 
-## 1. 绑定原则
+## 1. 样式来源
 
-| 层 | 前缀 | 来源 | 说明 |
-| --- | --- | --- | --- |
-| 主题 token | `--primary` 等 | `stylesheet/styles/light/color.css` | light/dark 共用变量名，只覆盖值 |
-| 字号 token | `--font-size-*` | `stylesheet/styles/light/fonts.css` | 标题与正文比例 |
-| 页面骨架 | `tpl-*` | `template/styles/template.css` | 壳、页头、工具条、网格、设置列表、空状态 |
-| 控件 | `vg-*`、`btn-*` | vango 发布产物（`css-manage<version>.css`） | 按钮、对话框、下拉、分页、图标 |
-| 原子类 | `row`、`rowcolumn`、`flex1`、`prow-*`、`pcol-*` | 同上 | 老页面沿用，新页面优先用 `tpl-*` + flex |
-| 图标 | `vg-icon ic-*` | `font<date>/icons.css` | 按约定不主动更新 |
+| 层 | 前缀 | 来源 |
+| --- | --- | --- |
+| 主题 token | `--primary` 等 | `funxdata/stylesheet` |
+| 字号 token | `--font-size-*` | `funxdata/stylesheet` |
+| 页面骨架 | `tpl-*` | `funxdata/stylesheet` |
+| 控件 | `vg-*`、`btn-*` | `funxdata/stylesheet` 的控件产物 |
+| 原子类 | `row`、`rowcolumn`、`flex1`、`prow-*`、`pcol-*` | 同上 |
+| 图标 | `vg-icon ic-*` | `funxdata/stylesheet` 的 icons 产物 |
 
 约束：
 
-- **template 的结构样式不写颜色值**，所有颜色引用 styles 的 token。
-- **styles 不写页面结构**，`tpl-*` 只做布局，不出现业务类名。
-- 新增 `tpl-*` 类必须同时更新 `template/styles/template.css` 与本文件的映射表。
+- **template 只输出 class**，不写颜色值、不写内联样式。
+- **本库不新增 `styles/` 目录**，也不提供 `bindTemplateStyles()`。
+- 新增或调整 `tpl-*` 类时，到 stylesheet 仓库提交 issue/PR，并同步本文件的 class 映射。
 - **不引入动画**：template 基线不使用 transition / animation / transform 位移，
   详见 [`layout.md`](./layout.md)。
 
 ---
 
-## 2. 页面结构与 project 的对应关系
+## 2. 样式引用
+
+业务项目直接引用 stylesheet 的发布产物：
+
+```html
+<link rel="stylesheet" href=".../css-manage<version>.css">
+<link rel="stylesheet" href=".../font<date>/icons.css">
+```
+
+`tpl-*` 结构样式随 stylesheet 一起发布。发现缺失类、token、间距或响应式问题时，
+请到 [funxdata/stylesheet/issues](https://github.com/funxdata/stylesheet/issues) 提交，
+不在本库修改 CSS。
+
+---
+
+## 3. 页面结构与 project 的对应关系
 
 | template 文件 | 对应 project 页面 | 复用的结构 |
 | --- | --- | --- |
@@ -60,29 +75,7 @@
 | `comps/layout/tpl.ts` | `tpl_shell` / `tpl_thread` / `tpl_thread_message` | `tpl-shell*`、`tpl-thread*` |
 | `comps/dialog/extra.ts` | `tpl_dialog_alert` / `tpl_dialog_confirm` / `tpl_dialog_form` | `vg-dialog-*` |
 
-> `vg-*` 的实现在历史仓库 `history_ui/vango-ui/styles/module/`，
-> 发布产物是 `css-manage<version>.css`；template 只消费，不复制。
-
----
-
-## 3. 样式加载
-
-`styles/index.ts` 提供两套地址：
-
-```ts
-import { bindTemplateStyles, templateStyleSources } from "@funxdata/template/uistyles";
-
-// 本地开发：注入 template 自带的 ./styles/template.css
-bindTemplateStyles();
-
-// 线上：注入版本化 CDN（与 project/* 一致）
-bindTemplateStyles({ local: false });
-```
-
-`templateStyleSources` 是机器可读的映射表，可用于：
-- 发布前检查 template 用到的类是否有来源；
-- 生成文档；
-- 排查「样式没生效」时确认加载的是哪一份。
+> `tpl-*`、`vg-*` 与图标都由 `funxdata/stylesheet` 统一发布；template 只消费 class，不复制 CSS。
 
 ---
 
@@ -93,17 +86,18 @@ bindTemplateStyles({ local: false });
 ```json
 {
   "imports": {
-    "@funxdata/template": "jsr:@funxdata/template@^0.1.10",
-    "@funxdata/template/uistyles": "jsr:@funxdata/template@^0.1.10/uistyles"
+    "@funxdata/template": "jsr:@funxdata/template@^0.1.14",
+    "@funxdata/template/uicomps": "jsr:@funxdata/template@^0.1.14/uicomps",
+    "@funxdata/template/uitpl": "jsr:@funxdata/template@^0.1.14/uitpl"
   }
 }
 ```
 
-2. 入口调用 `bindTemplateStyles()`（或直接引 CDN 的 `css-manage`）。
+2. 从 `funxdata/stylesheet` 引用发布产物（`css-manage<version>.css`、`icons.css`）。
 3. 注册模板：
 
 ```ts
-import { registerTemplates } from "@funxdata/template/uicomps"; // 或者业务侧维护注册表
+import { registerTemplates } from "./templates.ts"; // 或者业务侧维护注册表
 ```
 
 4. 用 `app_tpl` 渲染应用壳，`pageData` 按 `types/page.ts` 的字段组织。
@@ -115,10 +109,8 @@ import { registerTemplates } from "@funxdata/template/uicomps"; // 或者业务�
 
 | 发布物 | 版本来源 | 更新要求 |
 | --- | --- | --- |
-| `template_template_<version>.css` | `template` 的 `deno task pack ./styles/template.css` | 改了 `styles/template.css` 后必须重新打包上传 |
-| `css-manage<version>.css` | `history_ui/vango-ui` 的 less 构建 | 控件层，template 不改它 |
-| `font<date>/icons.css` | `stylesheet/icons` | 默认不动 |
-| `@funxdata/template` | `template/deno.json` | 新增模板/类时升 minor |
+| `@funxdata/template` | `template/deno.json` | 新增模板/导出时升 minor |
+| `funxdata/stylesheet` | stylesheet 仓库 | 样式变更在 stylesheet 仓库提交并发布 |
 
-线上加载顺序建议：`css-manage<version>.css` → `template_template_<version>.css` → `icons.css`，
+线上加载顺序建议：`css-manage<version>.css` → stylesheet 的 `tpl-*` 产物 → `icons.css`，
 保证 `tpl-*` 结构样式在控件层之后加载、可以覆盖默认间距。

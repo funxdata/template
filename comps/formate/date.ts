@@ -59,7 +59,7 @@ export class DxDate {
     }
 
     // 评论时间显示逻辑
-    commnet_time(): string {
+    comment_time(): string {
         if (this.is_same("day")) {
             return this.format("HH:mm");
         } else if (this.is_same("year")) {
@@ -67,6 +67,11 @@ export class DxDate {
         } else {
             return this.format("YYYY-MM-DD HH:mm");
         }
+    }
+
+    /** @deprecated 使用 comment_time() */
+    commnet_time(): string {
+        return this.comment_time();
     }
 }
 

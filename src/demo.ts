@@ -127,7 +127,7 @@ const docsPage: DocsPageData = {
     {
       key: "pages",
       title: "页面模板",
-      extra: "template/template/*",
+      extra: "template/*",
       items: [
         { name: "app_tpl", desc: "左侧图标栏 + 主内容壳，对应 init_ui 的应用结构", path: "template/app/index.ts" },
         { name: "material_tpl", desc: "素材管理：页头、搜索、类型标签、卡片网格、分页", path: "template/material/index.ts" },
@@ -154,13 +154,15 @@ const docsPage: DocsPageData = {
     {
       key: "styles",
       title: "布局与样式",
-      extra: "styles/template.css",
+      extra: "funxdata/stylesheet",
       items: [
-        { name: "尺寸 token", desc: "--tpl-aside-width、--tpl-thread-width、--tpl-gap、--tpl-radius 等，比例参考 Tailwind spacing", path: "styles/template.css" },
-        { name: "颜色 token", desc: "--primary、--neutral、--surface 等，来自 stylesheet", path: "stylesheet/styles/light/color.css" },
-        { name: "控件类", desc: "vg-*、btn-*、vg-icon 来自 vango 的 css-manage 产物", path: "docs/style-binding.md" },
+        { name: "样式来源", desc: "本库不维护 CSS；tpl-*、vg-*、token 与图标统一由 funxdata/stylesheet 提供", path: "https://github.com/funxdata/stylesheet" },
+        { name: "尺寸 token", desc: "--tpl-aside-width、--tpl-thread-width、--tpl-gap、--tpl-radius 等，比例参考 Tailwind spacing", path: "https://github.com/funxdata/stylesheet" },
+        { name: "颜色 token", desc: "--primary、--neutral、--surface 等，来自 stylesheet", path: "https://github.com/funxdata/stylesheet" },
+        { name: "控件类", desc: "vg-*、btn-*、vg-icon 来自 stylesheet 的控件产物", path: "docs/style-binding.md" },
         { name: "无动画约定", desc: "不使用 transition / animation / translate 入场；只做静态布局与 hover 状态", path: "docs/layout.md" },
-        { name: "响应式", desc: "1024px 隐藏右栏，768px 收窄侧栏与网格间距", path: "styles/template.css" },
+        { name: "样式问题", desc: "缺失类、token、间距或响应式问题请提交到 funxdata/stylesheet/issues", path: "https://github.com/funxdata/stylesheet/issues" },
+        { name: "响应式", desc: "1024px 隐藏右栏，768px 收窄侧栏与网格间距", path: "https://github.com/funxdata/stylesheet" },
       ],
     },
     {
@@ -170,7 +172,8 @@ const docsPage: DocsPageData = {
         { name: "1. 注册模板", desc: "registerTemplates(tpl) 同时写入同步/异步缓存，include 才能生效", path: "src/templates.ts" },
         { name: "2. 渲染页面", desc: "app_tpl + { aside, page: 'material_tpl', pageData }", path: "src/app.ts" },
         { name: "3. 绑定事件", desc: "模板只输出 data-action，交互统一走事件委托", path: "src/app.ts" },
-        { name: "4. 注入样式", desc: "bindTemplateStyles() 本地注入 ./styles/template.css，线上传 { local: false }", path: "styles/index.ts" },
+        { name: "4. 引用样式", desc: "从 funxdata/stylesheet 引用发布产物；本库不注入、不维护 CSS", path: "https://github.com/funxdata/stylesheet" },
+        { name: "5. 本地验证", desc: "src/ 是演示与验证入口，相当于测试文件，不发布", path: "src/app.ts" },
       ],
     },
   ],

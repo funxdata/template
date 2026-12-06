@@ -122,8 +122,29 @@ const settingPage: SettingPageData = {
 
 const docsPage: DocsPageData = {
   title: "模板文档",
-  subtitle: "页面模板、组件与样式约定速查",
+  subtitle: "三层结构、页面模板、组件与样式约定速查",
   sections: [
+    {
+      key: "layers",
+      title: "三层结构",
+      extra: "element → comps → template",
+      items: [
+        { name: "element", desc: "最小元素：button、icon、link、slider 等，单一语义、不可再拆", path: "docs/architecture.md" },
+        { name: "comps", desc: "组合组件：chat-input、nav、card 等，由 element 和其他 comps 组合", path: "docs/architecture.md" },
+        { name: "template", desc: "页面模板：docs_tpl、material_tpl 等，负责整页布局与数据契约", path: "docs/architecture.md" },
+        { name: "依赖方向", desc: "element ← comps ← template；禁止反向依赖和跨层复制 HTML", path: "docs/architecture.md" },
+      ],
+    },
+    {
+      key: "element",
+      title: "最小元素（element）",
+      extra: "element/*",
+      items: [
+        { name: "Link", desc: "链接元素模板", path: "element/link/index.ts" },
+        { name: "button_tpl", desc: "按钮元素模板", path: "element/link/button.ts" },
+        { name: "slider / icon / input", desc: "按同一约定补充到 element/<name>/", path: "docs/architecture.md" },
+      ],
+    },
     {
       key: "pages",
       title: "页面模板",
@@ -134,7 +155,7 @@ const docsPage: DocsPageData = {
         { name: "project_tpl", desc: "所有项目：搜索、归档筛选、新建卡、项目卡片", path: "template/project/index.ts" },
         { name: "workspace_tpl", desc: "工作区：文件/设置标签、面包屑、设计文件卡片", path: "template/workspace/index.ts" },
         { name: "setting_tpl", desc: "设置：标签页、设置列表、设计软件分组", path: "template/setting/index.ts" },
-        { name: "docs_tpl", desc: "本文档页，演示数据驱动的说明版面", path: "template/docs/index.ts" },
+        { name: "docs_tpl", desc: "本文档页（deno task view 默认打开），演示数据驱动的说明版面", path: "template/docs/index.ts" },
         { name: "chattpl", desc: "聊天三栏页，沿用原 chat 组件", path: "template/chat/index.ts" },
       ],
     },
@@ -149,6 +170,10 @@ const docsPage: DocsPageData = {
         { name: "form", desc: "搜索框、输入行、表单行、上传行", path: "comps/form/tpl.ts" },
         { name: "dialog", desc: "提示/确认/多字段表单模板，openDialog() 返回 Promise", path: "comps/dialog/extra.ts + open.ts" },
         { name: "layout", desc: "三栏壳 tpl_shell、会话区 tpl_thread、消息 tpl_thread_message", path: "comps/layout/tpl.ts" },
+        { name: "chat-input", desc: "聊天输入区：文件区 + 可编辑输入 + 操作按钮", path: "comps/chat-input/tpl.ts" },
+        { name: "chat", desc: "聊天侧栏与消息区头/体/底", path: "comps/chat/" },
+        { name: "pagination / select", desc: "分页与下拉选择", path: "comps/pagination/index.ts + select/index.ts" },
+        { name: "loading / message", desc: "加载指示与全局提示条", path: "comps/loading/tpl.ts + message/index.ts" },
       ],
     },
     {
@@ -169,6 +194,7 @@ const docsPage: DocsPageData = {
       key: "usage",
       title: "接入步骤",
       items: [
+        { name: "0. 本地预览", desc: "deno task view 默认打开 docs_tpl（#docs）", path: "src/app.ts" },
         { name: "1. 注册模板", desc: "registerTemplates(tpl) 同时写入同步/异步缓存，include 才能生效", path: "src/templates.ts" },
         { name: "2. 渲染页面", desc: "app_tpl + { aside, page: 'material_tpl', pageData }", path: "src/app.ts" },
         { name: "3. 绑定事件", desc: "模板只输出 data-action，交互统一走事件委托", path: "src/app.ts" },

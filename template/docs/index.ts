@@ -1,5 +1,6 @@
 import type { PageBase } from "@/types/page.ts";
 
+/** 文档条目。 */
 export type DocItem = {
   name: string;
   desc: string;
@@ -7,6 +8,7 @@ export type DocItem = {
   path?: string;
 };
 
+/** 文档区块。 */
 export type DocSection = {
   key: string;
   title: string;
@@ -14,6 +16,7 @@ export type DocSection = {
   items: DocItem[];
 };
 
+/** 文档页数据。 */
 export type DocsPageData = PageBase & {
   sections: DocSection[];
 };

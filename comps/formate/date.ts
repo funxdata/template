@@ -1,3 +1,4 @@
+/** 日期格式化与「今天/本月/本年」判断工具。 */
 export class DxDate {
     private date: Date;
     private year: string;

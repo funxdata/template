@@ -86,9 +86,9 @@
 ```json
 {
   "imports": {
-    "@funxdata/template": "jsr:@funxdata/template@^0.1.14",
-    "@funxdata/template/uicomps": "jsr:@funxdata/template@^0.1.14/uicomps",
-    "@funxdata/template/uitpl": "jsr:@funxdata/template@^0.1.14/uitpl"
+    "@funxdata/template": "jsr:@funxdata/template@^0.1.15",
+    "@funxdata/template/uicomps": "jsr:@funxdata/template@^0.1.15/uicomps",
+    "@funxdata/template/uitpl": "jsr:@funxdata/template@^0.1.15/uitpl"
   }
 }
 ```

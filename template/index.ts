@@ -1,3 +1,8 @@
+/**
+ * 页面模板入口：应用壳与各业务页面模板。
+ *
+ * @module
+ */
 import { chattpl } from "./chat/index.ts";
 import { app_tpl } from "./app/index.ts";
 import { material_tpl } from "./material/index.ts";

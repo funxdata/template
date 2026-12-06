@@ -24,6 +24,7 @@ export type AppShellData = {
   pageData: Record<string, unknown>;
 };
 
+/** 应用壳模板：左侧栏 + 主内容。 */
 export const app_tpl: string = `
 <div class="tpl-app">
   <%~ include("tpl_app_aside", it.aside) %>

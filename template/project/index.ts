@@ -14,6 +14,7 @@ export type ProjectPageData = PageBase & {
   filters?: PageAction[];
 };
 
+/** 项目列表页模板。 */
 export const project_tpl: string = `
 <div class="tpl-page" data-page="project">
   <%~ include("tpl_page_header", it) %>

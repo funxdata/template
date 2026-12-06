@@ -1,3 +1,4 @@
+/** 把字节数格式化为 B / K / M / G。 */
 export const formatfileSize = (val: number): string => {
     const KB = 1024;
     const MB = KB * 1024;

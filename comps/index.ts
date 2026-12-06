@@ -1,3 +1,8 @@
+/**
+ * 组件公共入口：组合组件、对话框、分页、选择、提示与格式化工具。
+ *
+ * @module
+ */
 import { message } from "./message/index.ts";
 import { formatfileSize } from "./formate/size.ts";
 import { DxDate } from "./formate/date.ts";

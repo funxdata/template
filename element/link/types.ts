@@ -1,3 +1,4 @@
+/** 链接语义类型。 */
 export type link_type = 
   | 'primary' 
   | 'secondary' 
@@ -8,10 +9,12 @@ export type link_type =
   | 'light' 
   | 'dark';
 
+/** 链接尺寸。 */
 export type link_size = 
   | 'sm' 
   | 'md' 
   | 'lg';
+/** 链接元素数据。 */
 export type link = {
     type:link_type
     size:link_size
@@ -19,6 +22,7 @@ export type link = {
     href:string
 }
 
+/** 按钮语义类型。 */
 export type btn_type = 
   | 'primary' 
   | 'secondary' 
@@ -29,11 +33,13 @@ export type btn_type =
   | 'light' 
   | 'dark';
 
+/** 按钮尺寸。 */
 export type btn_size = 
   | 'sm' 
   | 'md' 
   | 'lg';
 
+/** 按钮元素数据。 */
 export type button = {
     btn_type:btn_type
     btn_size:btn_size

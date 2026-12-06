@@ -1,3 +1,4 @@
+/** 分页模板：总数、总页数与当前页。 */
 export const pagination: string = `
 <div class="number">
     <span>共<span id="pagination_total"><%= it.total %></span>个</span>

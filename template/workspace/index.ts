@@ -18,6 +18,7 @@ export type WorkspacePageData = PageBase & {
   files?: DesignFileItem[];
 };
 
+/** 工作区页模板。 */
 export const workspace_tpl: string = `
 <div class="tpl-page" data-page="workspace">
   <%~ include("tpl_page_header", it) %>

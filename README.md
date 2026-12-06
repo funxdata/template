@@ -3,6 +3,9 @@
 基于 Deno + `@funxdata/pages` 的前端结构模板库：把页面结构做成可组合的 EJS 风格模板，
 为业务项目提供页面骨架、组件模板与类型规范。
 
+模板按 `element/`（最小元素）→ `comps/`（组合组件）→ `template/`（页面模板）三层组织，
+依赖只能从下往上，详见 [`docs/architecture.md`](./docs/architecture.md)。
+
 - 本库只提供结构、组件与类型契约，不维护 CSS。
 - 所有样式统一由 [`funxdata/stylesheet`](https://github.com/funxdata/stylesheet) 提供；
   样式问题请提交到该仓库的 issues。
@@ -17,13 +20,13 @@ deno add jsr:@funxdata/template
 ```json
 {
   "imports": {
-    "@funxdata/template/uicomps": "jsr:@funxdata/template@^0.1.14/uicomps",
-    "@funxdata/template/uitpl": "jsr:@funxdata/template@^0.1.14/uitpl",
-    "@funxdata/template/uiele": "jsr:@funxdata/template@^0.1.14/uiele",
-    "@funxdata/template/uicompstypes": "jsr:@funxdata/template@^0.1.14/uicompstypes",
-    "@funxdata/template/uipagetypes": "jsr:@funxdata/template@^0.1.14/uipagetypes",
-    "@funxdata/template/uitpltypes": "jsr:@funxdata/template@^0.1.14/uitpltypes",
-    "@funxdata/template/uieletypes": "jsr:@funxdata/template@^0.1.14/uieletypes"
+    "@funxdata/template/uicomps": "jsr:@funxdata/template@^0.1.15/uicomps",
+    "@funxdata/template/uitpl": "jsr:@funxdata/template@^0.1.15/uitpl",
+    "@funxdata/template/uiele": "jsr:@funxdata/template@^0.1.15/uiele",
+    "@funxdata/template/uicompstypes": "jsr:@funxdata/template@^0.1.15/uicompstypes",
+    "@funxdata/template/uipagetypes": "jsr:@funxdata/template@^0.1.15/uipagetypes",
+    "@funxdata/template/uitpltypes": "jsr:@funxdata/template@^0.1.15/uitpltypes",
+    "@funxdata/template/uieletypes": "jsr:@funxdata/template@^0.1.15/uieletypes"
   }
 }
 ```
@@ -37,19 +40,21 @@ deno add jsr:@funxdata/template
 | `project_tpl` | 项目列表：搜索/归档筛选/新建卡/卡片网格 | `project/workspace_ui` |
 | `workspace_tpl` | 工作区：文件/设置标签、面包屑、设计文件卡片 | `project/workspace_ui` |
 | `setting_tpl` | 设置：标签页、设置列表、设计软件分组 | `project/setting_ui` |
-| `docs_tpl` | 模板文档：页面/组件/样式约定速查 | 本文档 |
+| `docs_tpl` | 模板文档：三层结构/页面/组件/样式约定速查；`deno task view` 默认打开 | 本文档 |
 | `chattpl` | 聊天：侧栏 + 消息区 + 输入区 | `project/chat_ui` |
 
 #### 组件模板
 
+组件分为 `element/`（最小元素）与 `comps/`（组合组件）两层：
+
+- 元素：`Link`、`button_tpl`（后续按同一约定补充 icon、slider、input 等）
 - 骨架：`tpl_page_header`、`tpl_page_toolbar`、`tpl_section_header`、`tpl_page_empty`、`tpl_setting_list`
 - 导航：`tpl_app_aside`、`tpl_tabs`、`tpl_breadcrumbs`
 - 卡片：`tpl_media_card`、`tpl_project_card`、`tpl_design_card`、`tpl_add_card` 及三个 `*_grid`
 - 表单：`tpl_search`、`tpl_input`、`tpl_form_row`、`tpl_upload_row`
 - 布局：`tpl_shell`（三栏壳）、`tpl_thread`（会话区）、`tpl_thread_message`
 - 对话框：`tpl_dialog_alert`、`tpl_dialog_confirm`、`tpl_dialog_form`，以及 `openDialog()`
-- 原有：`message`、`DxDate`、`formatfileSize`、`pagination`、`select_option`、`loading_tpl`、`DialogBox`、`DialogPreview`
-- 元素：`Link`、`button_tpl`
+- 工具/行为：`message`、`DxDate`、`formatfileSize`、`pagination`、`select_option`、`loading_tpl`、`DialogBox`、`DialogPreview`
 
 #### 快速开始
 
@@ -99,11 +104,11 @@ document.getElementById("app")!.innerHTML = html;
 #### 目录
 
 ```text
-comps/        组件模板（page/nav/card/form/dialog/…）
-template/     页面模板（app/material/project/workspace/setting/chat）
-element/      基础元素模板
+element/      最小元素模板（button、icon、link、slider…）
+comps/        组合组件（chat-input、nav、card、dialog…）
+template/     页面模板（app/material/docs_tpl…）
 types/        页面与组件类型
-src/          演示与验证入口（相当于测试文件，不发布）
+src/          演示与验证入口（默认打开 docs_tpl，不发布）
 docs/         规范与使用说明
 ```
 
@@ -113,15 +118,18 @@ docs/         规范与使用说明
 deno task view
 ```
 
-演示入口 `src/app.ts` 通过 hash 切换页面：`#material`、`#project`、`#workspace`、`#setting`、`#docs`。
+演示入口 `src/app.ts` 默认打开 `docs_tpl`（`#docs`），也可通过 hash 切换页面：
+`#material`、`#project`、`#workspace`、`#setting`、`#docs`。
 示例数据在 `src/demo.ts`，模板注册表在 `src/templates.ts`。
 `index.html` 直接引用 stylesheet 的发布产物，仓库内不维护样式；`src/` 只用于人工验证
 模板结构与交互，不进入 JSR 发布包。
 
 #### 规范文档
 
+- [`docs/architecture.md`](./docs/architecture.md)：element → comps → template 三层结构与依赖方向
 - [`docs/standards.md`](./docs/standards.md)：项目定位、目录职责与开发规范
+- [`docs/publishing.md`](./docs/publishing.md)：JSR 发布流程、评分项与入口文档要求
 - [`docs/pages.md`](./docs/pages.md)：页面模板与数据契约
-- [`docs/components.md`](./docs/components.md)：组件模板与 include/事件约定
+- [`docs/components.md`](./docs/components.md)：element/comps 组件与 include/事件约定
 - [`docs/layout.md`](./docs/layout.md)：布局体系与无动画约定
 - [`docs/style-binding.md`](./docs/style-binding.md)：样式来源与 class 契约

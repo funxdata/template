@@ -1,6 +1,7 @@
 import { tpl_dialog_alert, tpl_dialog_confirm, tpl_dialog_form } from "./extra.ts";
 import { getTpl } from "../utils/tpl.ts";
 
+/** 表单字段配置。 */
 export type DialogField = {
   name: string;
   label?: string;
@@ -10,6 +11,7 @@ export type DialogField = {
   accept?: string;
 };
 
+/** openDialog 的选项。 */
 export type DialogOptions = {
   /**
    * 对话框类型：
@@ -30,6 +32,7 @@ export type DialogOptions = {
   closeOnMask?: boolean;
 };
 
+/** 对话框返回值。 */
 export type DialogResult =
   | { confirmed: true; values: Record<string, string> }
   | { confirmed: false; values: Record<string, string> };

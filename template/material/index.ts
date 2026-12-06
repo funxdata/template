@@ -18,6 +18,7 @@ export type MaterialPageData = PageBase & {
   filters?: PageAction[];
 };
 
+/** 素材管理页模板。 */
 export const material_tpl: string = `
 <div class="tpl-page" data-page="material">
   <%~ include("tpl_page_header", it) %>

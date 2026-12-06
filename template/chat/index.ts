@@ -1,3 +1,4 @@
+/** 聊天页模板。 */
 export const chattpl:string= `
 <div class="pages-chatgpt-home row align-center h-100vh color-gray-900">
    <div class="vg-aside-chatgpt h-100%">

@@ -22,6 +22,7 @@ export type SettingPageData = PageBase & {
   }>;
 };
 
+/** 设置页模板。 */
 export const setting_tpl: string = `
 <div class="tpl-page" data-page="setting">
   <%~ include("tpl_page_header", it) %>

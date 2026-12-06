@@ -1,4 +1,8 @@
-/** 页面模板的数据类型。 */
+/**
+ * 页面模板的数据类型。
+ *
+ * @module
+ */
 export type { AppShellData } from "../template/app/index.ts";
 export type { MaterialPageData } from "../template/material/index.ts";
 export type { ProjectPageData } from "../template/project/index.ts";

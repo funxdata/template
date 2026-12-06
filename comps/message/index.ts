@@ -22,6 +22,7 @@ const createMessage = (text: string, type: string, delay = 3000) => {
     }, delay);
 };
 
+/** 全局提示条：success / error / info。 */
 export const message = {
   success: (text: string, delay?: number): void => createMessage(text, 'success', delay),
   error: (text: string, delay?: number): void => createMessage(text, 'error', delay),

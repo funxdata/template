@@ -1,4 +1,8 @@
-/** element 组件的数据类型。 */
+/**
+ * 最小元素的数据类型。
+ *
+ * @module
+ */
 export type {
   link,
   link_size,

@@ -1,5 +1,9 @@
 # 页面模板说明
 
+页面模板属于 `template/` 层，是三层结构的最上层：由 `comps/` 组件和 `element/` 元素
+组合出完整页面布局与数据契约。依赖方向：`element ← comps ← template`，
+详见 [`architecture.md`](./architecture.md)。
+
 所有页面模板位于 `template/`，通过 `registerTemplates(tpl)` 注册后，
 用 `app_tpl` 的 `page` / `pageData` 动态组合。
 
@@ -14,7 +18,7 @@
 | `project_tpl` | `template/project/index.ts` | `workspace_ui` 所有项目 | 页头 → 搜索/筛选/分页 → 新建卡 + 项目卡 |
 | `workspace_tpl` | `template/workspace/index.ts` | `workspace_ui` 工作区 | 页头 → 文件/设置标签 + 面包屑 → 设计文件卡 |
 | `setting_tpl` | `template/setting/index.ts` | `setting_ui` / `init_ui` / `workspace_ui` | 页头 → 标签页 → 设置列表 → 软件分组 |
-| `docs_tpl` | `template/docs/index.ts` | 本文档页 | 页头 → 多个说明区块 |
+| `docs_tpl` | `template/docs/index.ts` | 本文档页；`deno task view` 默认打开 | 页头 → 多个说明区块 |
 | `chattpl` | `template/chat/index.ts` | `chat_ui` | 三栏聊天（沿用原组件） |
 
 ---
@@ -104,6 +108,7 @@
 ```
 
 用于内部文档页/演示页，把「模块介绍」和「版面」放在一起。
+`deno task view` 默认打开 `docs_tpl`（`#docs`）。
 
 ### `app_tpl`
 
@@ -158,15 +163,19 @@ document.getElementById("app")!.innerHTML = html;
 
 ## 4. 新增一个页面
 
-1. 在 `template/<name>/index.ts` 写模板，使用 `tpl-*` 结构类与已有组件 include。
-2. 在同文件导出 `<Name>PageData` 类型。
-3. 在 `template/index.ts` 导出模板与类型。
-4. 在 `src/templates.ts` 的 `templates` 注册表加一项。
-5. 在 `src/demo.ts` 的 `pages` / `pageMap` 加演示数据（仅 demo 需要）。
-6. 在 `docs/style-binding.md` 补 class 映射；需要新样式时到 `funxdata/stylesheet` 提 issue/PR。
+1. 先判断页面需要的区块是否已有 `comps`；没有就先补 `comps`（需要的基础元素再补 `element`），
+   不要在页面模板里堆重复 HTML。
+2. 在 `template/<name>/index.ts` 写模板，使用 `tpl-*` 结构类与已有组件 include。
+3. 在同文件导出 `<Name>PageData` 类型，继承 `PageBase`。
+4. 在 `template/index.ts` 导出模板与类型。
+5. 在 `src/templates.ts` 的 `templates` 注册表加一项。
+6. 在 `src/demo.ts` 的 `pages` / `pageMap` 加演示数据（仅 demo 需要），
+   并在 `docsPage` 补文档条目。
+7. 在 `docs/style-binding.md` 补 class 映射；需要新样式时到 `funxdata/stylesheet` 提 issue/PR。
 
 约束：
 
+- 页面模板不重复实现 `comps` 内部结构；能 `include` 就 `include`。
 - 页面模板不写 `fetch`、不绑定事件；交互通过 `data-action` 交给业务层。
 - 页面模板不写死颜色，颜色只引用 token。
 - 页面模板不加入场动画。

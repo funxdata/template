@@ -1,11 +1,31 @@
 # 组件模板说明
 
-组件位于 `comps/`，全部是字符串模板，通过 `include("模板名", data)` 组合。
+本库的组件分为两层：
+
+- `element/`：最小元素，单一语义，如按钮、图标、链接、滑块。
+- `comps/`：组合组件，由 element 和/或其他 comps 组合，如 chat-input、nav、card。
+
+依赖方向只能从下往上：`element ← comps ← template`。完整说明见
+[`architecture.md`](./architecture.md)。
+
+组件全部是字符串模板，通过 `include("模板名", data)` 组合。
 被 include 的模板拿到的 data 就是它的 `it`。
 
 ---
 
-## 1. 清单
+## 1. element 清单
+
+| 名称 | 文件 | 说明 |
+| --- | --- | --- |
+| `Link` | `element/link/index.ts` | 链接元素，接收 `href` / `text` / `type` / `size` |
+| `button_tpl` | `element/link/button.ts` | 按钮元素，接收 `text` / `btn_type` / `btn_size` |
+
+`element` 模板如果要被 `include`，需要先在 `src/templates.ts` 注册；
+当前 `Link` / `button_tpl` 未注册，可直接 `renderString` 使用。
+
+## 2. comps 清单
+
+以下组件由 element 和/或其他 comps 组合而成。
 
 ### 页面骨架（`comps/page/tpl.ts`）
 
@@ -89,16 +109,17 @@ if (result.confirmed) {
 
 ---
 
-## 2. include 约定
+## 3. include 约定
 
 - 子模板的数据就是 `it`：`include("tpl_media_card", item)`。
 - 需要包一层时显式写：`include("tpl_page_empty", { empty: it.empty })`。
 - 循环里只传当前项，不要在子模板里再访问父级数据。
 - 模板名统一注册在 `src/templates.ts`，新增模板必须同步注册（同步与异步缓存都要写）。
+- `element` 模板如果要被 `include`，必须先注册；否则直接 `renderString` 使用。
 
 ---
 
-## 3. 事件约定
+## 4. 事件约定
 
 模板不绑定事件，只输出 `data-action`：
 
@@ -120,7 +141,7 @@ app.addEventListener("click", (event) => {
 
 ---
 
-## 4. 样式约定
+## 5. 样式约定
 
 | 用途 | 类 |
 | --- | --- |
@@ -135,3 +156,15 @@ app.addEventListener("click", (event) => {
 2. 需要新类时，到 [`funxdata/stylesheet`](https://github.com/funxdata/stylesheet) 提 issue/PR，
    并同步 `docs/style-binding.md` 的 class 映射；
 3. 不引入 transition / animation。
+
+---
+
+## 6. 选择 element 还是 comps
+
+| 需求 | 放哪层 |
+| --- | --- |
+| 一个按钮、图标、链接、滑块、输入框 | `element/` |
+| 多个元素组成的可复用区块（搜索框 + 按钮、卡片、导航列表、聊天输入区） | `comps/` |
+| 整页布局与页面数据 | `template/` |
+
+判断标准与依赖方向见 [`architecture.md`](./architecture.md)。

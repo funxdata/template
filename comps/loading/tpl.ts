@@ -1,3 +1,4 @@
+/** 加载指示模板。 */
 const loading_tpl=`
     <div class="vg-loading">
         <div class="vg-loading-value">

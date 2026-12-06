@@ -15,8 +15,9 @@ if (!TplToHtml) {
   const app = document.getElementById("app") as HTMLElement;
 
   const render = async (): Promise<void> => {
-    const key = location.hash.replace("#", "") || "material";
-    const page = pageMap[key] ?? "material_tpl";
+    const requested = location.hash.replace("#", "");
+    const key = Object.hasOwn(pageMap, requested) ? requested : "docs";
+    const page = pageMap[key];
 
     const items = aside.items.map((item) => ({
       ...item,

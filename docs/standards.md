@@ -1,6 +1,8 @@
 # 项目规范
 
 本文件是 template 的规范化总纲，约束本仓库提供什么、不提供什么，以及组件和页面的写法。
+三层结构（`element/` → `comps/` → `template/`）与依赖方向见
+[`architecture.md`](./architecture.md)。
 
 ---
 
@@ -16,11 +18,19 @@
 
 ## 2. 目录职责
 
+三层职责：
+
+- `element/`：最小元素，单一语义，如按钮、图标、链接、滑块。
+- `comps/`：组合组件，由 element 和/或其他 comps 组合，如 chat-input、nav、card。
+- `template/`：页面模板，整页布局与页面数据契约，如 docs_tpl。
+
+依赖方向只能从下往上：`element ← comps ← template`。
+
 | 目录 | 职责 | 是否发布 |
 | --- | --- | --- |
-| `comps/` | 组件模板与组件行为 | 是 |
+| `element/` | 最小元素模板 | 是 |
+| `comps/` | 组合组件模板与组件行为 | 是 |
 | `template/` | 页面模板与页面数据类型 | 是 |
-| `element/` | 基础元素模板 | 是 |
 | `types/` | 公共类型与类型聚合导出 | 是 |
 | `src/` | 演示、示例数据、验证入口 | 否 |
 | `assets/` | 历史素材，不参与组件发布 | 否 |
@@ -30,7 +40,9 @@
 
 ## 3. 模板规范
 
-- 模板名统一使用 `tpl_*`；页面模板使用 `<name>_tpl`。
+- `comps` 模板名使用 `tpl_*`；页面模板使用 `<name>_tpl`；`element` 使用 `<name>_tpl` 或语义化 PascalCase。
+- 层级依赖：`element` 不依赖 `comps` / `template`；`comps` 可组合 `element` 和其他 `comps`；
+  `template` 组合 `comps` / `element`。禁止反向依赖和跨层复制 HTML。
 - 被 `include` 的模板拿到的数据就是 `it`；组合时显式包一层，例如
   `include("tpl_page_empty", { empty: it.empty })`。
 - 转义输出用 `<%= %>`，原始 HTML 用 `<%~ %>`，执行语句用 `<% %>`。
@@ -45,10 +57,12 @@
 ## 4. 组件与类型规范
 
 - 新组件先复用现有 `tpl-*` 类；确实需要新结构时再新增模板。
-- 组件模板从 `comps/` 对应文件导出，并在 `comps/index.ts` 补齐公共导出。
+- element/comps 模板从各自目录导出，并在 `element/index.ts` / `comps/index.ts` 补齐公共导出。
 - 页面数据类型继承 `PageBase`，不要重复声明基类已有字段。
 - 类型统一从 `types/` 聚合导出；发布包内使用相对路径导入，避免消费者解析别名失败。
 - 新增导出必须同步 `deno.json` 的 `exports`、README 与相关文档。
+- 每个发布入口文件顶部使用 `/** ... @module */`；导出符号必须有 JSDoc，
+  以维持 JSR 的模块文档和符号文档覆盖率。
 - 运行时通过 `getTpl()` 获取 `TplToHtml`，不在模块顶层缓存。
 
 ---
@@ -65,8 +79,8 @@
 
 ## 6. 演示与验证规范
 
-- `src/` 是人工验证入口：`deno task view` 后通过 hash 切换页面
-  （`#material`、`#project`、`#workspace`、`#setting`、`#docs`）。
+- `src/` 是人工验证入口：`deno task view` 默认打开 `docs_tpl`（`#docs`），
+  也可通过 hash 切换 `#material`、`#project`、`#workspace`、`#setting`、`#docs`。
 - `src/demo.ts` 提供页面示例数据，`src/templates.ts` 负责模板注册。
 - `src/` 不进入发布包；不新建 `tests/`，不写冒烟测试。
 - 修改组件或页面后至少运行：
@@ -84,6 +98,8 @@ deno publish --dry-run --allow-slow-types --allow-dirty
 ## 7. 变更纪律
 
 - 不提交空壳文件、重复目录或未使用的模板。
+- 新增内容先判断层级：基础元素放 `element/`，可复用区块放 `comps/`，整页结构放 `template/`；
+  详见 [`architecture.md`](./architecture.md)。
 - 删除组件/导出时同步删除其类型、注册项和文档。
 - README、`docs/` 与代码保持一致；版本号与 `deno.json` 一致。
 - 新增页面时按 [`pages.md`](./pages.md) 的步骤注册模板、类型与演示数据；

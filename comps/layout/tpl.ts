@@ -1,6 +1,7 @@
 // 页面布局组件：三栏壳与 thread（会话）布局
 // 结构参考 assistant-ui 的 Thread / Composer，只保留静态布局，不引入动画。
 
+/** 三栏壳数据。 */
 export type ShellData = {
   /** 左侧栏模板名（可选） */
   asideTpl?: string;
@@ -13,6 +14,7 @@ export type ShellData = {
   panelData?: Record<string, unknown>;
 };
 
+/** 单条会话消息。 */
 export type ThreadMessage = {
   role: "user" | "assistant" | "system";
   /** 已渲染的 HTML 或纯文本 */
@@ -21,6 +23,7 @@ export type ThreadMessage = {
   meta?: string;
 };
 
+/** 会话区数据。 */
 export type ThreadData = {
   headerTpl?: string;
   headerData?: Record<string, unknown>;

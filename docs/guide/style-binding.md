@@ -16,7 +16,7 @@
 | 页面骨架 | `tpl-*` | `funxdata/stylesheet` |
 | 控件 | `vg-*`、`btn-*` | `funxdata/stylesheet` 的控件产物 |
 | 原子类 | `row`、`rowcolumn`、`flex1`、`prow-*`、`pcol-*` | 同上 |
-| 图标 | `vg-icon ic-*` | `funxdata/stylesheet` 的 icons 产物 |
+| 图标 | `vg-icon icon-*` | `funxdata/stylesheet` 的 icons 产物 |
 
 约束：
 
@@ -30,12 +30,21 @@
 
 ## 2. 样式引用
 
-业务项目直接引用 stylesheet 的发布产物：
+业务项目直接引用 stylesheet 的发布产物（版本以 stylesheet 仓库 `dytes.json` 为准）：
 
 ```html
-<link rel="stylesheet" href=".../css-manage<version>.css">
-<link rel="stylesheet" href=".../font<date>/icons.css">
+<!-- 基础 UI 组件 -->
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.2/funxui.css">
+<!-- chat 模板专用（仅调试/渲染 chat 模板时引入） -->
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.2/funxchat.css">
+<!-- 文档站专用（业务项目不要引入） -->
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.2/funxdocs.css">
+<!-- 图标字体（独立 icons 包） -->
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/icons/0.1.0/ic.css">
 ```
+
+业务项目只用 `funxui.css`；文档站再加 `funxdocs.css`；调试或渲染 chat 模板时再加
+`funxchat.css`。图标类使用 `icon-*` 前缀，配合 `vg-icon` 使用。
 
 `tpl-*` 结构样式随 stylesheet 一起发布。发现缺失类、token、间距或响应式问题时，
 请到 [funxdata/stylesheet/issues](https://github.com/funxdata/stylesheet/issues) 提交，
@@ -93,7 +102,8 @@
 }
 ```
 
-2. 从 `funxdata/stylesheet` 引用发布产物（`css-manage<version>.css`、`icons.css`）。
+2. 从 `funxdata/stylesheet` 引用发布产物（`funxui.css`；文档站再加 `funxdocs.css`，
+   chat 模板再加 `funxchat.css`；图标用 `icons` 的 `ic.css`）。
 3. 注册模板：
 
 ```ts
@@ -112,5 +122,5 @@ import { registerTemplates } from "./templates.ts"; // 或者业务侧维护注�
 | `@funxdata/template` | `template/deno.json` | 新增模板/导出时升 minor |
 | `funxdata/stylesheet` | stylesheet 仓库 | 样式变更在 stylesheet 仓库提交并发布 |
 
-线上加载顺序建议：`css-manage<version>.css` → stylesheet 的 `tpl-*` 产物 → `icons.css`，
-保证 `tpl-*` 结构样式在控件层之后加载、可以覆盖默认间距。
+线上加载顺序建议：`funxui.css` → `funxchat.css`（如需）→ `funxdocs.css`（文档站）→
+`icons` 的 `ic.css`，保证基础控件样式先加载，再叠加模板与文档布局。

@@ -4,13 +4,13 @@ export const screen_header = `
         <div class="flex1">
             <div class="row">
                 <button class="pages-chatgpt-screen-header-toggle row align-center justify-center h-36 w-36 mr-4 border-radius-lg hide" fxtag="showAside">
-                    <i class="vg-icon ic-list font-size-18"></i>
+                    <i class="vg-icon icon-list font-size-18"></i>
                 </button>
                 <div class="vg-dropdowns-modules dropdowns-inline dropdowns-width-lg mr-8" fxtag="userModel">
                     <div class="vg-dropdowns-title">
                         <div class="hover-bg h-36 pcol-12 prow-6 row align-center font-size-14 border-radius-lg">
                             <p class="mr-4 flex1 text-overflow font-weight-xl">YFHJKSHKJ</p>
-                            <i class="vg-icon ic-down ml-8"></i>
+                            <i class="vg-icon icon-down ml-8"></i>
                         </div>
                     </div>
                     <ul class="vg-dropdowns-content hide" fxtag="select_content"></ul>
@@ -22,7 +22,7 @@ export const screen_header = `
         <div class="vg-dropdowns-modules dropdowns-inline dropdowns-width-lg">
             <div class="vg-dropdowns-title">
                 <a class="hover-bg p-8 w-36 h-36 border-radius-lg">
-                    <i class="vg-icon ic-dots font-size-20"></i>
+                    <i class="vg-icon icon-dots font-size-20"></i>
                 </a>
             </div>
             <ul class="vg-dropdowns-content hide"></ul>
@@ -30,7 +30,7 @@ export const screen_header = `
         <div class="vg-dropdowns-modules dropdowns-inline dropdowns-width-lg">
             <div class="vg-dropdowns-title vg-tooltip position-relative" attr-tooltip="对话高级设置" fxtag="select_title">
                 <a class="hover-bg p-8 w-36 h-36 border-radius-lg">
-                    <i class="vg-icon ic-setting-horizontal font-size-20"></i>
+                    <i class="vg-icon icon-setting-horizontal font-size-20"></i>
                 </a>
             </div>
             <ul class="vg-dropdowns-content hide"></ul>

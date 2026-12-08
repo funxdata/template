@@ -50,6 +50,24 @@ import {
   tpl_dialog_input,
 } from "./dialog/index.ts";
 
+// 基础组件
+import { tpl_accordion } from "./accordion/tpl.ts";
+import { tpl_avatar } from "./avatar/tpl.ts";
+import { tpl_drawer } from "./drawer/tpl.ts";
+import { tpl_dropdown } from "./dropdown/tpl.ts";
+import { tpl_footer } from "./footer/tpl.ts";
+import { tpl_frame_manager } from "./frame-manager/tpl.ts";
+import { tpl_header, tpl_header_preview } from "./header/tpl.ts";
+import { tpl_main } from "./main/tpl.ts";
+import { tpl_menus } from "./menus/tpl.ts";
+import { tpl_message } from "./message/tpl.ts";
+import { tpl_model3d } from "./model3d/tpl.ts";
+import { tpl_module_steps } from "./module/tpl.ts";
+import { tpl_open_folder } from "./open-folder/tpl.ts";
+import { tpl_progress } from "./progress/tpl.ts";
+import { tpl_tooltip } from "./tooltip/tpl.ts";
+import { tpl_video } from "./video/tpl.ts";
+
 export {
   message,
   formatfileSize,
@@ -94,10 +112,44 @@ export {
   tpl_dialog_confirm,
   tpl_dialog_form,
   tpl_dialog_input,
+  // 基础组件
+  tpl_accordion,
+  tpl_avatar,
+  tpl_drawer,
+  tpl_dropdown,
+  tpl_footer,
+  tpl_frame_manager,
+  tpl_header,
+  tpl_header_preview,
+  tpl_main,
+  tpl_menus,
+  tpl_message,
+  tpl_model3d,
+  tpl_module_steps,
+  tpl_open_folder,
+  tpl_progress,
+  tpl_tooltip,
+  tpl_video,
 };
 
 export type { DialogField, DialogOptions, DialogResult } from "./dialog/index.ts";
 export type { ShellData, ThreadData, ThreadMessage } from "./layout/tpl.ts";
+export type { AccordionData, AccordionItem } from "./accordion/tpl.ts";
+export type { AvatarData } from "./avatar/tpl.ts";
+export type { DrawerData } from "./drawer/tpl.ts";
+export type { DropdownData, DropdownItem } from "./dropdown/tpl.ts";
+export type { FooterData, FooterLink } from "./footer/tpl.ts";
+export type { FrameManagerData } from "./frame-manager/tpl.ts";
+export type { HeaderData, HeaderNavItem } from "./header/tpl.ts";
+export type { MainData } from "./main/tpl.ts";
+export type { MenusData, MenuItem } from "./menus/tpl.ts";
+export type { MessageData, MessageType } from "./message/tpl.ts";
+export type { Model3DData } from "./model3d/tpl.ts";
+export type { ModuleStep, ModuleStepsData } from "./module/tpl.ts";
+export type { OpenFolderData, OpenFolderPathItem } from "./open-folder/tpl.ts";
+export type { ProgressData } from "./progress/tpl.ts";
+export type { TooltipData, TooltipPosition } from "./tooltip/tpl.ts";
+export type { VideoData, VideoTrack } from "./video/tpl.ts";
 export type {
   NavItem,
   TabItem,

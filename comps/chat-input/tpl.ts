@@ -2,7 +2,7 @@ export const chatinput_tpl = `
     <div class="row align-end gap-12 text-left">
         <div class="border-radius-max mb-6">
             <button class="row align-center justify-center w-36 h-36 bg-white border-radius-max vg-tooltip tooltip-position-top" attr-tooltip="更多" fxtag="addFiles">
-                <i class="vg-icon ic-plus font-size-18"></i>
+                <i class="vg-icon icon-plus font-size-18"></i>
             </button>
         </div>
         <div class="pages-chatgpt-screen-footer-input row rowcolumn justify-end w-auto flex1 prow-6 pl-16 pr-8 bg-white">
@@ -13,7 +13,7 @@ export const chatinput_tpl = `
                 </div>
                 <div>
                     <button class="row align-center justify-center w-36 h-36 border-radius-max position-relative vg-tooltip tooltip-position-top">
-                        <i class="vg-icon ic-microphone font-size-20"></i>
+                        <i class="vg-icon icon-microphone font-size-20"></i>
                     </button>
                 </div>
             </div>

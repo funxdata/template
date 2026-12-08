@@ -323,18 +323,19 @@ const html = await tpl.renderStringAsync(app_tpl, {
 - [ ] 是否定义了 `<Name>PageData`？
 - [ ] 是否复用 `comps`，没有重复堆 HTML？
 - [ ] 是否从 `template/index.ts` 导出？
-- [ ] 是否在 `src/templates.ts` 注册、在 `src/demo.ts` 添加示例数据？
-- [ ] 是否更新 `docs/pages.md`？
+- [ ] 是否在 `src/templates.ts` 注册、在 `docs/` 下补充对应 md？
+- [ ] 是否更新 `docs/template/index.md`？
 
 ---
 
 ## 9. 演示入口
 
-`deno task view` 默认打开 `docs_tpl`：
+`deno task view` 默认打开 `docs/guide/index.md`：
 
-- `src/app.ts` 在没有 hash 时使用 `docs` 作为当前页。
-- `src/demo.ts` 的 `docsPage` 提供文档页数据。
-- 其他页面通过 hash 切换：
-  `#material`、`#project`、`#workspace`、`#setting`、`#docs`。
+- `src/app.ts` 加载 `docs/` 下的 md，按 guide / ele / comps / template 分类展示。
+- 路由使用 `@funxdata/pages` 的 `GlobalPagesRouter`：每个文档路径注册一个 Route，
+  `hook` 渲染对应 md。
+- 侧栏每个模块对应一份 md；md 中的 HTML 代码块会渲染为预览。
+- 旧地址 `#material`、`#project`、`#workspace`、`#setting` 会映射到对应的页面模板文档。
 
-`src/` 是演示与验证入口，相当于项目中的测试文件，不进入 JSR 发布包。
+`src/` 是文档站入口，相当于项目中的测试文件，不进入 JSR 发布包。

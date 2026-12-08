@@ -9,6 +9,25 @@ import { tpl_shell, tpl_thread, tpl_thread_message } from "@/comps/layout/tpl.ts
 import { tpl_dialog_alert, tpl_dialog_confirm, tpl_dialog_form, tpl_dialog_input } from "@/comps/dialog/extra.ts";
 import { aside_body, aside_footer, aside_header, screen_body, screen_footer, screen_header } from "@/comps/chat/index.ts";
 import { chatinput_tpl } from "@/comps/chat-input/index.ts";
+import { tpl_accordion } from "@/comps/accordion/tpl.ts";
+import { tpl_avatar } from "@/comps/avatar/tpl.ts";
+import { tpl_drawer } from "@/comps/drawer/tpl.ts";
+import { tpl_dropdown } from "@/comps/dropdown/tpl.ts";
+import { tpl_footer } from "@/comps/footer/tpl.ts";
+import { tpl_frame_manager } from "@/comps/frame-manager/tpl.ts";
+import { tpl_header, tpl_header_preview } from "@/comps/header/tpl.ts";
+import { tpl_main } from "@/comps/main/tpl.ts";
+import { tpl_menus } from "@/comps/menus/tpl.ts";
+import { tpl_message } from "@/comps/message/tpl.ts";
+import { tpl_model3d } from "@/comps/model3d/tpl.ts";
+import { tpl_module_steps } from "@/comps/module/tpl.ts";
+import { tpl_open_folder } from "@/comps/open-folder/tpl.ts";
+import { tpl_progress } from "@/comps/progress/tpl.ts";
+import { tpl_tooltip } from "@/comps/tooltip/tpl.ts";
+import { tpl_video } from "@/comps/video/tpl.ts";
+import { tpl_icon } from "@/element/icon/index.ts";
+import { tpl_label } from "@/element/label/index.ts";
+import { tpl_image_preview } from "@/element/images/index.ts";
 import { app_tpl, chattpl, docs_tpl, material_tpl, project_tpl, setting_tpl, workspace_tpl } from "@/template/index.ts";
 
 /**
@@ -76,6 +95,30 @@ export const templates: Record<string, string> = {
 
   // 复用既有组件，统一使用 tpl_ 前缀注册，避免与其他库重名
   tpl_pagination: pagination,
+
+  // 新增基础组件
+  tpl_accordion,
+  tpl_avatar,
+  tpl_drawer,
+  tpl_dropdown,
+  tpl_footer,
+  tpl_frame_manager,
+  tpl_header,
+  tpl_header_preview,
+  tpl_main,
+  tpl_menus,
+  tpl_message,
+  tpl_model3d,
+  tpl_module_steps,
+  tpl_open_folder,
+  tpl_progress,
+  tpl_tooltip,
+  tpl_video,
+
+  // 新增元素
+  tpl_icon,
+  tpl_label,
+  tpl_image_preview,
 };
 
 /**

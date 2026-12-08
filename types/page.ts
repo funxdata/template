@@ -11,7 +11,7 @@
 export type NavItem = {
   /** 跳转地址，支持 hash（#material） */
   href: string;
-  /** vg-icon 类名，如 ic-folder */
+  /** vg-icon 类名，如 icon-folder-on */
   icon: string;
   /** 显示文字 */
   title: string;

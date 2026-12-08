@@ -11,11 +11,11 @@ const ICON_AI = "https://book.funxdata.com/public/img/webmanage/AI.png";
 
 /** 侧栏导航：hash 对应演示页面 */
 export const navItems: NavItem[] = [
-  { href: "#material", icon: "ic-folder-on", title: "素材" },
-  { href: "#project", icon: "ic-project", title: "项目" },
-  { href: "#workspace", icon: "ic-layout-left", title: "工作区" },
-  { href: "#setting", icon: "ic-setting", title: "设置" },
-  { href: "#docs", icon: "ic-file-info", title: "文档" },
+  { href: "#material", icon: "icon-folder-on", title: "素材" },
+  { href: "#project", icon: "icon-project", title: "项目" },
+  { href: "#workspace", icon: "icon-layout-left", title: "工作区" },
+  { href: "#setting", icon: "icon-setting", title: "设置" },
+  { href: "#docs", icon: "icon-file-info", title: "文档" },
 ];
 
 export const aside = {
@@ -30,8 +30,8 @@ const materialPage: MaterialPageData = {
   title: "素材管理",
   subtitle: "管理图片、视频与文档素材，支持分类筛选与批量操作",
   actions: [
-    { key: "upload", title: "上传素材", icon: "ic-cloud-up", variant: "brand" },
-    { key: "new-folder", title: "新建文件夹", icon: "ic-folder-on" },
+    { key: "upload", title: "上传素材", icon: "icon-cloud-up", variant: "brand" },
+    { key: "new-folder", title: "新建文件夹", icon: "icon-folder-on" },
   ],
   search: { id: "material_search", placeholder: "搜索素材" },
   tabs: [
@@ -55,10 +55,10 @@ const materialPage: MaterialPageData = {
 const projectPage: ProjectPageData = {
   title: "所有项目",
   subtitle: "共 12 个项目，按更新时间排序",
-  actions: [{ key: "create-project", title: "新建项目", icon: "ic-plus", variant: "brand" }],
+  actions: [{ key: "create-project", title: "新建项目", icon: "icon-plus", variant: "brand" }],
   filters: [{ key: "filter-archived", title: "已归档" }],
   search: { id: "project_search", placeholder: "搜索项目" },
-  addCard: { key: "create-project", title: "创建项目", icon: "ic-plus" },
+  addCard: { key: "create-project", title: "创建项目", icon: "icon-plus" },
   items: [
     { uuid: "p-1", name: "梵响品牌升级", cover: ICON_AI, icon: ICON_AI, updated_at: "2026-10-24 18:20", href: "#workspace" },
     { uuid: "p-2", name: "Piksel 官网", cover: AVATAR, icon: ICON_AI, updated_at: "2026-10-22 09:10", href: "#workspace" },
@@ -80,7 +80,7 @@ const workspacePage: WorkspacePageData = {
     { title: "所有项目", href: "#project" },
     { title: "梵响品牌升级" },
   ],
-  actions: [{ key: "new-file", title: "新建设计文件", icon: "ic-plus", variant: "brand" }],
+  actions: [{ key: "new-file", title: "新建设计文件", icon: "icon-plus", variant: "brand" }],
   files: [
     { uuid: "f-1", name: "主视觉.psd", cover: ICON_AI, updated_at_display: "2026-10-24 18:20", actions: [{ key: "edit-file", title: "编辑文件" }, { key: "view-steps", title: "查看版本" }] },
     { uuid: "f-2", name: "包装设计.ai", cover: AVATAR, updated_at_display: "2026-10-23 11:02", actions: [{ key: "edit-file", title: "编辑文件" }, { key: "view-steps", title: "查看版本" }] },
@@ -122,84 +122,169 @@ const settingPage: SettingPageData = {
 
 const docsPage: DocsPageData = {
   title: "模板文档",
-  subtitle: "三层结构、页面模板、组件与样式约定速查",
+  subtitle: "guide / ele / comps / template",
   sections: [
     {
-      key: "layers",
-      title: "三层结构",
-      extra: "element → comps → template",
+      key: "guide",
+      title: "Guide 指南",
+      extra: "项目定位、三层结构、布局与样式",
       items: [
-        { name: "element", desc: "最小元素：button、icon、link、slider 等，单一语义、不可再拆", path: "docs/architecture.md" },
-        { name: "comps", desc: "组合组件：chat-input、nav、card 等，由 element 和其他 comps 组合", path: "docs/architecture.md" },
-        { name: "template", desc: "页面模板：docs_tpl、material_tpl 等，负责整页布局与数据契约", path: "docs/architecture.md" },
-        { name: "依赖方向", desc: "element ← comps ← template；禁止反向依赖和跨层复制 HTML", path: "docs/architecture.md" },
+        {
+          name: "三层结构",
+          desc: "element → comps → template，依赖只能从下往上",
+          path: "docs/guide/architecture.md",
+        },
+        {
+          name: "项目规范",
+          desc: "目录职责、模板规范、组件与变更纪律",
+          path: "docs/guide/standards.md",
+        },
+        {
+          name: "布局体系",
+          desc: "三栏壳、会话区、响应式与无动画约定",
+          path: "docs/guide/layout.md",
+        },
+        {
+          name: "样式契约",
+          desc: "tpl-*、vg-*、icon-* 的来源与引用方式",
+          path: "docs/guide/style-binding.md",
+        },
+        {
+          name: "本地与接入",
+          desc: "deno task view 预览、注册模板与渲染页面",
+          path: "docs/guide/index.md",
+        },
+        {
+          name: "发布流程",
+          desc: "JSR 发布、评分项与入口文档要求",
+          path: "docs/guide/publishing.md",
+        },
       ],
     },
     {
-      key: "element",
-      title: "最小元素（element）",
+      key: "ele",
+      title: "Ele 元素",
       extra: "element/*",
       items: [
-        { name: "Link", desc: "链接元素模板", path: "element/link/index.ts" },
-        { name: "button_tpl", desc: "按钮元素模板", path: "element/link/button.ts" },
-        { name: "slider / icon / input", desc: "按同一约定补充到 element/<name>/", path: "docs/architecture.md" },
-      ],
-    },
-    {
-      key: "pages",
-      title: "页面模板",
-      extra: "template/*",
-      items: [
-        { name: "app_tpl", desc: "左侧图标栏 + 主内容壳，对应 init_ui 的应用结构", path: "template/app/index.ts" },
-        { name: "material_tpl", desc: "素材管理：页头、搜索、类型标签、卡片网格、分页", path: "template/material/index.ts" },
-        { name: "project_tpl", desc: "所有项目：搜索、归档筛选、新建卡、项目卡片", path: "template/project/index.ts" },
-        { name: "workspace_tpl", desc: "工作区：文件/设置标签、面包屑、设计文件卡片", path: "template/workspace/index.ts" },
-        { name: "setting_tpl", desc: "设置：标签页、设置列表、设计软件分组", path: "template/setting/index.ts" },
-        { name: "docs_tpl", desc: "本文档页（deno task view 默认打开），演示数据驱动的说明版面", path: "template/docs/index.ts" },
-        { name: "chattpl", desc: "聊天三栏页，沿用原 chat 组件", path: "template/chat/index.ts" },
+        {
+          name: "Link",
+          desc: "链接元素，接收 href / text / type / size",
+          path: "element/link/index.ts",
+        },
+        {
+          name: "button_tpl",
+          desc: "按钮元素，接收 text / btn_type / btn_size",
+          path: "element/link/button.ts",
+        },
+        {
+          name: "编写约定",
+          desc: "单一语义、扁平数据、不绑定事件；需要 include 时先注册",
+          path: "docs/ele/index.md",
+        },
       ],
     },
     {
       key: "comps",
-      title: "组件模板",
+      title: "Comps 组件",
       extra: "comps/*/tpl.ts",
       items: [
-        { name: "page", desc: "页头、工具条、区块头、空状态、设置列表", path: "comps/page/tpl.ts" },
-        { name: "nav", desc: "应用侧栏、标签页、面包屑", path: "comps/nav/tpl.ts" },
-        { name: "card", desc: "素材卡、项目卡、设计文件卡、新建卡与网格", path: "comps/card/tpl.ts" },
-        { name: "form", desc: "搜索框、输入行、表单行、上传行", path: "comps/form/tpl.ts" },
-        { name: "dialog", desc: "提示/确认/多字段表单模板，openDialog() 返回 Promise", path: "comps/dialog/extra.ts + open.ts" },
-        { name: "layout", desc: "三栏壳 tpl_shell、会话区 tpl_thread、消息 tpl_thread_message", path: "comps/layout/tpl.ts" },
-        { name: "chat-input", desc: "聊天输入区：文件区 + 可编辑输入 + 操作按钮", path: "comps/chat-input/tpl.ts" },
-        { name: "chat", desc: "聊天侧栏与消息区头/体/底", path: "comps/chat/" },
-        { name: "pagination / select", desc: "分页与下拉选择", path: "comps/pagination/index.ts + select/index.ts" },
-        { name: "loading / message", desc: "加载指示与全局提示条", path: "comps/loading/tpl.ts + message/index.ts" },
+        {
+          name: "组件约定",
+          desc: "include、data-action 事件与样式约定",
+          path: "docs/comps/index.md",
+        },
+        {
+          name: "page",
+          desc: "页头、工具条、区块头、空状态、设置列表",
+          path: "comps/page/tpl.ts",
+        },
+        {
+          name: "nav",
+          desc: "应用侧栏、标签页、面包屑",
+          path: "comps/nav/tpl.ts",
+        },
+        {
+          name: "card",
+          desc: "素材卡、项目卡、设计文件卡、新建卡与网格",
+          path: "comps/card/tpl.ts",
+        },
+        {
+          name: "form",
+          desc: "搜索框、输入行、表单行、上传行",
+          path: "comps/form/tpl.ts",
+        },
+        {
+          name: "dialog",
+          desc: "提示/确认/多字段表单模板，openDialog() 返回 Promise",
+          path: "comps/dialog/extra.ts + open.ts",
+        },
+        {
+          name: "layout",
+          desc: "三栏壳 tpl_shell、会话区 tpl_thread、消息 tpl_thread_message",
+          path: "comps/layout/tpl.ts",
+        },
+        {
+          name: "chat",
+          desc: "聊天侧栏、消息区与聊天输入区",
+          path: "comps/chat/ + chat-input/",
+        },
+        {
+          name: "pagination / select",
+          desc: "分页与下拉选择",
+          path: "comps/pagination/index.ts + select/index.ts",
+        },
+        {
+          name: "loading / message",
+          desc: "加载指示与全局提示条",
+          path: "comps/loading/tpl.ts + message/index.ts",
+        },
       ],
     },
     {
-      key: "styles",
-      title: "布局与样式",
-      extra: "funxdata/stylesheet",
+      key: "template",
+      title: "Template 页面",
+      extra: "template/*",
       items: [
-        { name: "样式来源", desc: "本库不维护 CSS；tpl-*、vg-*、token 与图标统一由 funxdata/stylesheet 提供", path: "https://github.com/funxdata/stylesheet" },
-        { name: "尺寸 token", desc: "--tpl-aside-width、--tpl-thread-width、--tpl-gap、--tpl-radius 等，比例参考 Tailwind spacing", path: "https://github.com/funxdata/stylesheet" },
-        { name: "颜色 token", desc: "--primary、--neutral、--surface 等，来自 stylesheet", path: "https://github.com/funxdata/stylesheet" },
-        { name: "控件类", desc: "vg-*、btn-*、vg-icon 来自 stylesheet 的控件产物", path: "docs/style-binding.md" },
-        { name: "无动画约定", desc: "不使用 transition / animation / translate 入场；只做静态布局与 hover 状态", path: "docs/layout.md" },
-        { name: "样式问题", desc: "缺失类、token、间距或响应式问题请提交到 funxdata/stylesheet/issues", path: "https://github.com/funxdata/stylesheet/issues" },
-        { name: "响应式", desc: "1024px 隐藏右栏，768px 收窄侧栏与网格间距", path: "https://github.com/funxdata/stylesheet" },
-      ],
-    },
-    {
-      key: "usage",
-      title: "接入步骤",
-      items: [
-        { name: "0. 本地预览", desc: "deno task view 默认打开 docs_tpl（#docs）", path: "src/app.ts" },
-        { name: "1. 注册模板", desc: "registerTemplates(tpl) 同时写入同步/异步缓存，include 才能生效", path: "src/templates.ts" },
-        { name: "2. 渲染页面", desc: "app_tpl + { aside, page: 'material_tpl', pageData }", path: "src/app.ts" },
-        { name: "3. 绑定事件", desc: "模板只输出 data-action，交互统一走事件委托", path: "src/app.ts" },
-        { name: "4. 引用样式", desc: "从 funxdata/stylesheet 引用发布产物；本库不注入、不维护 CSS", path: "https://github.com/funxdata/stylesheet" },
-        { name: "5. 本地验证", desc: "src/ 是演示与验证入口，相当于测试文件，不发布", path: "src/app.ts" },
+        {
+          name: "页面契约",
+          desc: "页面数据公共字段、渲染示例与新增页面步骤",
+          path: "docs/template/index.md",
+        },
+        {
+          name: "app_tpl",
+          desc: "左侧图标栏 + 主内容壳",
+          path: "template/app/index.ts",
+        },
+        {
+          name: "material_tpl",
+          desc: "素材管理：页头、搜索、类型标签、卡片网格、分页",
+          path: "template/material/index.ts",
+        },
+        {
+          name: "project_tpl",
+          desc: "所有项目：搜索、归档筛选、新建卡、项目卡片",
+          path: "template/project/index.ts",
+        },
+        {
+          name: "workspace_tpl",
+          desc: "工作区：文件/设置标签、面包屑、设计文件卡片",
+          path: "template/workspace/index.ts",
+        },
+        {
+          name: "setting_tpl",
+          desc: "设置：标签页、设置列表、设计软件分组",
+          path: "template/setting/index.ts",
+        },
+        {
+          name: "docs_tpl",
+          desc: "本文档页，使用 stylesheet 文档站布局",
+          path: "template/docs/index.ts",
+        },
+        {
+          name: "chattpl",
+          desc: "聊天三栏页，沿用原 chat 组件",
+          path: "template/chat/index.ts",
+        },
       ],
     },
   ],

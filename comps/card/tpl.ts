@@ -8,7 +8,7 @@ export const tpl_media_card = `
     <div class="tpl-card-tools">
       <div class="vg-dropdowns">
         <button class="vg-btn btn-icons btn-size-sm" type="button" data-action="menu" title="更多">
-          <i class="vg-icon ic-dots"></i>
+          <i class="vg-icon icon-dots"></i>
         </button>
         <ul class="vg-dropdowns-content hide">
           <% it.actions.forEach(function(action){ %>
@@ -24,7 +24,7 @@ export const tpl_media_card = `
     <% if (it.cover) { %>
       <img src="<%= it.cover %>" alt="<%= it.name %>">
     <% } else { %>
-      <i class="vg-icon ic-folder-off tpl-card-placeholder"></i>
+      <i class="vg-icon icon-folder-off tpl-card-placeholder"></i>
     <% } %>
   </div>
 
@@ -95,7 +95,7 @@ export const tpl_design_card = `
 /** 新建卡片：接收 { key, title, icon? } */
 export const tpl_add_card = `
 <button class="tpl-add-card" type="button" data-action="<%= it.key %>">
-  <i class="vg-icon <%= it.icon || 'ic-plus' %> tpl-add-card-icon"></i>
+  <i class="vg-icon <%= it.icon || 'icon-plus' %> tpl-add-card-icon"></i>
   <span class="tpl-add-card-text"><%= it.title %></span>
 </button>
 `;

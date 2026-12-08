@@ -83,7 +83,7 @@ export const tpl_thread = `
         </div>
       <% } %>
 
-      <% (it.messages || []).forEach(function(message){ %>
+      <% ;(it.messages || []).forEach(function(message){ %>
         <%~ include("tpl_thread_message", message) %>
       <% }) %>
     </div>
@@ -98,10 +98,10 @@ export const tpl_thread = `
              data-placeholder="<%= it.composerPlaceholder || '输入消息' %>"></div>
         <div class="tpl-thread-composer-actions">
           <button class="vg-btn btn-size-sm" type="button" data-action="attach">
-            <i class="vg-icon ic-plus"></i>
+            <i class="vg-icon icon-plus"></i>
           </button>
           <button class="vg-btn btn-size-sm is-end" type="button" data-action="send">
-            <i class="vg-icon ic-arrow-up"></i>
+            <i class="vg-icon icon-arrow-up"></i>
           </button>
         </div>
       </div>

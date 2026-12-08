@@ -25,3 +25,20 @@ export type {
   DialogOptions,
   DialogResult,
 };
+
+export type { AccordionData, AccordionItem } from "../comps/accordion/tpl.ts";
+export type { AvatarData } from "../comps/avatar/tpl.ts";
+export type { DrawerData } from "../comps/drawer/tpl.ts";
+export type { DropdownData, DropdownItem } from "../comps/dropdown/tpl.ts";
+export type { FooterData, FooterLink } from "../comps/footer/tpl.ts";
+export type { FrameManagerData } from "../comps/frame-manager/tpl.ts";
+export type { HeaderData, HeaderNavItem } from "../comps/header/tpl.ts";
+export type { MainData } from "../comps/main/tpl.ts";
+export type { MenusData, MenuItem } from "../comps/menus/tpl.ts";
+export type { MessageData, MessageType } from "../comps/message/tpl.ts";
+export type { Model3DData } from "../comps/model3d/tpl.ts";
+export type { ModuleStep, ModuleStepsData } from "../comps/module/tpl.ts";
+export type { OpenFolderData, OpenFolderPathItem } from "../comps/open-folder/tpl.ts";
+export type { ProgressData } from "../comps/progress/tpl.ts";
+export type { TooltipData, TooltipPosition } from "../comps/tooltip/tpl.ts";
+export type { VideoData, VideoTrack } from "../comps/video/tpl.ts";

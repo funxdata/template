@@ -3,10 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <title>ui-template</title>
-  <link rel="stylesheet" href="https://static.funxdata.com/release/css/css-manage33031.css">
-  <link rel="stylesheet" href="https://static.funxdata.com/release/font20250304/icons.css">
-  <!-- 样式统一由 https://github.com/funxdata/stylesheet 提供，本页不内联样式 -->
-  <script type="module" src="https://uicdn.funxdata.com/uxpages/0.0.18/browser.js"></script>
+  <!-- 样式统一由 https://github.com/funxdata/stylesheet 提供；文档站滚动兜底见下方 style -->
+  <link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.2/funxmark.css">
+  <link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.2/funxui.css">
+  <link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.2/funxchat.css">
+  <link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.2/funxdocs.css">
+  <link rel="stylesheet" href="https://packages.funxdata.com/webs/icons/0.1.0/ic.css">
+  <style>
+    /* 文档站滚动兜底：长文档在固定头部下由主内容区独立滚动 */
+    .doc-main {
+      height: calc(100vh - 4rem);
+      max-height: calc(100vh - 4rem);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script type="module" src="https://uicdn.funxdata.com/uxpages/0.0.26/router.js"></script>
+  <script type="module" src="https://uicdn.funxdata.com/uxpages/0.0.26/browser.js"></script>
 </head>
 <body>
   <div id="app">
@@ -14,5 +28,5 @@
   <div id="popup">
   </div>
 </body>
-<script type="module" src="./src/app.ts"></script>
+<script type="module" src="/src/app.ts"></script>
 </html>

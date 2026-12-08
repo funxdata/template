@@ -4,12 +4,12 @@
 为业务项目提供页面骨架、组件模板与类型规范。
 
 模板按 `element/`（最小元素）→ `comps/`（组合组件）→ `template/`（页面模板）三层组织，
-依赖只能从下往上，详见 [`docs/architecture.md`](./docs/architecture.md)。
+依赖只能从下往上，详见 [`docs/guide/architecture.md`](./docs/guide/architecture.md)。
 
 - 本库只提供结构、组件与类型契约，不维护 CSS。
 - 所有样式统一由 [`funxdata/stylesheet`](https://github.com/funxdata/stylesheet) 提供；
   样式问题请提交到该仓库的 issues。
-- `src/` 是演示与验证入口，相当于项目中的测试文件，不发布。
+- `src/` 是文档站入口，相当于项目中的测试文件，不发布。
 
 #### 安装
 
@@ -40,21 +40,25 @@ deno add jsr:@funxdata/template
 | `project_tpl` | 项目列表：搜索/归档筛选/新建卡/卡片网格 | `project/workspace_ui` |
 | `workspace_tpl` | 工作区：文件/设置标签、面包屑、设计文件卡片 | `project/workspace_ui` |
 | `setting_tpl` | 设置：标签页、设置列表、设计软件分组 | `project/setting_ui` |
-| `docs_tpl` | 模板文档：三层结构/页面/组件/样式约定速查；`deno task view` 默认打开 | 本文档 |
+| `docs_tpl` | 数据驱动的模板说明页；当前演示站由 `src/app.ts` 加载 docs 下的 md | 本文档 |
 | `chattpl` | 聊天：侧栏 + 消息区 + 输入区 | `project/chat_ui` |
 
 #### 组件模板
 
 组件分为 `element/`（最小元素）与 `comps/`（组合组件）两层：
 
-- 元素：`Link`、`button_tpl`（后续按同一约定补充 icon、slider、input 等）
+- 元素：`Link`、`button_tpl`、`tpl_icon`、`tpl_label`、`tpl_image_preview`
 - 骨架：`tpl_page_header`、`tpl_page_toolbar`、`tpl_section_header`、`tpl_page_empty`、`tpl_setting_list`
 - 导航：`tpl_app_aside`、`tpl_tabs`、`tpl_breadcrumbs`
 - 卡片：`tpl_media_card`、`tpl_project_card`、`tpl_design_card`、`tpl_add_card` 及三个 `*_grid`
 - 表单：`tpl_search`、`tpl_input`、`tpl_form_row`、`tpl_upload_row`
 - 布局：`tpl_shell`（三栏壳）、`tpl_thread`（会话区）、`tpl_thread_message`
 - 对话框：`tpl_dialog_alert`、`tpl_dialog_confirm`、`tpl_dialog_form`，以及 `openDialog()`
-- 工具/行为：`message`、`DxDate`、`formatfileSize`、`pagination`、`select_option`、`loading_tpl`、`DialogBox`、`DialogPreview`
+- 基础组件：`tpl_accordion`、`tpl_avatar`、`tpl_drawer`、`tpl_dropdown`、`tpl_footer`、
+  `tpl_header` / `tpl_header_preview`、`tpl_main`、`tpl_menus`、`tpl_model3d`、
+  `tpl_module_steps`、`tpl_frame_manager`、`tpl_open_folder`、`tpl_progress`、
+  `tpl_tooltip`、`tpl_video`
+- 工具/行为：`message`、`tpl_message`、`DxDate`、`formatfileSize`、`pagination`、`select_option`、`loading_tpl`、`DialogBox`、`DialogPreview`
 
 #### 快速开始
 
@@ -93,13 +97,14 @@ document.getElementById("app")!.innerHTML = html;
 `tpl-*` 结构类、`vg-*` 控件类、颜色/尺寸 token 与图标统一由
 [`funxdata/stylesheet`](https://github.com/funxdata/stylesheet) 维护：
 
-- 业务项目直接引用 stylesheet 的发布产物（如 `css-manage<version>.css`、`icons.css`）。
+- 业务项目直接引用 stylesheet 的发布产物（`funxui.css`；文档站再加 `funxdocs.css`，
+  chat 模板再加 `funxchat.css`；图标使用 `icons` 的 `ic.css`）。
 - 模板只输出 class，不写颜色值、不写内联样式。
 - 发现样式问题（缺失类、token、间距、响应式等）请到
   [`funxdata/stylesheet/issues`](https://github.com/funxdata/stylesheet/issues) 提交，
   不在本库修改 CSS。
-- class 契约见 [`docs/style-binding.md`](./docs/style-binding.md)，
-  布局约定见 [`docs/layout.md`](./docs/layout.md)。
+- class 契约见 [`docs/guide/style-binding.md`](./docs/guide/style-binding.md)，
+  布局约定见 [`docs/guide/layout.md`](./docs/guide/layout.md)。
 
 #### 目录
 
@@ -108,8 +113,9 @@ element/      最小元素模板（button、icon、link、slider…）
 comps/        组合组件（chat-input、nav、card、dialog…）
 template/     页面模板（app/material/docs_tpl…）
 types/        页面与组件类型
-src/          演示与验证入口（默认打开 docs_tpl，不发布）
-docs/         规范与使用说明
+src/          文档站入口（加载 docs 下的 md，不发布）
+docs/         文档（guide / ele / comps / template）
+skills/       开发规范与操作手册
 ```
 
 #### 本地演示
@@ -118,18 +124,23 @@ docs/         规范与使用说明
 deno task view
 ```
 
-演示入口 `src/app.ts` 默认打开 `docs_tpl`（`#docs`），也可通过 hash 切换页面：
-`#material`、`#project`、`#workspace`、`#setting`、`#docs`。
-示例数据在 `src/demo.ts`，模板注册表在 `src/templates.ts`。
+演示入口 `src/app.ts` 是文档站，默认打开 `docs/guide/index.md`；侧栏按
+guide / ele / comps / template 加载对应模块的 md。路由由 `@funxdata/pages` 的
+`GlobalPagesRouter` 管理，`index.html` 加载 `router.js` 与 `browser.js`。
+旧地址 `#material`、`#project`、`#workspace`、`#setting` 会映射到对应的页面模板文档。
+md 中的 HTML 代码块会直接渲染为预览，套用 stylesheet 样式。
 `index.html` 直接引用 stylesheet 的发布产物，仓库内不维护样式；`src/` 只用于人工验证
 模板结构与交互，不进入 JSR 发布包。
 
 #### 规范文档
 
-- [`docs/architecture.md`](./docs/architecture.md)：element → comps → template 三层结构与依赖方向
-- [`docs/standards.md`](./docs/standards.md)：项目定位、目录职责与开发规范
-- [`docs/publishing.md`](./docs/publishing.md)：JSR 发布流程、评分项与入口文档要求
-- [`docs/pages.md`](./docs/pages.md)：页面模板与数据契约
-- [`docs/components.md`](./docs/components.md)：element/comps 组件与 include/事件约定
-- [`docs/layout.md`](./docs/layout.md)：布局体系与无动画约定
-- [`docs/style-binding.md`](./docs/style-binding.md)：样式来源与 class 契约
+- [`docs/guide/index.md`](./docs/guide/index.md)：文档入口与分层说明
+- [`docs/guide/architecture.md`](./docs/guide/architecture.md)：element → comps → template 三层结构与依赖方向
+- [`docs/guide/standards.md`](./docs/guide/standards.md)：项目定位、目录职责与开发规范
+- [`docs/guide/layout.md`](./docs/guide/layout.md)：布局体系与无动画约定
+- [`docs/guide/style-binding.md`](./docs/guide/style-binding.md)：样式来源与 class 契约
+- [`docs/guide/publishing.md`](./docs/guide/publishing.md)：JSR 发布流程、评分项与入口文档要求
+- [`docs/ele/index.md`](./docs/ele/index.md)：最小元素模板（每个元素一份 md）
+- [`docs/comps/index.md`](./docs/comps/index.md)：组合组件与 include/事件约定（每个组件一份 md）
+- [`docs/template/index.md`](./docs/template/index.md)：页面模板与数据契约（每个页面一份 md）
+- [`skills/README.md`](./skills/README.md)：开发规范与操作手册

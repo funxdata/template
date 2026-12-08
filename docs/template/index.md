@@ -2,10 +2,22 @@
 
 页面模板属于 `template/` 层，是三层结构的最上层：由 `comps/` 组件和 `element/` 元素
 组合出完整页面布局与数据契约。依赖方向：`element ← comps ← template`，
-详见 [`architecture.md`](./architecture.md)。
+详见 [`../guide/architecture.md`](../guide/architecture.md)。
 
 所有页面模板位于 `template/`，通过 `registerTemplates(tpl)` 注册后，
 用 `app_tpl` 的 `page` / `pageData` 动态组合。
+
+## 模块文档
+
+| 模块 | 文档 |
+| --- | --- |
+| app | [`app.md`](./app.md) |
+| material | [`material.md`](./material.md) |
+| project | [`project.md`](./project.md) |
+| workspace | [`workspace.md`](./workspace.md) |
+| setting | [`setting.md`](./setting.md) |
+| docs | [`docs.md`](./docs.md) |
+| chat | [`chat.md`](./chat.md) |
 
 ---
 
@@ -18,7 +30,7 @@
 | `project_tpl` | `template/project/index.ts` | `workspace_ui` 所有项目 | 页头 → 搜索/筛选/分页 → 新建卡 + 项目卡 |
 | `workspace_tpl` | `template/workspace/index.ts` | `workspace_ui` 工作区 | 页头 → 文件/设置标签 + 面包屑 → 设计文件卡 |
 | `setting_tpl` | `template/setting/index.ts` | `setting_ui` / `init_ui` / `workspace_ui` | 页头 → 标签页 → 设置列表 → 软件分组 |
-| `docs_tpl` | `template/docs/index.ts` | 本文档页；`deno task view` 默认打开 | 页头 → 多个说明区块 |
+| `docs_tpl` | `template/docs/index.ts` | 数据驱动说明页；当前演示站由 `src/app.ts` 加载 docs 下的 md | 顶部导航 + 分类侧栏 + 内容 |
 | `chattpl` | `template/chat/index.ts` | `chat_ui` | 三栏聊天（沿用原组件） |
 
 ---
@@ -108,7 +120,7 @@
 ```
 
 用于内部文档页/演示页，把「模块介绍」和「版面」放在一起。
-`deno task view` 默认打开 `docs_tpl`（`#docs`）。
+当前演示站由 `src/app.ts` 直接加载 `docs/` 下的 md；`docs_tpl` 保留为数据驱动说明页。
 
 ### `app_tpl`
 
@@ -141,8 +153,8 @@ const html = await tpl.renderStringAsync(app_tpl, {
     logo: "/logo.png",
     home: "#material",
     items: [
-      { href: "#material", icon: "ic-folder-on", title: "素材", active: true },
-      { href: "#setting", icon: "ic-setting", title: "设置" },
+      { href: "#material", icon: "icon-folder-on", title: "素材", active: true },
+      { href: "#setting", icon: "icon-setting", title: "设置" },
     ],
     user: { name: "funxdata", avatar: "/avatar.png" },
   },
@@ -169,9 +181,8 @@ document.getElementById("app")!.innerHTML = html;
 3. 在同文件导出 `<Name>PageData` 类型，继承 `PageBase`。
 4. 在 `template/index.ts` 导出模板与类型。
 5. 在 `src/templates.ts` 的 `templates` 注册表加一项。
-6. 在 `src/demo.ts` 的 `pages` / `pageMap` 加演示数据（仅 demo 需要），
-   并在 `docsPage` 补文档条目。
-7. 在 `docs/style-binding.md` 补 class 映射；需要新样式时到 `funxdata/stylesheet` 提 issue/PR。
+6. 在 `docs/template/` 添加页面 md，并在 `src/app.ts` 的 `DOC_GROUPS` 登记。
+7. 在 `docs/guide/style-binding.md` 补 class 映射；需要新样式时到 `funxdata/stylesheet` 提 issue/PR。
 
 约束：
 

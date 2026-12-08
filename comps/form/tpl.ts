@@ -3,7 +3,7 @@
 /** 搜索框：接收 SearchConfig */
 export const tpl_search = `
 <label class="tpl-search">
-  <i class="vg-icon ic-search tpl-search-icon"></i>
+  <i class="vg-icon icon-search tpl-search-icon"></i>
   <input id="<%= it.id || 'tpl_search' %>"
          type="search"
          placeholder="<%= it.placeholder || '搜索' %>"

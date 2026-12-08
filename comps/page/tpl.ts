@@ -82,7 +82,7 @@ export const tpl_section_header = `
 /** 空状态：接收 { empty: EmptyState } */
 export const tpl_page_empty = `
 <div class="tpl-empty">
-  <i class="vg-icon <%= (it.empty && it.empty.icon) || 'ic-folder-off' %> tpl-empty-icon"></i>
+  <i class="vg-icon <%= (it.empty && it.empty.icon) || 'icon-folder-off' %> tpl-empty-icon"></i>
   <p class="tpl-empty-title"><%= (it.empty && it.empty.title) || '暂无内容' %></p>
   <% if (it.empty && it.empty.description) { %>
     <p class="tpl-empty-desc"><%= it.empty.description %></p>

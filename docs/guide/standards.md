@@ -11,7 +11,7 @@
 - 本库是**前端结构模板与组件规范库**，为业务项目提供页面骨架、组件模板和公共类型。
 - **不维护样式**：CSS 统一由 [`funxdata/stylesheet`](https://github.com/funxdata/stylesheet) 提供；
   样式问题请到该仓库提 issue。
-- **不维护 `tests/` 目录**：`src/` 就是演示与验证入口，相当于项目中的测试文件。
+- **不维护 `tests/` 目录**：`src/` 就是文档站入口，相当于项目中的测试文件。
 - **不发布业务代码**：`src/` 不进入 JSR 发布包。
 
 ---
@@ -34,7 +34,8 @@
 | `types/` | 公共类型与类型聚合导出 | 是 |
 | `src/` | 演示、示例数据、验证入口 | 否 |
 | `assets/` | 历史素材，不参与组件发布 | 否 |
-| `docs/` | 规范与使用说明 | 是 |
+| `docs/` | 文档（guide / ele / comps / template） | 是 |
+| `skills/` | 开发规范与操作手册 | 是 |
 
 ---
 
@@ -79,11 +80,15 @@
 
 ## 6. 演示与验证规范
 
-- `src/` 是人工验证入口：`deno task view` 默认打开 `docs_tpl`（`#docs`），
-  也可通过 hash 切换 `#material`、`#project`、`#workspace`、`#setting`、`#docs`。
-- `src/demo.ts` 提供页面示例数据，`src/templates.ts` 负责模板注册。
+- `src/` 是文档站入口：`deno task view` 默认打开 `docs/guide/index.md`，
+  侧栏按 guide / ele / comps / template 加载模块文档；旧地址 `#material` 等会映射到
+  对应的页面模板文档。
+- 每个 element / comps / template 模块在 `docs/` 下有对应 md；md 中的 HTML 代码块
+  会渲染为预览，套用 stylesheet 样式。
 - `src/` 不进入发布包；不新建 `tests/`，不写冒烟测试。
-- 修改组件或页面后至少运行：
+- 开发过程中直接修改，不自行启动预览或截图，由用户在已运行的页面确认；
+  详见 [`../../skills/no-verify-during-dev.md`](../../skills/no-verify-during-dev.md)。
+- 发布前执行：
 
 ```bash
 deno check $(git ls-files '*.ts')
@@ -102,5 +107,6 @@ deno publish --dry-run --allow-slow-types --allow-dirty
   详见 [`architecture.md`](./architecture.md)。
 - 删除组件/导出时同步删除其类型、注册项和文档。
 - README、`docs/` 与代码保持一致；版本号与 `deno.json` 一致。
-- 新增页面时按 [`pages.md`](./pages.md) 的步骤注册模板、类型与演示数据；
-  新增组件时按 [`components.md`](./components.md) 的约定导出和注册。
+- 新增页面时按 [`../template/index.md`](../template/index.md) 的步骤注册模板、类型与演示数据；
+  新增元素时按 [`../ele/index.md`](../ele/index.md)、新增组件时按
+  [`../comps/index.md`](../comps/index.md) 的约定导出和注册。

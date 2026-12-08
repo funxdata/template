@@ -1,29 +1,53 @@
-# 组件模板说明
+# 组合组件模板
 
-本库的组件分为两层：
+`comps/` 是由 element 和/或其他 comps 组合而成、具有明确布局或交互语义的可复用区块。
+它负责把元素组织起来，但不负责整页数据编排。
 
-- `element/`：最小元素，单一语义，如按钮、图标、链接、滑块。
-- `comps/`：组合组件，由 element 和/或其他 comps 组合，如 chat-input、nav、card。
+依赖方向：`element ← comps ← template`，完整说明见
+[`../guide/architecture.md`](../guide/architecture.md)。
 
-依赖方向只能从下往上：`element ← comps ← template`。完整说明见
-[`architecture.md`](./architecture.md)。
+组件全部是字符串模板，通过 `include("模板名", data)` 组合；被 include 的模板拿到的
+data 就是它的 `it`。
 
-组件全部是字符串模板，通过 `include("模板名", data)` 组合。
-被 include 的模板拿到的 data 就是它的 `it`。
+## 模块文档
+
+| 模块 | 文档 |
+| --- | --- |
+| page | [`page.md`](./page.md) |
+| nav | [`nav.md`](./nav.md) |
+| card | [`card.md`](./card.md) |
+| form | [`form.md`](./form.md) |
+| dialog | [`dialog.md`](./dialog.md) |
+| layout | [`layout.md`](./layout.md) |
+| chat | [`chat.md`](./chat.md) |
+| chat-input | [`chat-input.md`](./chat-input.md) |
+| pagination | [`pagination.md`](./pagination.md) |
+| select | [`select.md`](./select.md) |
+| loading | [`loading.md`](./loading.md) |
+| message | [`message.md`](./message.md) |
+| formate | [`formate.md`](./formate.md) |
+| utils | [`utils.md`](./utils.md) |
+| accordion | [`accordion.md`](./accordion.md) |
+| avatar | [`avatar.md`](./avatar.md) |
+| drawer | [`drawer.md`](./drawer.md) |
+| dropdown | [`dropdown.md`](./dropdown.md) |
+| footer | [`footer.md`](./footer.md) |
+| frame-manager | [`frame-manager.md`](./frame-manager.md) |
+| header | [`header.md`](./header.md) |
+| main | [`main.md`](./main.md) |
+| menus | [`menus.md`](./menus.md) |
+| model3d | [`model3d.md`](./model3d.md) |
+| module | [`module.md`](./module.md) |
+| open-folder | [`open-folder.md`](./open-folder.md) |
+| progress | [`progress.md`](./progress.md) |
+| tooltip | [`tooltip.md`](./tooltip.md) |
+| video | [`video.md`](./video.md) |
 
 ---
 
-## 1. element 清单
+---
 
-| 名称 | 文件 | 说明 |
-| --- | --- | --- |
-| `Link` | `element/link/index.ts` | 链接元素，接收 `href` / `text` / `type` / `size` |
-| `button_tpl` | `element/link/button.ts` | 按钮元素，接收 `text` / `btn_type` / `btn_size` |
-
-`element` 模板如果要被 `include`，需要先在 `src/templates.ts` 注册；
-当前 `Link` / `button_tpl` 未注册，可直接 `renderString` 使用。
-
-## 2. comps 清单
+## 1. comps 清单
 
 以下组件由 element 和/或其他 comps 组合而成。
 
@@ -109,7 +133,7 @@ if (result.confirmed) {
 
 ---
 
-## 3. include 约定
+## 2. include 约定
 
 - 子模板的数据就是 `it`：`include("tpl_media_card", item)`。
 - 需要包一层时显式写：`include("tpl_page_empty", { empty: it.empty })`。
@@ -119,7 +143,7 @@ if (result.confirmed) {
 
 ---
 
-## 4. 事件约定
+## 3. 事件约定
 
 模板不绑定事件，只输出 `data-action`：
 
@@ -141,25 +165,24 @@ app.addEventListener("click", (event) => {
 
 ---
 
-## 5. 样式约定
+## 4. 样式约定
 
 | 用途 | 类 |
 | --- | --- |
 | 页面骨架 | `tpl-page*`、`tpl-shell*`、`tpl-thread*` |
 | 列表/卡片 | `tpl-grid`、`tpl-card*`、`tpl-setting-*` |
 | 控件 | `vg-btn`、`vg-icon`、`vg-avatar`、`vg-dropdowns`、`vg-dialog-*` |
-| 颜色 | 只引用 `var(--primary)` 等 token |
 
 新增组件时：
 
 1. 先看现有 `tpl-*` 类能否复用；
 2. 需要新类时，到 [`funxdata/stylesheet`](https://github.com/funxdata/stylesheet) 提 issue/PR，
-   并同步 `docs/style-binding.md` 的 class 映射；
-3. 不引入 transition / animation。
+   并同步 [`../guide/style-binding.md`](../guide/style-binding.md) 的 class 映射；
+3. 不引入 transition / animation，不写内联样式。
 
 ---
 
-## 6. 选择 element 还是 comps
+## 5. 选择 element 还是 comps
 
 | 需求 | 放哪层 |
 | --- | --- |
@@ -167,4 +190,5 @@ app.addEventListener("click", (event) => {
 | 多个元素组成的可复用区块（搜索框 + 按钮、卡片、导航列表、聊天输入区） | `comps/` |
 | 整页布局与页面数据 | `template/` |
 
-判断标准与依赖方向见 [`architecture.md`](./architecture.md)。
+判断标准与依赖方向见 [`../guide/architecture.md`](../guide/architecture.md)，
+最小元素见 [`../ele/index.md`](../ele/index.md)。

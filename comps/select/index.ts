@@ -11,8 +11,8 @@ export const select_option:select_option_type = async (node:HTMLElement,cfg_data
     const select_items = content.querySelectorAll<HTMLElement>(".vg-dropdowns-li");
     select_btn.onclick= ()=>{
         content.classList.toggle("hide");
-        title_i.classList.toggle("ic-down");
-        title_i.classList.toggle("ic-up");
+        title_i.classList.toggle("icon-down");
+        title_i.classList.toggle("icon-up");
     }
     // 绑定事件
     for (let index = 0; index < select_items.length; index++) {
@@ -20,8 +20,8 @@ export const select_option:select_option_type = async (node:HTMLElement,cfg_data
         select_item.onclick = ()=>{
             const uuid = select_item.dataset.uuid ?? "";
             title_p.innerText = select_item.innerText;
-            title_i.classList.toggle("ic-down");
-            title_i.classList.toggle("ic-up");
+            title_i.classList.toggle("icon-down");
+            title_i.classList.toggle("icon-up");
             content.classList.toggle("hide");
             cb(uuid)
         }

@@ -7,13 +7,13 @@ export const selecttpl =
         <% if (it.option_uid == item.uuid) { %>
         <button class="vg-btn btn-block btn-size-sm" data-uuid="<%=item.uuid%>">
             <p class="mr-4 flex1 text-overflow"><%=item[it.field_name]%></p>
-            <i class="vg-icon ic-down"></i>
+            <i class="vg-icon icon-down"></i>
         </button>
         <% } %>
     <% }) } else {  %>
     <button class="vg-btn btn-block btn-size-sm">
         <p class="mr-4 flex1 text-overflow"><%=it.placeholder%></p>
-        <i class="vg-icon ic-down"></i>
+        <i class="vg-icon icon-down"></i>
     </button>
 <% } %>
 </div>

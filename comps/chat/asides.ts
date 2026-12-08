@@ -6,19 +6,19 @@ export const aside_header = `
                     <img width="28" src="https://book.funxdata.com/public/img/webmanage/logo-sm.png" alt="logo">
                 </div>
             <button class="vg-aside-chatgpt-header-right row align-center justify-center h-36 w-36 ml-4 border-radius-lg">
-                <i class="vg-icon ic-list font-size-18"></i>
+                <i class="vg-icon icon-list font-size-18"></i>
             </button>
             </div>
         </div>
         <ul class="flex flex-col mt-4 space-y-1 px-2">
             <li>
                 <div class="row align-center justify-center prow-8 pl-12 w-auto">
-                    <i class="vg-icon ic-search font-size-16"></i><span>新对话框</span>
+                    <i class="vg-icon icon-search font-size-16"></i><span>新对话框</span>
                 </div>
             </li>
             <li>
                 <div class="row align-center justify-center prow-8 pl-12 w-auto">
-                    <i class="vg-icon ic-search font-size-16"></i><span>搜索</span>
+                    <i class="vg-icon icon-search font-size-16"></i><span>搜索</span>
                 </div> 
             </li>
             <li>
@@ -37,7 +37,7 @@ export const aside_body = `
         <div class="pcol-8 mt-2 mb-8 h-auto">
             <div class="row align-center">
                 <div class="row align-center justify-center prow-8 pl-12 w-auto">
-                    <i class="vg-icon ic-search font-size-16"></i>
+                    <i class="vg-icon icon-search font-size-16"></i>
                 </div>
                 <input class="row prow-6 pl-10 pr-16 font-size-14" placeholder="搜索">
                 </div>

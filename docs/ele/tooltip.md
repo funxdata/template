@@ -1,12 +1,12 @@
 # tooltip 提示
 
-`comps/tooltip/tpl.ts` 提供 `tpl_tooltip`：`vg-tooltip` + `tooltip-position-*`，
+`element/tooltip/index.ts` 提供 `tpl_tooltip`：`vg-tooltip` + `tooltip-position-*`，
 默认依赖 CSS hover / focus 展示。
 
 ## 用法
 
 ```ts
-import { tpl_tooltip } from "@funxdata/template/uicomps";
+import { tpl_tooltip } from "@funxdata/template/uiele";
 
 const html = tpl.renderString(tpl_tooltip, {
   content: "最多 20 个字符",

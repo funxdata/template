@@ -21,7 +21,7 @@ data 就是它的 `it`。
 `element` 模板如果要被 `include`，需要先在 `src/templates.ts` 注册；
 当前 `Link` / `button_tpl` 未注册，可直接 `renderString` 使用。
 
-模块文档：[`link.md`](./link.md)、[`icon.md`](./icon.md)、[`label.md`](./label.md)、[`images.md`](./images.md)。
+模块文档：[`link.md`](./link.md)、[`icon.md`](./icon.md)、[`label.md`](./label.md)、[`images.md`](./images.md)、[`avatar.md`](./avatar.md)、[`loading.md`](./loading.md)、[`model3d.md`](./model3d.md)、[`progress.md`](./progress.md)、[`tooltip.md`](./tooltip.md)、[`video.md`](./video.md)、[`rate.md`](./rate.md)。
 
 ---
 

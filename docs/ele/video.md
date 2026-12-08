@@ -1,12 +1,12 @@
 # video 视频
 
-`comps/video/tpl.ts` 提供 `tpl_video`：兼容 video.js 的 class，
+`element/video/index.ts` 提供 `tpl_video`：兼容 video.js 的 class，
 但不引入 video.js 运行时。
 
 ## 用法
 
 ```ts
-import { tpl_video } from "@funxdata/template/uicomps";
+import { tpl_video } from "@funxdata/template/uiele";
 
 const html = tpl.renderString(tpl_video, {
   src: "/video/demo.mp4",

@@ -42,23 +42,33 @@ deno add jsr:@funxdata/template
 | `setting_tpl` | 设置：标签页、设置列表、设计软件分组 | `project/setting_ui` |
 | `docs_tpl` | 数据驱动的模板说明页；当前演示站由 `src/app.ts` 加载 docs 下的 md | 本文档 |
 | `chattpl` | 聊天：侧栏 + 消息区 + 输入区 | `project/chat_ui` |
+| `list_tpl` | 列表页：标题/tabs/工具栏/表格/分页 | 后台列表页 |
+| `form_tpl` | 编辑页：抽屉/分组字段/底部操作 | 后台编辑页 |
+| `dashboard_tpl` | 工作台：指标卡/快捷操作/最近活动 | Arco Pro Workplace |
+| `result_tpl` | 结果页：成功/警告/失败/信息 | Element Plus Result |
+| `exception_tpl` | 异常页：403/404/500 | Arco Pro Exception |
+| `detail_tpl` | 详情页：页头/操作/描述字段 | Arco Pro Detail |
 
 #### 组件模板
 
 组件分为 `element/`（最小元素）与 `comps/`（组合组件）两层：
 
-- 元素：`Link`、`button_tpl`、`tpl_icon`、`tpl_label`、`tpl_image_preview`
-- 骨架：`tpl_page_header`、`tpl_page_toolbar`、`tpl_section_header`、`tpl_page_empty`、`tpl_setting_list`
-- 导航：`tpl_app_aside`、`tpl_tabs`、`tpl_breadcrumbs`
-- 卡片：`tpl_media_card`、`tpl_project_card`、`tpl_design_card`、`tpl_add_card` 及三个 `*_grid`
-- 表单：`tpl_search`、`tpl_input`、`tpl_form_row`、`tpl_upload_row`
+- 元素：`Link`、`button_tpl`、`tpl_icon`、`tpl_label`、`tpl_image_preview`、
+  `tpl_avatar`、`loading_tpl`、`tpl_model3d`、`tpl_progress`、`tpl_tooltip`、`tpl_video`、`tpl_rate`
+- 骨架：`tpl_page_header`、`tpl_page_toolbar`、`tpl_section_header`、`tpl_page_empty`、`tpl_setting_list`、`tpl_list_page`
+- 导航：`tpl_app_aside`、`tpl_tabs`、`tpl_breadcrumbs`、`tpl_vg_tabs`
+- 卡片：`tpl_media_card`、`tpl_project_card`、`tpl_design_card`、`tpl_add_card` 及三个 `*_grid`；
+  旧项目卡片 `tpl_project_card_v2`、`tpl_file_card`、`tpl_project_add_card`
+- 表单：`tpl_search`、`tpl_input`、`tpl_form_row`、`tpl_upload_row`；
+  字段模板 `tpl_field`、`tpl_field_input`、`tpl_field_textarea`、`tpl_field_select`、
+  `tpl_field_upload`、`tpl_form_section`、`tpl_form_actions`、`tpl_drawer_form`
+- 表格：`tpl_table`、`tpl_table_set`、`tpl_table_setting`
 - 布局：`tpl_shell`（三栏壳）、`tpl_thread`（会话区）、`tpl_thread_message`
 - 对话框：`tpl_dialog_alert`、`tpl_dialog_confirm`、`tpl_dialog_form`，以及 `openDialog()`
-- 基础组件：`tpl_accordion`、`tpl_avatar`、`tpl_drawer`、`tpl_dropdown`、`tpl_footer`、
-  `tpl_header` / `tpl_header_preview`、`tpl_main`、`tpl_menus`、`tpl_model3d`、
-  `tpl_module_steps`、`tpl_frame_manager`、`tpl_open_folder`、`tpl_progress`、
-  `tpl_tooltip`、`tpl_video`
-- 工具/行为：`message`、`tpl_message`、`DxDate`、`formatfileSize`、`pagination`、`select_option`、`loading_tpl`、`DialogBox`、`DialogPreview`
+- 基础组件：`tpl_accordion`、`tpl_drawer`、`tpl_dropdown`、`tpl_footer`、
+  `tpl_header` / `tpl_header_preview`、`tpl_main`、`tpl_menus`、`tpl_module_steps`、
+  `tpl_frame_manager`、`tpl_open_folder`、`tpl_statistic`
+- 工具/行为：`message`、`tpl_message`、`DxDate`、`formatfileSize`、`pagination`、`select_option`、`DialogBox`、`DialogPreview`
 
 #### 快速开始
 

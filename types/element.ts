@@ -18,3 +18,9 @@ export type {
   ImagePreviewData,
   ImagePreviewItem,
 } from "../element/images/types.ts";
+export type { AvatarData } from "../element/avatar/index.ts";
+export type { Model3DData } from "../element/model3d/index.ts";
+export type { ProgressData } from "../element/progress/index.ts";
+export type { TooltipData, TooltipPosition } from "../element/tooltip/index.ts";
+export type { VideoData, VideoTrack } from "../element/video/index.ts";
+export type { RateData } from "../element/rate/types.ts";

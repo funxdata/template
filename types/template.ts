@@ -14,3 +14,9 @@ export type {
   DocSection,
 } from "../template/docs/index.ts";
 export type { ChatPageData } from "../template/chat/types.ts";
+export type { ListPageData } from "../template/list/index.ts";
+export type { FormPageData, FormSection } from "../template/form/index.ts";
+export type { DashboardPageData, DashboardAction, DashboardActivity } from "../template/dashboard/index.ts";
+export type { ResultPageData, ResultAction, ResultStatus } from "../template/result/index.ts";
+export type { ExceptionPageData } from "../template/exception/index.ts";
+export type { DetailPageData, DetailItem, DetailAction } from "../template/detail/index.ts";

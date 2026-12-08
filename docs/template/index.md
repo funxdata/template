@@ -18,6 +18,12 @@
 | setting | [`setting.md`](./setting.md) |
 | docs | [`docs.md`](./docs.md) |
 | chat | [`chat.md`](./chat.md) |
+| list | [`list.md`](./list.md) |
+| form | [`form.md`](./form.md) |
+| dashboard | [`dashboard.md`](./dashboard.md) |
+| result | [`result.md`](./result.md) |
+| exception | [`exception.md`](./exception.md) |
+| detail | [`detail.md`](./detail.md) |
 
 ---
 
@@ -32,6 +38,12 @@
 | `setting_tpl` | `template/setting/index.ts` | `setting_ui` / `init_ui` / `workspace_ui` | 页头 → 标签页 → 设置列表 → 软件分组 |
 | `docs_tpl` | `template/docs/index.ts` | 数据驱动说明页；当前演示站由 `src/app.ts` 加载 docs 下的 md | 顶部导航 + 分类侧栏 + 内容 |
 | `chattpl` | `template/chat/index.ts` | `chat_ui` | 三栏聊天（沿用原组件） |
+| `list_tpl` | `template/list/index.ts` | 后台列表页 | 标题 → tabs → 工具栏 → 表格 → 分页 |
+| `form_tpl` | `template/form/index.ts` | 后台编辑页 | 抽屉 → 分组字段 → 底部操作 |
+| `dashboard_tpl` | `template/dashboard/index.ts` | 工作台 | 欢迎区 → 指标卡 → 快捷操作 → 最近活动 |
+| `result_tpl` | `template/result/index.ts` | 结果页 | 状态图标 → 标题/说明 → 操作 |
+| `exception_tpl` | `template/exception/index.ts` | 异常页 | 状态码 → 标题/说明 → 操作 |
+| `detail_tpl` | `template/detail/index.ts` | 详情页 | 页头 → 操作 → 描述字段 |
 
 ---
 

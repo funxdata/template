@@ -236,7 +236,7 @@ const docsPage: DocsPageData = {
         {
           name: "loading / message",
           desc: "加载指示与全局提示条",
-          path: "comps/loading/tpl.ts + message/index.ts",
+          path: "element/loading/index.ts + message/index.ts",
         },
       ],
     },

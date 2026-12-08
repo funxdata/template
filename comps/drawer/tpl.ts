@@ -25,3 +25,24 @@ export const tpl_drawer = `
   </div>
 </div>
 `;
+
+/**
+ * 旧项目编辑抽屉：`vg-drawers-container` + 遮罩 + header/body/footer。
+ * body 通常放 `tpl_form_section`，actions 放 `tpl_form_actions`。
+ */
+export const tpl_drawer_form = `
+<div class="vg-drawers-container">
+  <div class="flex1" data-drawer-close></div>
+  <div class="vg-drawers row rowcolumn">
+    <div class="vg-drawers-header prow-12 pcol-20 bg-white">
+      <p class="font-size-20 color-gray-900 font-weight-lg"><%= it.title || '' %></p>
+    </div>
+    <div class="vg-drawers-body p-10 flex1 overflow-hidden">
+      <div class="overflow-y set-scrollbar h-100%"><%~ it.body %></div>
+    </div>
+    <% if (it.actions) { %>
+      <div class="vg-drawers-footer prow-12 pcol-20 bg-white"><%~ it.actions %></div>
+    <% } %>
+  </div>
+</div>
+`;

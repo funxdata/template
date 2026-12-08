@@ -44,7 +44,7 @@
 
 ## 位置
 
-`comps/video/tpl.ts`，导出 `tpl_video`；在 `comps/index.ts` 与 `src/templates.ts` 注册。
+`element/video/index.ts`，导出 `tpl_video`；在 `comps/index.ts` 与 `src/templates.ts` 注册。
 
 ## 现状
 
@@ -70,8 +70,8 @@
 
 ## 处理结果
 
-- 已实现：`comps/video/tpl.ts`
+- 已实现：`element/video/index.ts`
 - 已导出：`comps/index.ts` / `element/index.ts`（按所在层）
 - 已注册：`src/templates.ts`
-- 文档与示例：[`../docs/comps/video.md`](../docs/comps/video.md)
+- 文档与示例：[`../docs/ele/video.md`](../docs/ele/video.md)
 - 验收项已按模板结构与 `aria-*` 输出覆盖；样式细节以 stylesheet 为准。

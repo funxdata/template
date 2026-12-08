@@ -44,7 +44,7 @@
 
 ## 位置
 
-`comps/model3d/tpl.ts`，导出 `tpl_model3d`；在 `comps/index.ts` 与 `src/templates.ts` 注册。
+`element/model3d/index.ts`，导出 `tpl_model3d`；在 `comps/index.ts` 与 `src/templates.ts` 注册。
 
 ## 现状
 
@@ -70,8 +70,8 @@
 
 ## 处理结果
 
-- 已实现：`comps/model3d/tpl.ts`
+- 已实现：`element/model3d/index.ts`
 - 已导出：`comps/index.ts` / `element/index.ts`（按所在层）
 - 已注册：`src/templates.ts`
-- 文档与示例：[`../docs/comps/model3d.md`](../docs/comps/model3d.md)
+- 文档与示例：[`../docs/ele/model3d.md`](../docs/ele/model3d.md)
 - 验收项已按模板结构与 `aria-*` 输出覆盖；样式细节以 stylesheet 为准。

@@ -1,17 +1,18 @@
 import type { Tpl } from "@funxdata/pages/tplstype";
 
 import { pagination } from "@/comps/pagination/index.ts";
-import { tpl_action, tpl_page_empty, tpl_page_header, tpl_page_toolbar, tpl_section_header, tpl_setting_item, tpl_setting_list } from "@/comps/page/tpl.ts";
-import { tpl_app_aside, tpl_breadcrumbs, tpl_tabs } from "@/comps/nav/tpl.ts";
-import { tpl_add_card, tpl_design_card, tpl_design_grid, tpl_media_card, tpl_media_grid, tpl_project_card, tpl_project_grid } from "@/comps/card/tpl.ts";
-import { tpl_form_row, tpl_input, tpl_search, tpl_upload_row } from "@/comps/form/tpl.ts";
+import { tpl_action, tpl_list_page, tpl_page_empty, tpl_page_header, tpl_page_toolbar, tpl_section_header, tpl_setting_item, tpl_setting_list } from "@/comps/page/tpl.ts";
+import { tpl_app_aside, tpl_breadcrumbs, tpl_tabs, tpl_vg_tabs } from "@/comps/nav/tpl.ts";
+import { tpl_add_card, tpl_design_card, tpl_design_grid, tpl_file_card, tpl_media_card, tpl_media_grid, tpl_project_add_card, tpl_project_card, tpl_project_card_v2, tpl_project_grid } from "@/comps/card/tpl.ts";
+import { tpl_field, tpl_field_input, tpl_field_select, tpl_field_textarea, tpl_field_upload, tpl_form_actions, tpl_form_row, tpl_form_section, tpl_input, tpl_search, tpl_upload_row } from "@/comps/form/tpl.ts";
+import { tpl_table, tpl_table_set, tpl_table_setting } from "@/comps/table/tpl.ts";
 import { tpl_shell, tpl_thread, tpl_thread_message } from "@/comps/layout/tpl.ts";
 import { tpl_dialog_alert, tpl_dialog_confirm, tpl_dialog_form, tpl_dialog_input } from "@/comps/dialog/extra.ts";
 import { aside_body, aside_footer, aside_header, screen_body, screen_footer, screen_header } from "@/comps/chat/index.ts";
 import { chatinput_tpl } from "@/comps/chat-input/index.ts";
 import { tpl_accordion } from "@/comps/accordion/tpl.ts";
-import { tpl_avatar } from "@/comps/avatar/tpl.ts";
-import { tpl_drawer } from "@/comps/drawer/tpl.ts";
+import { tpl_avatar } from "@/element/avatar/index.ts";
+import { tpl_drawer, tpl_drawer_form } from "@/comps/drawer/tpl.ts";
 import { tpl_dropdown } from "@/comps/dropdown/tpl.ts";
 import { tpl_footer } from "@/comps/footer/tpl.ts";
 import { tpl_frame_manager } from "@/comps/frame-manager/tpl.ts";
@@ -19,16 +20,18 @@ import { tpl_header, tpl_header_preview } from "@/comps/header/tpl.ts";
 import { tpl_main } from "@/comps/main/tpl.ts";
 import { tpl_menus } from "@/comps/menus/tpl.ts";
 import { tpl_message } from "@/comps/message/tpl.ts";
-import { tpl_model3d } from "@/comps/model3d/tpl.ts";
+import { tpl_model3d } from "@/element/model3d/index.ts";
 import { tpl_module_steps } from "@/comps/module/tpl.ts";
 import { tpl_open_folder } from "@/comps/open-folder/tpl.ts";
-import { tpl_progress } from "@/comps/progress/tpl.ts";
-import { tpl_tooltip } from "@/comps/tooltip/tpl.ts";
-import { tpl_video } from "@/comps/video/tpl.ts";
+import { tpl_progress } from "@/element/progress/index.ts";
+import { tpl_tooltip } from "@/element/tooltip/index.ts";
+import { tpl_video } from "@/element/video/index.ts";
 import { tpl_icon } from "@/element/icon/index.ts";
 import { tpl_label } from "@/element/label/index.ts";
 import { tpl_image_preview } from "@/element/images/index.ts";
-import { app_tpl, chattpl, docs_tpl, material_tpl, project_tpl, setting_tpl, workspace_tpl } from "@/template/index.ts";
+import { app_tpl, chattpl, dashboard_tpl, detail_tpl, docs_tpl, exception_tpl, form_tpl, list_tpl, material_tpl, project_tpl, result_tpl, setting_tpl, workspace_tpl } from "@/template/index.ts";
+import { tpl_rate } from "@/element/rate/index.ts";
+import { tpl_statistic } from "@/comps/statistic/tpl.ts";
 
 /**
  * 模板注册表：name -> 模板字符串
@@ -43,6 +46,12 @@ export const templates: Record<string, string> = {
   chattpl,
   docs_tpl,
   app_tpl,
+  list_tpl,
+  form_tpl,
+  dashboard_tpl,
+  result_tpl,
+  exception_tpl,
+  detail_tpl,
 
   // 骨架
   tpl_action,
@@ -119,6 +128,28 @@ export const templates: Record<string, string> = {
   tpl_icon,
   tpl_label,
   tpl_image_preview,
+
+  // 旧项目页面结构兼容
+  tpl_list_page,
+  tpl_vg_tabs,
+  tpl_project_card_v2,
+  tpl_file_card,
+  tpl_project_add_card,
+  tpl_field,
+  tpl_field_input,
+  tpl_field_textarea,
+  tpl_field_select,
+  tpl_field_upload,
+  tpl_form_section,
+  tpl_form_actions,
+  tpl_drawer_form,
+  tpl_table,
+  tpl_table_set,
+  tpl_table_setting,
+
+  // 评分与统计
+  tpl_rate,
+  tpl_statistic,
 };
 
 /**

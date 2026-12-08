@@ -1,12 +1,12 @@
 # model3d 3D 容器
 
-`comps/model3d/tpl.ts` 提供 `tpl_model3d`：只负责外层结构与加载/降级占位，
+`element/model3d/index.ts` 提供 `tpl_model3d`：只负责外层结构与加载/降级占位，
 不引入 three.js 等运行时。
 
 ## 用法
 
 ```ts
-import { tpl_model3d } from "@funxdata/template/uicomps";
+import { tpl_model3d } from "@funxdata/template/uiele";
 
 const html = tpl.renderString(tpl_model3d, {
   src: "/models/product.glb",

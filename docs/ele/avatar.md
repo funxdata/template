@@ -1,11 +1,11 @@
 # avatar 头像
 
-`comps/avatar/tpl.ts` 提供 `tpl_avatar`：图片 / 文字头像 + 尺寸参数。
+`element/avatar/index.ts` 提供 `tpl_avatar`：图片 / 文字头像 + 尺寸参数。
 
 ## 用法
 
 ```ts
-import { tpl_avatar } from "@funxdata/template/uicomps";
+import { tpl_avatar } from "@funxdata/template/uiele";
 
 const image = tpl.renderString(tpl_avatar, {
   src: "/avatar.png",

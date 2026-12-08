@@ -1,6 +1,6 @@
 {
     "name": "@funxdata/template",
-    "version": "0.1.15",
+    "version": "0.1.16",
     "description": "基于 Deno + @funxdata/pages 的前端结构模板与组件规范库",
     "license": "MIT",
     "exports": {

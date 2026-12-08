@@ -13,7 +13,7 @@
 | # | 组件 | 条目 | 实现 |
 | --- | --- | --- | --- |
 | 2 | accordion | [`002-accordion.md`](./002-accordion.md) | `comps/accordion/tpl.ts` |
-| 3 | avatar | [`003-avatar.md`](./003-avatar.md) | `comps/avatar/tpl.ts` |
+| 3 | avatar | [`003-avatar.md`](./003-avatar.md) | `element/avatar/index.ts` |
 | 4 | drawer | [`004-drawer.md`](./004-drawer.md) | `comps/drawer/tpl.ts` |
 | 5 | dropdown | [`005-dropdown.md`](./005-dropdown.md) | `comps/dropdown/tpl.ts` |
 | 6 | footer | [`006-footer.md`](./006-footer.md) | `comps/footer/tpl.ts` |
@@ -23,12 +23,12 @@
 | 10 | main | [`010-main.md`](./010-main.md) | `comps/main/tpl.ts` |
 | 11 | menus | [`011-menus.md`](./011-menus.md) | `comps/menus/tpl.ts` |
 | 12 | message | [`012-message.md`](./012-message.md) | `comps/message/tpl.ts` |
-| 13 | model3d | [`013-model3d.md`](./013-model3d.md) | `comps/model3d/tpl.ts` |
+| 13 | model3d | [`013-model3d.md`](./013-model3d.md) | `element/model3d/index.ts` |
 | 14 | module | [`014-module.md`](./014-module.md) | `comps/module/tpl.ts` |
 | 15 | open-folder | [`015-open-folder.md`](./015-open-folder.md) | `comps/open-folder/tpl.ts` |
-| 16 | progress | [`016-progress.md`](./016-progress.md) | `comps/progress/tpl.ts` |
-| 17 | tooltip | [`017-tooltip.md`](./017-tooltip.md) | `comps/tooltip/tpl.ts` |
-| 18 | video | [`018-video.md`](./018-video.md) | `comps/video/tpl.ts` |
+| 16 | progress | [`016-progress.md`](./016-progress.md) | `element/progress/index.ts` |
+| 17 | tooltip | [`017-tooltip.md`](./017-tooltip.md) | `element/tooltip/index.ts` |
+| 18 | video | [`018-video.md`](./018-video.md) | `element/video/index.ts` |
 | 19 | icon | [`019-icon.md`](./019-icon.md) | `element/icon/index.ts` |
 | 20 | images | [`020-images.md`](./020-images.md) | `element/images/index.ts` |
 

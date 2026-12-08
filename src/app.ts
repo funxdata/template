@@ -43,6 +43,13 @@ const DOC_GROUPS: DocGroup[] = [
       { key: "icon", title: "icon 图标", path: "ele/icon" },
       { key: "label", title: "label 表单标签", path: "ele/label" },
       { key: "images", title: "images 图片预览", path: "ele/images" },
+      { key: "avatar", title: "avatar 头像", path: "ele/avatar" },
+      { key: "loading", title: "loading 加载", path: "ele/loading" },
+      { key: "model3d", title: "model3d 3D", path: "ele/model3d" },
+      { key: "progress", title: "progress 进度", path: "ele/progress" },
+      { key: "tooltip", title: "tooltip 提示", path: "ele/tooltip" },
+      { key: "video", title: "video 视频", path: "ele/video" },
+      { key: "rate", title: "rate 评分", path: "ele/rate" },
     ],
   },
   {
@@ -59,12 +66,10 @@ const DOC_GROUPS: DocGroup[] = [
       { key: "chat-input", title: "chat-input 输入", path: "comps/chat-input" },
       { key: "pagination", title: "pagination 分页", path: "comps/pagination" },
       { key: "select", title: "select 选择", path: "comps/select" },
-      { key: "loading", title: "loading 加载", path: "comps/loading" },
       { key: "message", title: "message 提示", path: "comps/message" },
       { key: "formate", title: "formate 格式化", path: "comps/formate" },
       { key: "utils", title: "utils 工具", path: "comps/utils" },
       { key: "accordion", title: "accordion 折叠", path: "comps/accordion" },
-      { key: "avatar", title: "avatar 头像", path: "comps/avatar" },
       { key: "drawer", title: "drawer 抽屉", path: "comps/drawer" },
       { key: "dropdown", title: "dropdown 下拉", path: "comps/dropdown" },
       { key: "footer", title: "footer 页脚", path: "comps/footer" },
@@ -72,12 +77,11 @@ const DOC_GROUPS: DocGroup[] = [
       { key: "header", title: "header 页头", path: "comps/header" },
       { key: "main", title: "main 主内容", path: "comps/main" },
       { key: "menus", title: "menus 菜单", path: "comps/menus" },
-      { key: "model3d", title: "model3d 3D", path: "comps/model3d" },
       { key: "module", title: "module 步骤", path: "comps/module" },
       { key: "open-folder", title: "open-folder 目录", path: "comps/open-folder" },
-      { key: "progress", title: "progress 进度", path: "comps/progress" },
-      { key: "tooltip", title: "tooltip 提示", path: "comps/tooltip" },
-      { key: "video", title: "video 视频", path: "comps/video" },
+      { key: "table", title: "table 表格", path: "comps/table" },
+      { key: "field", title: "field 表单字段", path: "comps/field" },
+      { key: "statistic", title: "statistic 统计", path: "comps/statistic" },
     ],
   },
   {
@@ -91,6 +95,12 @@ const DOC_GROUPS: DocGroup[] = [
       { key: "setting", title: "setting 设置", path: "template/setting" },
       { key: "docs", title: "docs 文档页", path: "template/docs" },
       { key: "chat", title: "chat 聊天页", path: "template/chat" },
+      { key: "list", title: "list 列表页", path: "template/list" },
+      { key: "form", title: "form 表单页", path: "template/form" },
+      { key: "dashboard", title: "dashboard 工作台", path: "template/dashboard" },
+      { key: "result", title: "result 结果页", path: "template/result" },
+      { key: "exception", title: "exception 异常页", path: "template/exception" },
+      { key: "detail", title: "detail 详情页", path: "template/detail" },
     ],
   },
 ];
@@ -313,6 +323,16 @@ const bindPreview = (root: HTMLElement): void => {
     });
   });
 
+  // 旧项目表格/表单使用的 vg-dropdowns 结构
+  root.querySelectorAll<HTMLElement>(".vg-dropdowns-title").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const content = trigger
+        .closest<HTMLElement>(".vg-dropdowns-modules, .vg-dropdowns")
+        ?.querySelector<HTMLElement>(".vg-dropdowns-content");
+      if (content) content.classList.toggle("hide");
+    });
+  });
+
   // 标签页
   root.querySelectorAll<HTMLElement>(".vg-tabs a, .vg-tabs button").forEach((tab) => {
     tab.addEventListener("click", () => {
@@ -380,6 +400,25 @@ const bindPreview = (root: HTMLElement): void => {
   root.querySelectorAll<HTMLElement>(".vg-message").forEach((message) => {
     message.style.cursor = "pointer";
     message.addEventListener("click", () => message.remove());
+  });
+
+  // 评分
+  root.querySelectorAll<HTMLElement>(".vg-rate").forEach((rate) => {
+    const items = Array.from(rate.querySelectorAll<HTMLElement>(".vg-rate-item"));
+    const update = (value: number) => {
+      rate.setAttribute("aria-valuenow", String(value));
+      items.forEach((item, index) => {
+        const active = index < value;
+        item.classList.toggle("select", active);
+        item.style.color = active ? "#f7ba2a" : "";
+      });
+      const text = rate.querySelector<HTMLElement>(".vg-rate-text");
+      if (text) text.textContent = `${value} 分`;
+    };
+    items.forEach((item) => {
+      item.addEventListener("click", () => update(Number(item.dataset.value || "0")));
+    });
+    update(Number(rate.getAttribute("aria-valuenow") || "0"));
   });
 
   // 分页按钮

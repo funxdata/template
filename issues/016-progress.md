@@ -45,7 +45,7 @@
 
 ## 位置
 
-`comps/progress/tpl.ts`，导出 `tpl_progress`；在 `comps/index.ts` 与 `src/templates.ts` 注册。
+`element/progress/index.ts`，导出 `tpl_progress`；在 `comps/index.ts` 与 `src/templates.ts` 注册。
 
 ## 现状
 
@@ -72,8 +72,8 @@
 
 ## 处理结果
 
-- 已实现：`comps/progress/tpl.ts`
+- 已实现：`element/progress/index.ts`
 - 已导出：`comps/index.ts` / `element/index.ts`（按所在层）
 - 已注册：`src/templates.ts`
-- 文档与示例：[`../docs/comps/progress.md`](../docs/comps/progress.md)
+- 文档与示例：[`../docs/ele/progress.md`](../docs/ele/progress.md)
 - 验收项已按模板结构与 `aria-*` 输出覆盖；样式细节以 stylesheet 为准。

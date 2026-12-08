@@ -1,11 +1,11 @@
 # progress 进度条
 
-`comps/progress/tpl.ts` 提供 `tpl_progress`：线形 + 圆形，输出 `role="progressbar"` 与 aria 数值。
+`element/progress/index.ts` 提供 `tpl_progress`：线形 + 圆形，输出 `role="progressbar"` 与 aria 数值。
 
 ## 用法
 
 ```ts
-import { tpl_progress } from "@funxdata/template/uicomps";
+import { tpl_progress } from "@funxdata/template/uiele";
 
 const line = tpl.renderString(tpl_progress, { value: 60, max: 100 });
 const circle = tpl.renderString(tpl_progress, { value: 60, variant: "circle" });

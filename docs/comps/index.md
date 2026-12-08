@@ -23,12 +23,10 @@ data 就是它的 `it`。
 | chat-input | [`chat-input.md`](./chat-input.md) |
 | pagination | [`pagination.md`](./pagination.md) |
 | select | [`select.md`](./select.md) |
-| loading | [`loading.md`](./loading.md) |
 | message | [`message.md`](./message.md) |
 | formate | [`formate.md`](./formate.md) |
 | utils | [`utils.md`](./utils.md) |
 | accordion | [`accordion.md`](./accordion.md) |
-| avatar | [`avatar.md`](./avatar.md) |
 | drawer | [`drawer.md`](./drawer.md) |
 | dropdown | [`dropdown.md`](./dropdown.md) |
 | footer | [`footer.md`](./footer.md) |
@@ -36,12 +34,11 @@ data 就是它的 `it`。
 | header | [`header.md`](./header.md) |
 | main | [`main.md`](./main.md) |
 | menus | [`menus.md`](./menus.md) |
-| model3d | [`model3d.md`](./model3d.md) |
 | module | [`module.md`](./module.md) |
 | open-folder | [`open-folder.md`](./open-folder.md) |
-| progress | [`progress.md`](./progress.md) |
-| tooltip | [`tooltip.md`](./tooltip.md) |
-| video | [`video.md`](./video.md) |
+| table | [`table.md`](./table.md) |
+| field | [`field.md`](./field.md) |
+| statistic | [`statistic.md`](./statistic.md) |
 
 ---
 

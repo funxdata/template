@@ -136,3 +136,22 @@ export const tpl_setting_list = `
   <%~ include("tpl_page_empty", { empty: it.empty }) %>
 <% } %>
 `;
+
+/**
+ * 旧项目列表页骨架：标题 + 可选 tabs + 表格工具栏 + 表格。
+ * `tabs` / `toolbar` / `table` 都是已渲染 HTML 插槽。
+ */
+export const tpl_list_page = `
+<div class="row rowcolumn flex1">
+  <div class="row align-center prow-16 pcol-20 color-gray-800 h-60">
+    <h5 class="h5 font-weight-lg"><%= it.title %></h5>
+  </div>
+  <div class="vg-card-tables row rowcolumn flex1 bg-gray-50 p-10 gap-10">
+    <% if (it.tabs) { %><div class="bg-white prow-8 pcol-20 border-radius-lg"><%~ it.tabs %></div><% } %>
+    <div class="manage-setting-content row rowcolumn flex1 bg-white p-20 border-radius-lg">
+      <%~ it.toolbar || '' %>
+      <%~ it.table %>
+    </div>
+  </div>
+</div>
+`;

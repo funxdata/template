@@ -142,3 +142,48 @@ export const tpl_design_grid = `
   <%~ include("tpl_page_empty", { empty: it.empty }) %>
 <% } %>
 `;
+
+/** 旧项目项目卡：vg-cards cards-content-img。 */
+export const tpl_project_card_v2 = `
+<div class="vg-cards cards-content-img"<%= it.uuid ? ' uuid="' + it.uuid + '"' : '' %>>
+  <div class="cards-images-container">
+    <div class="cards-img-images"<% if (it.cover) { %> style="background-image: url('<%= it.cover %>');"<% } %>></div>
+  </div>
+  <% if (it.icon) { %>
+    <p class="cards-img-tip vg-avatar-bg avatar-size-sm not-bg" style="background-image: url('<%= it.icon %>');"></p>
+  <% } %>
+  <div class="cards-img-name">
+    <p class="name mb-2"><%= it.name %></p>
+    <p class="span">更新于：<span><%= it.updated_at || '' %></span></p>
+  </div>
+</div>
+`;
+
+/** 旧项目文件/文件夹卡：cards-content-files。 */
+export const tpl_file_card = `
+<div class="cards-content-files"<%= it.uuid ? ' uuid="' + it.uuid + '"' : '' %> title="<%= it.title || '' %>" extra="<%= it.extra || '' %>" type="<%= it.type || 'file' %>">
+  <p class="images"><img class="images-folder" src="<%= it.cover || '' %>" alt=""></p>
+  <p class="names"><%= it.name %></p>
+  <div class="toolicons"><i class="vg-icon icon-dots"></i>
+    <% if (it.actions && it.actions.length) { %>
+      <div class="vg-dropdowns">
+        <ul class="vg-dropdowns-content">
+          <% it.actions.forEach(function(action){ %>
+            <li class="vg-dropdowns-li<%= action.danger ? ' deletetxt' : '' %>"<%= action.key ? ' data-action="' + action.key + '"' : '' %>><%= action.title %></li>
+          <% }) %>
+        </ul>
+      </div>
+    <% } %>
+  </div>
+</div>
+`;
+
+/** 旧项目新建项目卡。 */
+export const tpl_project_add_card = `
+<div class="pages-project-addproject" role="button" tabindex="0" data-action="<%= it.key || 'create-project' %>">
+  <div class="addproject-container">
+    <i class="vg-icon <%= it.icon || 'icon-plus' %>"></i>
+    <p class="text mt-8"><%= it.title || '创建项目' %></p>
+  </div>
+</div>
+`;

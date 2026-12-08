@@ -66,3 +66,14 @@ export const tpl_breadcrumbs = `
   <% }) %>
 </ul>
 `;
+
+/** 兼容旧项目的 vg-tabs 标签页。 */
+export const tpl_vg_tabs = `
+<ul class="vg-tabs<%= it.className ? ' ' + it.className : '' %>"<%= it.id ? ' id="' + it.id + '"' : '' %>>
+  <% ;(it.items || []).forEach(function(item){ %>
+    <li class="vg-tabs-li<%= item.active ? ' select' : '' %>"<%= item.key ? ' data-tab="' + item.key + '"' : '' %>>
+      <% if (item.href) { %><a href="<%= item.href %>"><%= item.title %></a><% } else { %><%= item.title %><% } %>
+    </li>
+  <% }) %>
+</ul>
+`;

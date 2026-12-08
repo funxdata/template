@@ -106,7 +106,7 @@ comps/
 | `comps/layout/` | `tpl_shell` 三栏壳、`tpl_thread` 会话区、`tpl_thread_message` |
 | `comps/chat/` | 聊天侧栏与消息区的头/体/底 |
 | `comps/chat-input/` | 聊天输入区 `chatinput_tpl` |
-| `comps/loading/` | 加载指示 `loading_tpl` |
+| `element/loading/` | 加载指示 `loading_tpl` |
 | `comps/message/` | 全局提示条 `message` |
 | `comps/pagination/` | 分页 `pagination` |
 | `comps/select/` | 下拉选择 `select_option` |

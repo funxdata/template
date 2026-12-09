@@ -3,7 +3,7 @@
 - 目标仓库：`funxdata/template`（<https://github.com/funxdata/template/issues>）
 - 线上 issue：<https://github.com/funxdata/template/issues/21>
 - 提出方：`dytescn/ui`（chat_ui / init_ui / material_ui / plugins_ui / setting_ui / workspace_ui）
-- 状态：**open**（已提交线上 #21；2026-12-10 核对：open、0 评论，6 条需求均未实现）
+- 状态：**已实现，待线上验证**（0.1.19 已发布到 JSR；线上 #21 仍 open，等待业务侧验证后关闭）
 - 参考版本：`@funxdata/template` 0.1.18
 - 关联：本文是接入 6 个实际业务页面时发现的缺口汇总，不涉及样式（样式问题提交到 stylesheet）
 

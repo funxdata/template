@@ -24,6 +24,13 @@
     icon?: string;
     suggestions?: ChatSuggestion[];
   };
+  slots?: {
+    threadList?: Slot;
+    header?: Slot;
+    message?: Slot;   // 只支持 tpl
+    welcome?: Slot;
+    composer?: Slot;  // 可替换为富文本编辑器
+  };
 }
 ```
 

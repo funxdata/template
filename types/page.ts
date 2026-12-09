@@ -31,6 +31,20 @@ export type TabItem = {
   active?: boolean;
 };
 
+/** 插槽：已渲染 HTML，或已注册模板名 + 数据 */
+export type Slot = {
+  /** 已渲染的 HTML，优先级最高 */
+  html?: string;
+  /** 已注册的模板名，通过 include 渲染 */
+  tpl?: string;
+  /** 传给模板的数据；缺省使用页面数据 */
+  data?: Record<string, unknown>;
+  /** 容器属性透传（id / data-* / aria-*） */
+  attrs?: Record<string, string>;
+  /** 追加的 class */
+  className?: string;
+};
+
 /** 页头/工具条按钮 */
 export type PageAction = {
   /** 业务标识，用于事件委托 */
@@ -47,6 +61,12 @@ export type PageAction = {
   size?: "sm" | "md" | "xl";
   /** 是否禁用 */
   disabled?: boolean;
+  /** 元素 id，便于业务 JS 直接绑定 */
+  id?: string;
+  /** 追加的 class */
+  className?: string;
+  /** 追加属性（data-* / aria-*），会原样输出到元素上 */
+  attrs?: Record<string, string>;
 };
 
 /** 搜索框 */
@@ -91,6 +111,8 @@ export type MediaCardItem = {
   updated_at?: string;
   /** 右上角操作 */
   actions?: PageAction[];
+  /** 操作展示方式：dropdown（默认，更多菜单）/ inline（直接显示按钮） */
+  actionsLayout?: "dropdown" | "inline";
 };
 
 /** 项目卡片 */
@@ -151,6 +173,24 @@ export type UploadRow = {
   avatar?: string;
 };
 
+/** 应用侧栏数据（tpl_app_aside） */
+export type AppAsideData = {
+  brand?: string;
+  logo?: string;
+  home?: string;
+  items: NavItem[];
+  user?: { name?: string; avatar?: string; href?: string };
+  /** 菜单后、底部前的扩展插槽 */
+  slots?: {
+    extra?: Slot;
+    footer?: Slot;
+  };
+  /** 追加 class */
+  className?: string;
+  /** 透传属性（id / data-* / aria-*） */
+  attrs?: Record<string, string>;
+};
+
 /** 页面通用数据：所有页面模板都从这些字段取值 */
 export type PageBase = {
   title: string;
@@ -162,4 +202,26 @@ export type PageBase = {
   search?: SearchConfig;
   pagination?: PaginationInfo;
   empty?: EmptyState;
+  /**
+   * 命名插槽：替换页面骨架中的区块。
+   *
+   * - `header` / `toolbar` / `body` / `grid` / `empty`：整页模板的对应区块；
+   * - `aside`：应用侧栏；
+   * - `toolbarLeft` / `toolbarRight`：工具条左右两侧。
+   */
+  slots?: {
+    header?: Slot;
+    toolbar?: Slot;
+    headerActions?: Slot;
+    body?: Slot;
+    grid?: Slot;
+    empty?: Slot;
+    aside?: Slot;
+    toolbarLeft?: Slot;
+    toolbarRight?: Slot;
+  };
+  /** 页面根容器附加属性（id / data-* / aria-*） */
+  pageAttrs?: Record<string, string>;
+  /** 页面主体容器附加属性 */
+  bodyAttrs?: Record<string, string>;
 };

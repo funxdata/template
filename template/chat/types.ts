@@ -4,6 +4,7 @@ import type {
   ChatSuggestion,
   ChatThread,
 } from "@/comps/chat/types.ts";
+import type { Slot } from "@/types/page.ts";
 
 /** 聊天页数据。 */
 export type ChatPageData = {
@@ -36,5 +37,14 @@ export type ChatPageData = {
     description?: string;
     icon?: string;
     suggestions?: ChatSuggestion[];
+  };
+  /** 命名插槽：替换 chat 线程内的区块 */
+  slots?: {
+    threadList?: Slot;
+    header?: Slot;
+    /** 只支持 tpl；data 缺省为单条消息 */
+    message?: Slot;
+    welcome?: Slot;
+    composer?: Slot;
   };
 };

@@ -6,7 +6,7 @@
 
 | 模板 | 数据 | 说明 |
 | --- | --- | --- |
-| `tpl_app_aside` | `{ logo, home?, brand?, items, user? }` | 图标侧栏，选中项输出 `aria-current="page"` |
+| `tpl_app_aside` | `{ logo, home?, brand?, items, user?, slots?, className?, attrs? }` | 图标侧栏，选中项输出 `aria-current="page"`；`slots.extra` / `slots.footer` 插入业务控件 |
 | `tpl_tabs` | `{ items: TabItem[] }` | 有 `href` 为链接，否则为 `data-tab` 按钮 |
 | `tpl_breadcrumbs` | `{ items: BreadcrumbItem[] }` | 最后一项为当前页 |
 

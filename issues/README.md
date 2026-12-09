@@ -2,21 +2,24 @@
 
 本目录只保留待处理问题；条目实现并核对通过后，按约定删除对应文件，只在这里留结论。
 
-最后核对：2026-12-09，版本 `0.1.17`。
+最后核对：2026-12-10，版本 `0.1.18`。
 
 ## 待处理
 
-当前没有待处理项。
+| 线上 | 标题 | 本地文件 | 状态 |
+| --- | --- | --- | --- |
+| [#21](https://github.com/funxdata/template/issues/21) | 页面接入需求：整页模板插槽、动作/卡片透传与 chat composer | [`026-project-integration-slots.md`](./026-project-integration-slots.md) | open（2026-12-10 核对，0 评论，6 条需求均未实现） |
 
 ## 外部需求
 
 | 编号 | 目标仓库 | 标题 | 本地文件 | 状态 |
 | --- | --- | --- | --- | --- |
-| 021 | `funxdata/icons` | chat 图标需求：补充 image / loading / send / stop / refresh / more | [`021-chat-icons.md`](./021-chat-icons.md) | 待提交（图标已就绪，等 CDN MIME 修复） |
+| 021 | `funxdata/icons` | chat 图标需求：补充 image / loading / send / stop / refresh / more | [`021-chat-icons.md`](./021-chat-icons.md) | 待提交（图标已在 0.1.2 就绪；`ic.css` 仍 `application/octet-stream`，2026-12-10 核对） |
 | 022 | `funxdata/stylesheet` | 整页模板样式缺失（扫描总览，已拆三条） | [`022-page-template-styles.md`](./022-page-template-styles.md) | 已修复（1.2.5） |
 | 023 | `funxdata/stylesheet` | 整页模板 `tpl-*` 语义类缺失（78 个） | [`023-stylesheet-tpl-classes.md`](./023-stylesheet-tpl-classes.md) | 已修复（1.2.5，[#30](https://github.com/funxdata/stylesheet/issues/30) closed） |
 | 024 | `funxdata/stylesheet` | 整页模板工具类缺失 | [`024-stylesheet-tool-classes.md`](./024-stylesheet-tool-classes.md) | 已修复（1.2.5，[#31](https://github.com/funxdata/stylesheet/issues/31) closed） |
 | 025 | `funxdata/stylesheet` | 组件模板 `vg-*` 类缺失 | [`025-stylesheet-vg-classes.md`](./025-stylesheet-vg-classes.md) | 已修复（1.2.5，[#32](https://github.com/funxdata/stylesheet/issues/32) closed） |
+| 026 | `funxdata/template` | 页面结构接入需求：命名插槽、动作/卡片透传、chat 自定义 composer | [`026-project-integration-slots.md`](./026-project-integration-slots.md) | open（2026-12-10 核对：0 评论，6 条需求均未实现；[#21](https://github.com/funxdata/template/issues/21)） |
 
 `funxdata/stylesheet` 的 #30 / #31 / #32 已于 2026-12-09 修复并关闭，
 `@funxdata/template` 已把引用升级到 `1.2.5` 并在 `/app`、`/project` 验证通过。

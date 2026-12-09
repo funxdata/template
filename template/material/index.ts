@@ -20,20 +20,33 @@ export type MaterialPageData = PageBase & {
 
 /** 素材管理页模板。 */
 export const material_tpl: string = `
-<div class="tpl-page" data-page="material">
-  <%~ include("tpl_page_header", it) %>
-  <%~ include("tpl_page_toolbar", it) %>
+<% var slots = it.slots || {}; %>
+<% var attrs = function(obj){ if (!obj) return ''; return Object.keys(obj).map(function(k){ return ' ' + k + '="' + String(obj[k]).split(String.fromCharCode(34)).join('&quot;') + '"'; }).join(''); }; %>
+<% var renderSlot = function(slot, fallback){ if (!slot) return include(fallback, it); if (slot.html !== undefined) return slot.html; if (slot.tpl) return include(slot.tpl, slot.data || it); return include(fallback, it); }; %>
+<div class="tpl-page" data-page="material"<%~ attrs(it.pageAttrs) %>>
+  <%~ renderSlot(slots.header, "tpl_page_header") %>
+  <%~ renderSlot(slots.toolbar, "tpl_page_toolbar") %>
 
-  <div class="tpl-page-body">
-    <section class="tpl-page-section">
-      <% if (it.tabs && it.tabs.length) { %>
-        <div class="tpl-tabs-block">
-          <%~ include("tpl_tabs", { items: it.tabs }) %>
-        </div>
-      <% } %>
+  <div class="tpl-page-body"<%~ attrs(it.bodyAttrs) %>>
+    <% if (slots.body) { %>
+      <%~ renderSlot(slots.body, "tpl_page_body") %>
+    <% } else { %>
+      <section class="tpl-page-section">
+        <% if (slots.grid && (slots.grid.html !== undefined || slots.grid.tpl)) { %>
+          <div class="tpl-grid<%= slots.grid.className ? ' ' + slots.grid.className : '' %>"<%~ attrs(slots.grid.attrs) %>>
+            <% if (slots.grid.html !== undefined) { %><%~ slots.grid.html %><% } else { %><%~ include(slots.grid.tpl, slots.grid.data || it) %><% } %>
+          </div>
+        <% } else { %>
+          <% if (it.tabs && it.tabs.length) { %>
+            <div class="tpl-tabs-block">
+              <%~ include("tpl_tabs", { items: it.tabs }) %>
+            </div>
+          <% } %>
 
-      <%~ include("tpl_media_grid", { items: it.items, empty: it.empty }) %>
-    </section>
+          <%~ include("tpl_media_grid", { items: it.items, empty: slots.empty || it.empty, gridAttrs: slots.grid && slots.grid.attrs, gridClassName: slots.grid && slots.grid.className }) %>
+        <% } %>
+      </section>
+    <% } %>
   </div>
 </div>
 `;

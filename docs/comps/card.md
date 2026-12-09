@@ -6,11 +6,11 @@
 
 | 模板 | 数据 | 说明 |
 | --- | --- | --- |
-| `tpl_media_card` | 单个 `MediaCardItem` | 素材卡，右上角操作菜单 |
+| `tpl_media_card` | 单个 `MediaCardItem` | 素材卡；`actionsLayout: "dropdown"`（默认）/ `"inline"` 控制操作展示 |
 | `tpl_project_card` | 单个 `ProjectCardItem` | 整卡可点击 |
 | `tpl_design_card` | 单个 `DesignFileItem` | 设计文件卡，悬停操作 |
-| `tpl_add_card` | `{ key, title, icon? }` | 虚线新建卡 |
-| `tpl_media_grid` / `tpl_project_grid` / `tpl_design_grid` | `{ items, empty?, addCard? }` | 网格 + 空状态 |
+| `tpl_add_card` | `{ key, title, icon?, id?, className?, attrs? }` | 虚线新建卡；支持 id / data-* 透传 |
+| `tpl_media_grid` / `tpl_project_grid` / `tpl_design_grid` | `{ items, empty?, addCard?, gridAttrs?, gridClassName? }` | 网格 + 空状态（`empty` 可为 `EmptyState` 或插槽 `{ html }` / `{ tpl, data }`） |
 
 ## 用法
 

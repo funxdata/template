@@ -1,22 +1,31 @@
 // 项目里出现的三类卡片：素材卡、项目卡、设计文件卡，以及统一的网格容器
 // 注意：被 include 的模板拿到的 data 就是 `it`，因此卡片模板统一使用 `it.*`。
 
-/** 素材/文件夹卡片：接收单个 MediaCardItem */
+/** 素材/文件夹卡片：接收单个 MediaCardItem；actionsLayout 控制操作展示方式 */
 export const tpl_media_card = `
+<% var attrs = function(obj){ if (!obj) return ''; return Object.keys(obj).map(function(k){ return ' ' + k + '="' + String(obj[k]).split(String.fromCharCode(34)).join('&quot;') + '"'; }).join(''); }; %>
+<% var actions = it.actions || []; %>
+<% var inlineActions = it.actionsLayout === 'inline'; %>
 <div class="tpl-card" data-id="<%= it.id %>"<% if (it.uuid) { %> data-uuid="<%= it.uuid %>"<% } %>>
-  <% if (it.actions && it.actions.length) { %>
-    <div class="tpl-card-tools">
-      <div class="vg-dropdowns">
-        <button class="vg-btn btn-icons btn-size-sm" type="button" data-action="menu" title="更多">
-          <i class="vg-icon icon-dots"></i>
-        </button>
-        <ul class="vg-dropdowns-content hide">
-          <% it.actions.forEach(function(action){ %>
-            <li class="vg-dropdowns-li<%= action.variant === 'error' ? ' color-error' : '' %>"
-                data-action="<%= action.key %>"><%= action.title %></li>
-          <% }) %>
-        </ul>
-      </div>
+  <% if (actions.length) { %>
+    <div class="tpl-card-tools<%= inlineActions ? ' tpl-card-tools-inline' : '' %>">
+      <% if (inlineActions) { %>
+        <% actions.forEach(function(action){ %>
+          <%~ include("tpl_action", action) %>
+        <% }) %>
+      <% } else { %>
+        <div class="vg-dropdowns">
+          <button class="vg-btn btn-icons btn-size-sm" type="button" data-action="menu" title="更多">
+            <i class="vg-icon icon-dots"></i>
+          </button>
+          <ul class="vg-dropdowns-content hide">
+            <% actions.forEach(function(action){ %>
+              <li class="vg-dropdowns-li<%= action.variant === 'error' ? ' color-error' : '' %>"
+                  data-action="<%= action.key %>"<%= action.id ? ' id="' + action.id + '"' : '' %><%~ attrs(action.attrs) %>><%= action.title %></li>
+            <% }) %>
+          </ul>
+        </div>
+      <% } %>
     </div>
   <% } %>
 
@@ -92,32 +101,37 @@ export const tpl_design_card = `
 </div>
 `;
 
-/** 新建卡片：接收 { key, title, icon? } */
+/** 新建卡片：接收 { key, title, icon?, id?, className?, attrs? } */
 export const tpl_add_card = `
-<button class="tpl-add-card" type="button" data-action="<%= it.key %>">
+<% var attrs = function(obj){ if (!obj) return ''; return Object.keys(obj).map(function(k){ return ' ' + k + '="' + String(obj[k]).split(String.fromCharCode(34)).join('&quot;') + '"'; }).join(''); }; %>
+<button class="tpl-add-card<%= it.className ? ' ' + it.className : '' %>"
+        type="button"
+        data-action="<%= it.key %>"<%= it.id ? ' id="' + it.id + '"' : '' %><%~ attrs(it.attrs) %>>
   <i class="vg-icon <%= it.icon || 'icon-plus' %> tpl-add-card-icon"></i>
   <span class="tpl-add-card-text"><%= it.title %></span>
 </button>
 `;
 
-/** 素材网格：接收 { items: MediaCardItem[], empty?: EmptyState } */
+/** 素材网格：接收 { items: MediaCardItem[], empty?: EmptyState | Slot, gridAttrs?, gridClassName? } */
 export const tpl_media_grid = `
+<% var gridAttrs = function(obj){ if (!obj) return ''; return Object.keys(obj).map(function(k){ return ' ' + k + '="' + String(obj[k]).split(String.fromCharCode(34)).join('&quot;') + '"'; }).join(''); }; %>
 <% if (it.items && it.items.length) { %>
-  <div class="tpl-grid">
+  <div class="tpl-grid<%= it.gridClassName ? ' ' + it.gridClassName : '' %>"<%~ gridAttrs(it.gridAttrs) %>>
     <% it.items.forEach(function(item){ %>
       <%~ include("tpl_media_card", item) %>
     <% }) %>
   </div>
 <% } else { %>
-  <%~ include("tpl_page_empty", { empty: it.empty }) %>
+  <% if (it.empty && it.empty.html !== undefined) { %><%~ it.empty.html %><% } else if (it.empty && it.empty.tpl) { %><%~ include(it.empty.tpl, it.empty.data || {}) %><% } else { %><%~ include("tpl_page_empty", { empty: it.empty }) %><% } %>
 <% } %>
 `;
 
-/** 项目网格：接收 { items: ProjectCardItem[], addCard?: {...}, empty? } */
+/** 项目网格：接收 { items: ProjectCardItem[], addCard?: {...}, empty?: EmptyState | Slot, gridAttrs?, gridClassName? } */
 export const tpl_project_grid = `
 <% var projectItems = it.items || []; %>
+<% var gridAttrs = function(obj){ if (!obj) return ''; return Object.keys(obj).map(function(k){ return ' ' + k + '="' + String(obj[k]).split(String.fromCharCode(34)).join('&quot;') + '"'; }).join(''); }; %>
 <% if (projectItems.length || it.addCard) { %>
-  <div class="tpl-grid">
+  <div class="tpl-grid<%= it.gridClassName ? ' ' + it.gridClassName : '' %>"<%~ gridAttrs(it.gridAttrs) %>>
     <% if (it.addCard) { %>
       <%~ include("tpl_add_card", it.addCard) %>
     <% } %>
@@ -126,20 +140,21 @@ export const tpl_project_grid = `
     <% }) %>
   </div>
 <% } else { %>
-  <%~ include("tpl_page_empty", { empty: it.empty }) %>
+  <% if (it.empty && it.empty.html !== undefined) { %><%~ it.empty.html %><% } else if (it.empty && it.empty.tpl) { %><%~ include(it.empty.tpl, it.empty.data || {}) %><% } else { %><%~ include("tpl_page_empty", { empty: it.empty }) %><% } %>
 <% } %>
 `;
 
-/** 设计文件网格：接收 { items: DesignFileItem[], empty? } */
+/** 设计文件网格：接收 { items: DesignFileItem[], empty?: EmptyState | Slot, gridAttrs?, gridClassName? } */
 export const tpl_design_grid = `
+<% var gridAttrs = function(obj){ if (!obj) return ''; return Object.keys(obj).map(function(k){ return ' ' + k + '="' + String(obj[k]).split(String.fromCharCode(34)).join('&quot;') + '"'; }).join(''); }; %>
 <% if (it.items && it.items.length) { %>
-  <div class="tpl-grid">
+  <div class="tpl-grid<%= it.gridClassName ? ' ' + it.gridClassName : '' %>"<%~ gridAttrs(it.gridAttrs) %>>
     <% it.items.forEach(function(item){ %>
       <%~ include("tpl_design_card", item) %>
     <% }) %>
   </div>
 <% } else { %>
-  <%~ include("tpl_page_empty", { empty: it.empty }) %>
+  <% if (it.empty && it.empty.html !== undefined) { %><%~ it.empty.html %><% } else if (it.empty && it.empty.tpl) { %><%~ include(it.empty.tpl, it.empty.data || {}) %><% } else { %><%~ include("tpl_page_empty", { empty: it.empty }) %><% } %>
 <% } %>
 `;
 

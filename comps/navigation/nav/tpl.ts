@@ -1,8 +1,11 @@
 // 页面骨架中的导航组件：侧栏、标签页、面包屑
 
-/** 应用侧栏：logo + 图标菜单 + 底部用户 */
+/** 应用侧栏：logo + 图标菜单 + 可选扩展/底部插槽 */
 export const tpl_app_aside = `
-<aside class="tpl-app-aside">
+<% var slots = it.slots || {}; %>
+<% var attrs = function(obj){ if (!obj) return ''; return Object.keys(obj).map(function(k){ return ' ' + k + '="' + String(obj[k]).split(String.fromCharCode(34)).join('&quot;') + '"'; }).join(''); }; %>
+<% var renderSlot = function(slot){ if (!slot) return ''; if (slot.html !== undefined) return slot.html; if (slot.tpl) return include(slot.tpl, slot.data || it); return ''; }; %>
+<aside class="tpl-app-aside<%= it.className ? ' ' + it.className : '' %>"<%~ attrs(it.attrs) %>>
   <div class="tpl-aside-logo">
     <a href="<%= it.home || '/' %>" title="<%= it.brand || 'home' %>">
       <img src="<%= it.logo %>" alt="<%= it.brand || 'logo' %>">
@@ -21,7 +24,13 @@ export const tpl_app_aside = `
     <% }) %>
   </nav>
 
-  <% if (it.user) { %>
+  <% if (slots.extra) { %>
+    <div class="tpl-aside-extra"><%~ renderSlot(slots.extra) %></div>
+  <% } %>
+
+  <% if (slots.footer) { %>
+    <div class="tpl-aside-footer"><%~ renderSlot(slots.footer) %></div>
+  <% } else if (it.user) { %>
   <div class="tpl-aside-footer">
     <a class="vg-avatar border-radius-max" href="<%= it.user.href || '/setting' %>" title="<%= it.user.name || '' %>">
       <img src="<%= it.user.avatar || '' %>" alt="<%= it.user.name || '' %>">

@@ -3,18 +3,21 @@
 
 /** 通用按钮/链接，供页头、工具栏、卡片复用。接收单个 PageAction */
 export const tpl_action = `
+<% var attrs = function(obj){ if (!obj) return ''; return Object.keys(obj).map(function(k){ return ' ' + k + '="' + String(obj[k]).split(String.fromCharCode(34)).join('&quot;') + '"'; }).join(''); }; %>
+<% var cls = 'vg-btn btn-size-' + (it.size || 'md') + (it.variant && it.variant !== 'default' ? ' btn-type-' + it.variant : '') + (it.disabled ? ' disabled' : '') + (it.className ? ' ' + it.className : ''); %>
+<% var extra = (it.id ? ' id="' + it.id + '"' : '') + attrs(it.attrs); %>
 <% if (it.href) { %>
-  <a class="vg-btn btn-size-<%= it.size || 'md' %><%= it.variant && it.variant !== 'default' ? ' btn-type-' + it.variant : '' %><%= it.disabled ? ' disabled' : '' %>"
+  <a class="<%= cls %>"
      href="<%= it.disabled ? 'javascript:;' : it.href %>"
-     data-action="<%= it.key %>"
+     data-action="<%= it.key %>"<%~ extra %>
      <% if (it.disabled) { %>aria-disabled="true" tabindex="-1"<% } %>>
     <% if (it.icon) { %><i class="vg-icon <%= it.icon %>"></i><% } %>
     <% if (it.title) { %><span><%= it.title %></span><% } %>
   </a>
 <% } else { %>
-  <button class="vg-btn btn-size-<%= it.size || 'md' %><%= it.variant && it.variant !== 'default' ? ' btn-type-' + it.variant : '' %>"
+  <button class="<%= cls %>"
           type="button"
-          data-action="<%= it.key %>"
+          data-action="<%= it.key %>"<%~ extra %>
           <% if (it.disabled) { %>disabled<% } %>>
     <% if (it.icon) { %><i class="vg-icon <%= it.icon %>"></i><% } %>
     <% if (it.title) { %><span><%= it.title %></span><% } %>
@@ -41,25 +44,26 @@ export const tpl_page_header = `
 </header>
 `;
 
-/** 工具栏：搜索 + 筛选按钮 + 右侧工具栏操作/分页。接收页面数据 */
+/** 工具栏：搜索 + 筛选 + 右侧操作/分页；支持左右命名插槽。接收页面数据 */
 export const tpl_page_toolbar = `
-<div class="tpl-page-toolbar">
-  <% if (it.search) { %>
-    <%~ include("tpl_search", it.search) %>
+<% var slots = it.slots || {}; %>
+<% var left = slots.toolbarLeft || ((it.leftHtml !== undefined || it.leftTpl) ? { html: it.leftHtml, tpl: it.leftTpl, data: it.leftData } : null); %>
+<% var right = slots.toolbarRight || ((it.rightHtml !== undefined || it.rightTpl) ? { html: it.rightHtml, tpl: it.rightTpl, data: it.rightData } : null); %>
+<% var attrs = function(obj){ if (!obj) return ''; return Object.keys(obj).map(function(k){ return ' ' + k + '="' + String(obj[k]).split(String.fromCharCode(34)).join('&quot;') + '"'; }).join(''); }; %>
+<div class="tpl-page-toolbar"<%~ attrs(it.toolbarAttrs) %>>
+  <% if (left) { %>
+    <% if (left.html !== undefined) { %><%~ left.html %><% } else if (left.tpl) { %><%~ include(left.tpl, left.data || it) %><% } %>
+  <% } else { %>
+    <% if (it.search) { %><%~ include("tpl_search", it.search) %><% } %>
+    <% if (it.filters && it.filters.length) { %><% it.filters.forEach(function(filter){ %><%~ include("tpl_action", filter) %><% }) %><% } %>
   <% } %>
 
-  <% if (it.filters && it.filters.length) { %>
-    <% it.filters.forEach(function(filter){ %>
-      <%~ include("tpl_action", filter) %>
-    <% }) %>
-  <% } %>
-
-  <% if ((it.toolbarActions && it.toolbarActions.length) || it.pagination) { %>
+  <% if (right || (it.toolbarActions && it.toolbarActions.length) || it.pagination) { %>
     <div class="tpl-toolbar-right">
-      <% if (it.toolbarActions && it.toolbarActions.length) { %>
-        <% it.toolbarActions.forEach(function(action){ %>
-          <%~ include("tpl_action", action) %>
-        <% }) %>
+      <% if (right) { %>
+        <% if (right.html !== undefined) { %><%~ right.html %><% } else if (right.tpl) { %><%~ include(right.tpl, right.data || it) %><% } %>
+      <% } else if (it.toolbarActions && it.toolbarActions.length) { %>
+        <% it.toolbarActions.forEach(function(action){ %><%~ include("tpl_action", action) %><% }) %>
       <% } %>
       <% if (it.pagination) { %>
         <%~ include("tpl_pagination", it.pagination) %>
@@ -88,6 +92,44 @@ export const tpl_page_empty = `
     <p class="tpl-empty-desc"><%= it.empty.description %></p>
   <% } %>
 </div>
+`;
+
+/** 页面骨架：页头 + 工具条 + 主体，支持命名插槽 */
+export const tpl_page = `
+<% var slots = it.slots || {}; %>
+<% var attrs = function(obj){ if (!obj) return ''; return Object.keys(obj).map(function(k){ return ' ' + k + '="' + String(obj[k]).split(String.fromCharCode(34)).join('&quot;') + '"'; }).join(''); }; %>
+<% var renderSlot = function(slot, fallback){ if (!slot) return include(fallback, it); if (slot.html !== undefined) return slot.html; if (slot.tpl) return include(slot.tpl, slot.data || it); return include(fallback, it); }; %>
+<div class="tpl-page<%= it.className ? ' ' + it.className : '' %>"<%~ attrs(it.pageAttrs) %>>
+  <%~ renderSlot(slots.header, "tpl_page_header") %>
+  <%~ renderSlot(slots.toolbar, "tpl_page_toolbar") %>
+  <div class="tpl-page-body"<%~ attrs(it.bodyAttrs) %>>
+    <% if (slots.body) { %>
+      <%~ renderSlot(slots.body, "tpl_page_body") %>
+    <% } else if (it.content !== undefined) { %>
+      <%~ it.content %>
+    <% } else { %>
+      <%~ include("tpl_page_body", it) %>
+    <% } %>
+  </div>
+</div>
+`;
+
+/** 页面主体：接收 { content?, sections?, attrs?, className? } */
+export const tpl_page_body = `
+<% var attrs = function(obj){ if (!obj) return ''; return Object.keys(obj).map(function(k){ return ' ' + k + '="' + String(obj[k]).split(String.fromCharCode(34)).join('&quot;') + '"'; }).join(''); }; %>
+<div class="tpl-page-body<%= it.className ? ' ' + it.className : '' %>"<%~ attrs(it.attrs) %>>
+  <% if (it.content !== undefined) { %><%~ it.content %><% } %>
+  <% if (it.sections && it.sections.length) { %><% it.sections.forEach(function(section){ %><%~ include("tpl_page_section", section) %><% }) %><% } %>
+</div>
+`;
+
+/** 页面区块：接收 { title?, extra?, content?, attrs?, className? } */
+export const tpl_page_section = `
+<% var attrs = function(obj){ if (!obj) return ''; return Object.keys(obj).map(function(k){ return ' ' + k + '="' + String(obj[k]).split(String.fromCharCode(34)).join('&quot;') + '"'; }).join(''); }; %>
+<section class="tpl-page-section<%= it.className ? ' ' + it.className : '' %>"<%~ attrs(it.attrs) %>>
+  <% if (it.title) { %><%~ include("tpl_section_header", { title: it.title, extra: it.extra }) %><% } %>
+  <% if (it.content !== undefined) { %><%~ it.content %><% } %>
+</section>
 `;
 
 /** 设置行：接收单个 SettingItem */

@@ -1,7 +1,7 @@
 import type { Tpl } from "@funxdata/pages/tplstype";
 
 import { pagination } from "@/comps/navigation/pagination/index.ts";
-import { tpl_action, tpl_list_page, tpl_page_empty, tpl_page_header, tpl_page_toolbar, tpl_section_header, tpl_setting_item, tpl_setting_list } from "@/comps/layout/page/tpl.ts";
+import { tpl_action, tpl_list_page, tpl_page, tpl_page_body, tpl_page_empty, tpl_page_header, tpl_page_section, tpl_page_toolbar, tpl_section_header, tpl_setting_item, tpl_setting_list } from "@/comps/layout/page/tpl.ts";
 import { tpl_app_aside, tpl_breadcrumbs, tpl_tabs, tpl_vg_tabs } from "@/comps/navigation/nav/tpl.ts";
 import { tpl_add_card, tpl_design_card, tpl_design_grid, tpl_file_card, tpl_media_card, tpl_media_grid, tpl_project_add_card, tpl_project_card, tpl_project_card_v2, tpl_project_grid } from "@/comps/data-display/card/tpl.ts";
 import { tpl_field, tpl_field_input, tpl_field_select, tpl_field_textarea, tpl_field_upload, tpl_form_actions, tpl_form_row, tpl_form_section, tpl_input, tpl_search, tpl_upload_row } from "@/comps/forms/form/tpl.ts";
@@ -55,6 +55,9 @@ export const templates: Record<string, string> = {
 
   // 骨架
   tpl_action,
+  tpl_page,
+  tpl_page_body,
+  tpl_page_section,
   tpl_page_header,
   tpl_page_toolbar,
   tpl_section_header,

@@ -1,4 +1,4 @@
-import type { NavItem } from "@/types/page.ts";
+import type { AppAsideData } from "@/types/page.ts";
 
 /**
  * 应用壳：左侧栏 + 右侧页面
@@ -12,13 +12,7 @@ import type { NavItem } from "@/types/page.ts";
  * ```
  */
 export type AppShellData = {
-  aside: {
-    brand?: string;
-    logo?: string;
-    home?: string;
-    items: NavItem[];
-    user?: { name?: string; avatar?: string; href?: string };
-  };
+  aside: AppAsideData;
   /** 已注册的页面模板名 */
   page: string;
   pageData: Record<string, unknown>;

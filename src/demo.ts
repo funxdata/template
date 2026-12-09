@@ -38,6 +38,7 @@ const materialPage: MaterialPageData = {
     { key: "new-folder", title: "新建文件夹", icon: "icon-folder-on" },
   ],
   search: { id: "material_search", placeholder: "搜索素材" },
+  slots: { grid: { attrs: { id: "all-cards-content" } } },
   tabs: [
     { key: "all", title: "全部", active: true },
     { key: "image", title: "图片" },
@@ -45,7 +46,7 @@ const materialPage: MaterialPageData = {
     { key: "doc", title: "文档" },
   ],
   items: [
-    { id: 1, uuid: "m-1", name: "品牌主视觉", cover: PICSUM("funxdata-material-keyvisual"), type_icon: ICON_AI, updated_at: "2026-10-20", actions: [{ key: "rename", title: "重命名" }, { key: "delete", title: "删除", variant: "error" }] },
+    { id: 1, uuid: "m-1", name: "品牌主视觉", cover: PICSUM("funxdata-material-keyvisual"), type_icon: ICON_AI, updated_at: "2026-10-20", actionsLayout: "inline", actions: [{ key: "rename", title: "重命名" }, { key: "delete", title: "删除", variant: "error" }] },
     { id: 2, uuid: "m-2", name: "产品细节图", cover: PICSUM("funxdata-material-detail"), type_icon: ICON_AI, updated_at: "2026-10-19", actions: [{ key: "rename", title: "重命名" }, { key: "delete", title: "删除", variant: "error" }] },
     { id: 3, uuid: "m-3", name: "首页 Banner", cover: PICSUM("funxdata-material-banner"), type_icon: ICON_AI, updated_at: "2026-10-18", actions: [{ key: "rename", title: "重命名" }, { key: "delete", title: "删除", variant: "error" }] },
     { id: 4, uuid: "m-4", name: "宣传视频", cover: PICSUM("funxdata-material-video"), type_icon: ICON_AI, updated_at: "2026-10-16", actions: [{ key: "rename", title: "重命名" }, { key: "delete", title: "删除", variant: "error" }] },

@@ -9,6 +9,28 @@
 - [`chat-thread-list-item.md`](./chat-thread-list-item.md)：会话项
 - [`chat-welcome.md`](./chat-welcome.md)：欢迎页
 
+## 插槽
+
+`tpl_chat_thread` 支持命名插槽，每个插槽可以是 `{ html }` 或 `{ tpl, data }`：
+
+| 插槽 | 作用 |
+| --- | --- |
+| `threadList` | 替换左侧会话列表 |
+| `header` | 替换线程头部 |
+| `message` | 替换单条消息（只支持 `tpl`，`data` 缺省为当前消息） |
+| `welcome` | 替换空消息时的欢迎页 |
+| `composer` | 替换底部输入区；富文本编辑器可以在这里接入 |
+
+```ts
+const html = tpl.renderString(tpl_chat_thread, {
+  threads: [],
+  messages: [],
+  slots: {
+    composer: { tpl: "my_composer", data: { placeholder: "富文本输入…" } },
+  },
+});
+```
+
 ## 效果
 
 ```html

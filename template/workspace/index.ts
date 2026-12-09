@@ -20,30 +20,43 @@ export type WorkspacePageData = PageBase & {
 
 /** 工作区页模板。 */
 export const workspace_tpl: string = `
-<div class="tpl-page" data-page="workspace">
-  <%~ include("tpl_page_header", it) %>
+<% var slots = it.slots || {}; %>
+<% var attrs = function(obj){ if (!obj) return ''; return Object.keys(obj).map(function(k){ return ' ' + k + '="' + String(obj[k]).split(String.fromCharCode(34)).join('&quot;') + '"'; }).join(''); }; %>
+<% var renderSlot = function(slot){ if (!slot) return ''; if (slot.html !== undefined) return slot.html; if (slot.tpl) return include(slot.tpl, slot.data || it); return ''; }; %>
+<div class="tpl-page" data-page="workspace"<%~ attrs(it.pageAttrs) %>>
+  <% if (slots.header) { %><%~ renderSlot(slots.header) %><% } else { %><%~ include("tpl_page_header", it) %><% } %>
 
-  <div class="tpl-page-toolbar">
-    <% if (it.tabs && it.tabs.length) { %>
-      <%~ include("tpl_tabs", { items: it.tabs }) %>
-    <% } %>
+  <% if (slots.toolbar) { %>
+    <%~ renderSlot(slots.toolbar) %>
+  <% } else { %>
+    <div class="tpl-page-toolbar">
+      <% if (slots.toolbarLeft) { %><%~ renderSlot(slots.toolbarLeft) %><% } else if (it.tabs && it.tabs.length) { %><%~ include("tpl_tabs", { items: it.tabs }) %><% } %>
 
-    <div class="tpl-toolbar-right">
-      <% if (it.breadcrumbs && it.breadcrumbs.length) { %>
-        <%~ include("tpl_breadcrumbs", { items: it.breadcrumbs }) %>
-      <% } %>
-      <% if (it.actions && it.actions.length) { %>
-        <% it.actions.forEach(function(action){ %>
-          <%~ include("tpl_action", action) %>
-        <% }) %>
+      <% if (slots.toolbarRight) { %>
+        <div class="tpl-toolbar-right"><%~ renderSlot(slots.toolbarRight) %></div>
+      <% } else if ((it.breadcrumbs && it.breadcrumbs.length) || (it.actions && it.actions.length)) { %>
+        <div class="tpl-toolbar-right">
+          <% if (it.breadcrumbs && it.breadcrumbs.length) { %><%~ include("tpl_breadcrumbs", { items: it.breadcrumbs }) %><% } %>
+          <% if (it.actions && it.actions.length) { %><% it.actions.forEach(function(action){ %><%~ include("tpl_action", action) %><% }) %><% } %>
+        </div>
       <% } %>
     </div>
-  </div>
+  <% } %>
 
-  <div class="tpl-page-body">
-    <section class="tpl-page-section">
-      <%~ include("tpl_design_grid", { items: it.files, empty: it.empty }) %>
-    </section>
+  <div class="tpl-page-body"<%~ attrs(it.bodyAttrs) %>>
+    <% if (slots.body) { %>
+      <%~ renderSlot(slots.body) %>
+    <% } else { %>
+      <section class="tpl-page-section">
+        <% if (slots.grid && (slots.grid.html !== undefined || slots.grid.tpl)) { %>
+          <div class="tpl-grid<%= slots.grid.className ? ' ' + slots.grid.className : '' %>"<%~ attrs(slots.grid.attrs) %>>
+            <% if (slots.grid.html !== undefined) { %><%~ slots.grid.html %><% } else { %><%~ include(slots.grid.tpl, slots.grid.data || it) %><% } %>
+          </div>
+        <% } else { %>
+          <%~ include("tpl_design_grid", { items: it.files, empty: slots.empty || it.empty, gridAttrs: slots.grid && slots.grid.attrs, gridClassName: slots.grid && slots.grid.className }) %>
+        <% } %>
+      </section>
+    <% } %>
   </div>
 </div>
 `;

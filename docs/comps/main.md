@@ -1,6 +1,6 @@
 # main 主内容区
 
-`comps/main/tpl.ts` 提供 `tpl_main`：`vg-main-doc` + `vg-mains`，与页头/页脚组成骨架。
+`comps/layout/main/tpl.ts` 提供 `tpl_main`：`vg-main-doc` + `vg-mains`，与页头/页脚组成骨架。
 
 ## 用法
 

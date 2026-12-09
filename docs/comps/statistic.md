@@ -1,6 +1,6 @@
 # statistic 统计卡片
 
-`comps/statistic/tpl.ts` 提供 `tpl_statistic`：工作台/分析页的指标卡，包含标题、
+`comps/data-display/statistic/tpl.ts` 提供 `tpl_statistic`：工作台/分析页的指标卡，包含标题、
 数值、趋势与说明。
 
 ## 用法

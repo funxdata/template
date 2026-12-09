@@ -1,6 +1,6 @@
 # module 模块步骤条
 
-`comps/module/tpl.ts` 提供 `tpl_module_steps`：步骤条 + 内容区 + 底部按钮区，
+`comps/layout/module/tpl.ts` 提供 `tpl_module_steps`：步骤条 + 内容区 + 底部按钮区，
 与 frame-manager 共用。
 
 ## 用法

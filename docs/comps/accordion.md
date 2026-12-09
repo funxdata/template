@@ -1,6 +1,6 @@
 # accordion 折叠面板
 
-`comps/accordion/tpl.ts` 提供 `tpl_accordion`：列表 + 展开项，展开态追加 `select`。
+`comps/data-display/accordion/tpl.ts` 提供 `tpl_accordion`：列表 + 展开项，展开态追加 `select`。
 
 ## 用法
 

@@ -11,34 +11,86 @@ data 就是它的 `it`。
 
 ## 模块文档
 
+### Layout 布局
+
 | 模块 | 文档 |
 | --- | --- |
 | page | [`page.md`](./page.md) |
-| nav | [`nav.md`](./nav.md) |
-| card | [`card.md`](./card.md) |
-| form | [`form.md`](./form.md) |
-| dialog | [`dialog.md`](./dialog.md) |
+| header | [`header.md`](./header.md) |
+| footer | [`footer.md`](./footer.md) |
+| main | [`main.md`](./main.md) |
 | layout | [`layout.md`](./layout.md) |
-| chat | [`chat.md`](./chat.md) |
-| chat-input | [`chat-input.md`](./chat-input.md) |
+| frame-manager | [`frame-manager.md`](./frame-manager.md) |
+| module | [`module.md`](./module.md) |
+
+### Navigation 导航
+
+| 模块 | 文档 |
+| --- | --- |
+| nav | [`nav.md`](./nav.md) |
+| menus | [`menus.md`](./menus.md) |
 | pagination | [`pagination.md`](./pagination.md) |
+| open-folder | [`open-folder.md`](./open-folder.md) |
+
+### Data display 数据展示
+
+| 模块 | 文档 |
+| --- | --- |
+| card | [`card.md`](./card.md) |
+| table | [`table.md`](./table.md) |
+| statistic | [`statistic.md`](./statistic.md) |
+| accordion | [`accordion.md`](./accordion.md) |
+
+### Forms 表单
+
+| 模块 | 文档 |
+| --- | --- |
+| form | [`form.md`](./form.md) |
+| field | [`field.md`](./field.md) |
+| dropdown | [`dropdown.md`](./dropdown.md) |
 | select | [`select.md`](./select.md) |
+
+### Feedback 反馈
+
+| 模块 | 文档 |
+| --- | --- |
+| dialog | [`dialog.md`](./dialog.md) |
+| drawer | [`drawer.md`](./drawer.md) |
 | message | [`message.md`](./message.md) |
+
+### Chat 聊天
+
+| 模块 | 文档 |
+| --- | --- |
+| chat | [`chat.md`](./chat.md) |
+| chat-thread | [`chat-thread.md`](./chat-thread.md) |
+| chat-thread-header | [`chat-thread-header.md`](./chat-thread-header.md) |
+| chat-thread-list | [`chat-thread-list.md`](./chat-thread-list.md) |
+| chat-thread-list-item | [`chat-thread-list-item.md`](./chat-thread-list-item.md) |
+| chat-welcome | [`chat-welcome.md`](./chat-welcome.md) |
+| chat-message | [`chat-message.md`](./chat-message.md) |
+| chat-message-part | [`chat-message-part.md`](./chat-message-part.md) |
+| chat-action-bar | [`chat-action-bar.md`](./chat-action-bar.md) |
+| chat-branch-picker | [`chat-branch-picker.md`](./chat-branch-picker.md) |
+| chat-attachment | [`chat-attachment.md`](./chat-attachment.md) |
+| chat-edit-composer | [`chat-edit-composer.md`](./chat-edit-composer.md) |
+| chat-error | [`chat-error.md`](./chat-error.md) |
+| chat-loading | [`chat-loading.md`](./chat-loading.md) |
+| chat-reasoning | [`chat-reasoning.md`](./chat-reasoning.md) |
+| chat-tool-call | [`chat-tool-call.md`](./chat-tool-call.md) |
+| chat-sources | [`chat-sources.md`](./chat-sources.md) |
+| chat-composer | [`chat-composer.md`](./chat-composer.md) |
+| chat-model-selector | [`chat-model-selector.md`](./chat-model-selector.md) |
+| chat-suggestions | [`chat-suggestions.md`](./chat-suggestions.md) |
+| chat-input | [`chat-input.md`](./chat-input.md) |
+| chat-tools | [`chat-tools.md`](./chat-tools.md) |
+
+### Utils 工具
+
+| 模块 | 文档 |
+| --- | --- |
 | formate | [`formate.md`](./formate.md) |
 | utils | [`utils.md`](./utils.md) |
-| accordion | [`accordion.md`](./accordion.md) |
-| drawer | [`drawer.md`](./drawer.md) |
-| dropdown | [`dropdown.md`](./dropdown.md) |
-| footer | [`footer.md`](./footer.md) |
-| frame-manager | [`frame-manager.md`](./frame-manager.md) |
-| header | [`header.md`](./header.md) |
-| main | [`main.md`](./main.md) |
-| menus | [`menus.md`](./menus.md) |
-| module | [`module.md`](./module.md) |
-| open-folder | [`open-folder.md`](./open-folder.md) |
-| table | [`table.md`](./table.md) |
-| field | [`field.md`](./field.md) |
-| statistic | [`statistic.md`](./statistic.md) |
 
 ---
 
@@ -48,7 +100,7 @@ data 就是它的 `it`。
 
 以下组件由 element 和/或其他 comps 组合而成。
 
-### 页面骨架（`comps/page/tpl.ts`）
+### 页面骨架（`comps/layout/page/tpl.ts`）
 
 | 模板名 | 接收 | 说明 |
 | --- | --- | --- |
@@ -60,7 +112,7 @@ data 就是它的 `it`。
 | `tpl_setting_item` | 单个 `SettingItem` | 设置行：头像、标题、值、输入、按钮 |
 | `tpl_setting_list` | `{ items, empty? }` | 设置列表，空时自动渲染空状态 |
 
-### 导航（`comps/nav/tpl.ts`）
+### 导航（`comps/navigation/nav/tpl.ts`）
 
 | 模板名 | 接收 | 说明 |
 | --- | --- | --- |
@@ -68,7 +120,7 @@ data 就是它的 `it`。
 | `tpl_tabs` | `{ items: TabItem[] }` | 有 `href` 为链接，否则为 `data-tab` 按钮 |
 | `tpl_breadcrumbs` | `{ items: BreadcrumbItem[] }` | 最后一项为当前页 |
 
-### 卡片（`comps/card/tpl.ts`）
+### 卡片（`comps/data-display/card/tpl.ts`）
 
 | 模板名 | 接收 | 说明 |
 | --- | --- | --- |
@@ -78,7 +130,7 @@ data 就是它的 `it`。
 | `tpl_add_card` | `{ key, title, icon? }` | 虚线新建卡 |
 | `tpl_media_grid` / `tpl_project_grid` / `tpl_design_grid` | `{ items, empty?, addCard? }` | 网格 + 空状态 |
 
-### 表单（`comps/form/tpl.ts`）
+### 表单（`comps/forms/form/tpl.ts`）
 
 | 模板名 | 接收 | 说明 |
 | --- | --- | --- |
@@ -87,7 +139,7 @@ data 就是它的 `it`。
 | `tpl_form_row` | `{ key, title, description?, input, button? }` | 左右分栏表单行 |
 | `tpl_upload_row` | `UploadRow` | 头像 + 说明 + 上传按钮 + 隐藏 file input |
 
-### 对话框（`comps/dialog/`）
+### 对话框（`comps/feedback/dialog/`）
 
 | 名称 | 说明 |
 | --- | --- |
@@ -117,7 +169,7 @@ if (result.confirmed) {
 - `closeOnMask` 默认 `true`，点击遮罩关闭；
 - 关闭前读取所有 `[data-field]` 下的 input 值。
 
-### 布局（`comps/layout/tpl.ts`）
+### 布局（`comps/layout/shell/tpl.ts`）
 
 | 模板名 | 接收 | 说明 |
 | --- | --- | --- |

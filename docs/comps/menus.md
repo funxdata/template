@@ -1,6 +1,6 @@
 # menus 菜单
 
-`comps/menus/tpl.ts` 提供 `tpl_menus`：`vg-menus` + `menus-bars`，选中项追加 `select`。
+`comps/navigation/menus/tpl.ts` 提供 `tpl_menus`：`vg-menus` + `menus-bars`，选中项追加 `select`。
 
 ## 用法
 

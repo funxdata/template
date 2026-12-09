@@ -1,7 +1,7 @@
 import type { dialogtpl, Callback, DialogBox as DialogBoxType } from "./type.ts";
 import { dialog } from "./tpl.ts";
 import { message } from "../message/index.ts";
-import { getTpl } from "../utils/tpl.ts";
+import { getTpl } from "../../utils/tpl.ts";
 
 /** 旧版单输入对话框，打开并绑定确认/取消回调。 */
 export const DialogBox: DialogBoxType = async (

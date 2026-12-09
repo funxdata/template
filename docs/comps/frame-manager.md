@@ -1,6 +1,6 @@
 # frame-manager 框架容器
 
-`comps/frame-manager/tpl.ts` 提供 `tpl_frame_manager`：步骤条 + 框架内容，
+`comps/layout/frame-manager/tpl.ts` 提供 `tpl_frame_manager`：步骤条 + 框架内容，
 步骤条复用 `tpl_module_steps`。
 
 ## 用法

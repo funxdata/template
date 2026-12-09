@@ -196,32 +196,32 @@ const docsPage: DocsPageData = {
         {
           name: "page",
           desc: "页头、工具条、区块头、空状态、设置列表",
-          path: "comps/page/tpl.ts",
+          path: "comps/layout/page/tpl.ts",
         },
         {
           name: "nav",
           desc: "应用侧栏、标签页、面包屑",
-          path: "comps/nav/tpl.ts",
+          path: "comps/navigation/nav/tpl.ts",
         },
         {
           name: "card",
           desc: "素材卡、项目卡、设计文件卡、新建卡与网格",
-          path: "comps/card/tpl.ts",
+          path: "comps/data-display/card/tpl.ts",
         },
         {
           name: "form",
           desc: "搜索框、输入行、表单行、上传行",
-          path: "comps/form/tpl.ts",
+          path: "comps/forms/form/tpl.ts",
         },
         {
           name: "dialog",
           desc: "提示/确认/多字段表单模板，openDialog() 返回 Promise",
-          path: "comps/dialog/extra.ts + open.ts",
+          path: "comps/feedback/dialog/extra.ts + open.ts",
         },
         {
           name: "layout",
           desc: "三栏壳 tpl_shell、会话区 tpl_thread、消息 tpl_thread_message",
-          path: "comps/layout/tpl.ts",
+          path: "comps/layout/shell/tpl.ts",
         },
         {
           name: "chat",
@@ -231,7 +231,7 @@ const docsPage: DocsPageData = {
         {
           name: "pagination / select",
           desc: "分页与下拉选择",
-          path: "comps/pagination/index.ts + select/index.ts",
+          path: "comps/navigation/pagination/index.ts + comps/forms/select/index.ts",
         },
         {
           name: "loading / message",

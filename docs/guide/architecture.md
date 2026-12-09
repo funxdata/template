@@ -98,20 +98,14 @@ comps/
 
 | 目录 | 内容 |
 | --- | --- |
-| `comps/page/` | 页头、工具条、区块头、空状态、设置行/列表、`tpl_action` |
-| `comps/nav/` | 应用侧栏、标签页、面包屑（导航列表） |
-| `comps/card/` | 素材卡、项目卡、设计文件卡、新建卡、三种网格 |
-| `comps/form/` | 搜索框、输入行、表单行、上传行 |
-| `comps/dialog/` | 提示/确认/表单模板、`openDialog()`、旧版 `DialogBox` / `DialogPreview` |
-| `comps/layout/` | `tpl_shell` 三栏壳、`tpl_thread` 会话区、`tpl_thread_message` |
-| `comps/chat/` | 聊天侧栏与消息区的头/体/底 |
-| `comps/chat-input/` | 聊天输入区 `chatinput_tpl` |
+| `comps/layout/` | 页面骨架：page、header、footer、main、shell、frame-manager、module |
+| `comps/navigation/` | nav、menus、pagination、open-folder |
+| `comps/data-display/` | card、table、statistic、accordion |
+| `comps/forms/` | form、dropdown、select |
+| `comps/feedback/` | dialog、drawer、message |
+| `comps/chat/` | thread、message、composer、input |
+| `comps/utils/` | formate、utils |
 | `element/loading/` | 加载指示 `loading_tpl` |
-| `comps/message/` | 全局提示条 `message` |
-| `comps/pagination/` | 分页 `pagination` |
-| `comps/select/` | 下拉选择 `select_option` |
-| `comps/formate/` | `DxDate`、`formatfileSize` |
-| `comps/utils/` | `getTpl()`、`uuidv4()` |
 
 ### 示例
 

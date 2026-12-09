@@ -1,6 +1,6 @@
 # card 卡片
 
-`comps/card/tpl.ts` 提供素材卡、项目卡、设计文件卡、新建卡与三种网格。
+`comps/data-display/card/tpl.ts` 提供素材卡、项目卡、设计文件卡、新建卡与三种网格。
 
 ## 模板
 

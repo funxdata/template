@@ -17,6 +17,148 @@
       overflow-y: auto;
       overscroll-behavior: contain;
     }
+    .doc-aside-groups {
+      gap: 0.5rem;
+    }
+    .doc-aside-group > summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      list-style: none;
+      margin: 0.25rem 0;
+    }
+    .doc-aside-group > summary::-webkit-details-marker {
+      display: none;
+    }
+    .doc-aside-group > summary::after {
+      content: "▸";
+      font-size: 0.75rem;
+      opacity: 0.6;
+    }
+    .doc-aside-group[open] > summary::after {
+      content: "▾";
+    }
+    .doc-aside-group > .doc-aside-list {
+      margin-top: 0.25rem;
+    }
+
+    /* 模块预览页：/<模块名>，整页模板铺满，示例块居中留白 */
+    .preview {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      background: #f7f8fa;
+    }
+    .preview-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding: 0.5rem 1rem;
+      font-size: 0.8125rem;
+      background: #fff;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .preview-back {
+      color: #555;
+      text-decoration: none;
+    }
+    .preview-back:hover {
+      color: #0b7;
+    }
+    .preview-name {
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .preview-title,
+    .preview-hint {
+      color: #888;
+    }
+    .preview-url {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #0b7;
+      background: #f0fbf7;
+      padding: 0 0.35rem;
+      border-radius: 0.25rem;
+    }
+    .preview-jump {
+      margin-left: auto;
+      max-width: 14rem;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.4rem;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      border-radius: 0.375rem;
+      background: #fff;
+    }
+    .preview-stage {
+      flex: 1;
+      overflow: auto;
+      padding: 1.5rem;
+    }
+    .preview-stage--page {
+      display: flex;
+      padding: 0;
+      background: #fff;
+    }
+    .preview-stage--page > * {
+      flex: 1;
+      min-width: 0;
+    }
+    .preview-example {
+      max-width: 960px;
+      margin: 0 auto 1.5rem;
+    }
+    .preview-example-label {
+      margin: 0 0 0.375rem;
+      font-size: 0.75rem;
+      color: #999;
+    }
+    .preview-example-body {
+      padding: 1rem;
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 0.5rem;
+    }
+    .preview-loading,
+    .preview-empty {
+      color: #888;
+    }
+    .preview-empty {
+      max-width: 640px;
+      margin: 3rem auto;
+      text-align: center;
+    }
+    .preview-index {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 0.75rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .preview-index-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 0.75rem;
+      color: inherit;
+      text-decoration: none;
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 0.5rem;
+    }
+    .preview-index-item:hover {
+      border-color: #0b7;
+    }
+    .preview-index-name {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.875rem;
+      color: #0b7;
+    }
+    .preview-index-title {
+      font-size: 0.75rem;
+      color: #888;
+    }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script type="module" src="https://uicdn.funxdata.com/uxpages/0.0.26/router.js"></script>

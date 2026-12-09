@@ -1,6 +1,6 @@
 # header 页头
 
-`comps/header/tpl.ts` 提供文档站页头 `tpl_header` 与预览页头 `tpl_header_preview`。
+`comps/layout/header/tpl.ts` 提供文档站页头 `tpl_header` 与预览页头 `tpl_header_preview`。
 
 ## 用法
 

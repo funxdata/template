@@ -1,6 +1,6 @@
 # message 提示
 
-`comps/message/` 提供提示条模板 `tpl_message` 与全局提示行为
+`comps/feedback/message/` 提供提示条模板 `tpl_message` 与全局提示行为
 `message.success` / `error` / `info`。
 
 ## 模板

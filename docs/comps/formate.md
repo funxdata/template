@@ -1,6 +1,6 @@
 # formate 格式化
 
-`comps/formate/` 提供日期格式化 `DxDate` 与文件大小格式化 `formatfileSize`。
+`comps/utils/formate/` 提供日期格式化 `DxDate` 与文件大小格式化 `formatfileSize`。
 
 ## DxDate
 

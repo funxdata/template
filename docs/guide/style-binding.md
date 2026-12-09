@@ -68,21 +68,21 @@
 
 | 文件 | 模板名 | 主要类 |
 | --- | --- | --- |
-| `comps/page/tpl.ts` | `tpl_page_header` | `tpl-page-header`、`tpl-page-title`、`tpl-page-actions` |
+| `comps/layout/page/tpl.ts` | `tpl_page_header` | `tpl-page-header`、`tpl-page-title`、`tpl-page-actions` |
 | | `tpl_page_toolbar` | `tpl-page-toolbar`、`tpl-toolbar-right` |
 | | `tpl_section_header` | `tpl-page-section-header` |
 | | `tpl_page_empty` | `tpl-empty` |
 | | `tpl_setting_list` / `tpl_setting_item` | `tpl-setting-list`、`tpl-setting-item` |
-| `comps/nav/tpl.ts` | `tpl_app_aside` | `tpl-app-aside`、`tpl-aside-item` |
+| `comps/navigation/nav/tpl.ts` | `tpl_app_aside` | `tpl-app-aside`、`tpl-aside-item` |
 | | `tpl_tabs` | `tpl-tabs`、`tpl-tabs-item` |
 | | `tpl_breadcrumbs` | `tpl-breadcrumbs` |
-| `comps/card/tpl.ts` | `tpl_media_card` | `tpl-card`、`tpl-card-cover`、`tpl-card-tools` |
+| `comps/data-display/card/tpl.ts` | `tpl_media_card` | `tpl-card`、`tpl-card-cover`、`tpl-card-tools` |
 | | `tpl_project_card` / `tpl_design_card` | 同上 |
 | | `tpl_media_grid` / `tpl_project_grid` / `tpl_design_grid` | `tpl-grid` |
-| `comps/form/tpl.ts` | `tpl_search` | `tpl-search` |
+| `comps/forms/form/tpl.ts` | `tpl_search` | `tpl-search` |
 | | `tpl_input` / `tpl_form_row` / `tpl_upload_row` | `tpl-input`、`tpl-form-row` |
-| `comps/layout/tpl.ts` | `tpl_shell` / `tpl_thread` / `tpl_thread_message` | `tpl-shell*`、`tpl-thread*` |
-| `comps/dialog/extra.ts` | `tpl_dialog_alert` / `tpl_dialog_confirm` / `tpl_dialog_form` | `vg-dialog-*` |
+| `comps/layout/shell/tpl.ts` | `tpl_shell` / `tpl_thread` / `tpl_thread_message` | `tpl-shell*`、`tpl-thread*` |
+| `comps/feedback/dialog/extra.ts` | `tpl_dialog_alert` / `tpl_dialog_confirm` / `tpl_dialog_form` | `vg-dialog-*` |
 
 > `tpl-*`、`vg-*` 与图标都由 `funxdata/stylesheet` 统一发布；template 只消费 class，不复制 CSS。
 

@@ -64,6 +64,9 @@ deno add jsr:@funxdata/template
   `tpl_field_upload`、`tpl_form_section`、`tpl_form_actions`、`tpl_drawer_form`
 - 表格：`tpl_table`、`tpl_table_set`、`tpl_table_setting`
 - 布局：`tpl_shell`（三栏壳）、`tpl_thread`（会话区）、`tpl_thread_message`
+- 聊天：`tpl_chat_thread`、`tpl_chat_thread_list`、`tpl_chat_message`、`tpl_chat_message_part`、
+  `tpl_chat_composer`、`tpl_chat_action_bar`、`tpl_chat_attachment`、`tpl_chat_tool_call`、
+  `tpl_chat_reasoning`、`tpl_chat_sources`、`tpl_chat_suggestions`
 - 对话框：`tpl_dialog_alert`、`tpl_dialog_confirm`、`tpl_dialog_form`，以及 `openDialog()`
 - 基础组件：`tpl_accordion`、`tpl_drawer`、`tpl_dropdown`、`tpl_footer`、
   `tpl_header` / `tpl_header_preview`、`tpl_main`、`tpl_menus`、`tpl_module_steps`、
@@ -138,7 +141,20 @@ deno task view
 guide / ele / comps / template 加载对应模块的 md。路由由 `@funxdata/pages` 的
 `GlobalPagesRouter` 管理，`index.html` 加载 `router.js` 与 `browser.js`。
 旧地址 `#material`、`#project`、`#workspace`、`#setting` 会映射到对应的页面模板文档。
-md 中的 HTML 代码块会直接渲染为预览，套用 stylesheet 样式。
+
+#### 页面预览
+
+只有 `template/*` 的整页模块有独立预览页，地址只带模块名：
+
+```
+http://<host>:8864/<模块名>      例如 /chat、/dashboard、/list
+```
+
+- 整页模板本身已经是 ele + comps 的组合，渲染真实页面，演示数据见 `src/preview-data.ts`；
+- 文档里 html 代码块上方的「预览 /<模块名>」按钮会在同一个浏览器里新开标签页打开对应地址；
+- 顶部可返回文档、切换其他页面模块，方便连续验证；
+- `ele` / `comps` 的示例不跳转，仍在文档页就地展开（「预览」/「收起预览」）。
+
 `index.html` 直接引用 stylesheet 的发布产物，仓库内不维护样式；`src/` 只用于人工验证
 模板结构与交互，不进入 JSR 发布包。
 

@@ -1,6 +1,6 @@
 # field 表单字段与抽屉
 
-`comps/form/tpl.ts` 与 `comps/drawer/tpl.ts` 提供旧项目编辑页常用的结构：
+`comps/forms/form/tpl.ts` 与 `comps/feedback/drawer/tpl.ts` 提供旧项目编辑页常用的结构：
 字段行、输入/文本域/下拉/上传、表单分组、底部操作与编辑抽屉。
 
 ## 模板

@@ -1,6 +1,6 @@
 # footer 页脚
 
-`comps/footer/tpl.ts` 提供 `tpl_footer`：`vg-footer`，与页头配套组成页面骨架。
+`comps/layout/footer/tpl.ts` 提供 `tpl_footer`：`vg-footer`，与页头配套组成页面骨架。
 
 ## 用法
 

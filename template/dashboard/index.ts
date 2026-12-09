@@ -1,4 +1,4 @@
-import type { StatisticData } from "@/comps/statistic/tpl.ts";
+import type { StatisticData } from "@/comps/data-display/statistic/tpl.ts";
 
 export type DashboardAction = {
   title: string;

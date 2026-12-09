@@ -1,4 +1,4 @@
-import { uuidv4 } from "../utils/uuid.ts"
+import { uuidv4 } from "../../utils/uuid.ts"
 
 const createMessage = (text: string, type: string, delay = 3000) => {
     const popup = document.querySelector('#message-dialog') as HTMLDivElement;

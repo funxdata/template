@@ -1,5 +1,5 @@
 // 通用对话框模板：提示、确认、单/多输入
-// 与 comps/dialog/open.ts 配套使用，按钮统一用 data-dialog-action 标记。
+// 与 comps/feedback/dialog/open.ts 配套使用，按钮统一用 data-dialog-action 标记。
 
 /** 提示框：只有一个确认按钮 */
 export const tpl_dialog_alert = `

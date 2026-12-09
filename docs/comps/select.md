@@ -1,6 +1,6 @@
 # select 选择
 
-`comps/select/index.ts` 提供 `select_option()`：渲染下拉选择并绑定选择回调。
+`comps/forms/select/index.ts` 提供 `select_option()`：渲染下拉选择并绑定选择回调。
 
 ## 用法
 

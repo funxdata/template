@@ -1,6 +1,6 @@
 # chat-input 聊天输入区
 
-`comps/chat-input/tpl.ts` 提供 `chatinput_tpl`：文件区 + 可编辑输入 + 操作按钮。
+`comps/chat/input/tpl.ts` 提供 `chatinput_tpl`：文件区 + 可编辑输入 + 操作按钮。
 
 ## 用法
 

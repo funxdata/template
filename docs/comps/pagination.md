@@ -1,6 +1,6 @@
 # pagination 分页
 
-`comps/pagination/index.ts` 提供 `pagination` 模板：总数、当前页与总页数。
+`comps/navigation/pagination/index.ts` 提供 `pagination` 模板：总数、当前页与总页数。
 
 ## 用法
 

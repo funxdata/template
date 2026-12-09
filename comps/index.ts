@@ -3,13 +3,13 @@
  *
  * @module
  */
-import { message } from "./message/index.ts";
-import { formatfileSize } from "./formate/size.ts";
-import { DxDate } from "./formate/date.ts";
-import { pagination } from "./pagination/index.ts";
-import { select_option } from "./select/index.ts";
+import { message } from "./feedback/message/index.ts";
+import { formatfileSize } from "./utils/formate/size.ts";
+import { DxDate } from "./utils/formate/date.ts";
+import { pagination } from "./navigation/pagination/index.ts";
+import { select_option } from "./forms/select/index.ts";
 import { loading_tpl } from "../element/loading/index.ts";
-import { DialogBox, DialogPreview, openDialog } from "./dialog/index.ts";
+import { DialogBox, DialogPreview, openDialog } from "./feedback/dialog/index.ts";
 
 // 页面骨架
 import {
@@ -21,10 +21,10 @@ import {
   tpl_setting_item,
   tpl_setting_list,
   tpl_list_page,
-} from "./page/tpl.ts";
+} from "./layout/page/tpl.ts";
 
 // 导航
-import { tpl_app_aside, tpl_tabs, tpl_breadcrumbs, tpl_vg_tabs } from "./nav/tpl.ts";
+import { tpl_app_aside, tpl_tabs, tpl_breadcrumbs, tpl_vg_tabs } from "./navigation/nav/tpl.ts";
 
 // 卡片
 import {
@@ -38,7 +38,7 @@ import {
   tpl_project_card_v2,
   tpl_file_card,
   tpl_project_add_card,
-} from "./card/tpl.ts";
+} from "./data-display/card/tpl.ts";
 
 // 表单
 import {
@@ -53,13 +53,13 @@ import {
   tpl_field_upload,
   tpl_form_section,
   tpl_form_actions,
-} from "./form/tpl.ts";
+} from "./forms/form/tpl.ts";
 
 // 表格
-import { tpl_table, tpl_table_set, tpl_table_setting } from "./table/tpl.ts";
+import { tpl_table, tpl_table_set, tpl_table_setting } from "./data-display/table/tpl.ts";
 
 // 布局
-import { tpl_shell, tpl_thread, tpl_thread_message } from "./layout/tpl.ts";
+import { tpl_shell, tpl_thread, tpl_thread_message } from "./layout/shell/tpl.ts";
 
 // 对话框模板
 import {
@@ -67,27 +67,50 @@ import {
   tpl_dialog_confirm,
   tpl_dialog_form,
   tpl_dialog_input,
-} from "./dialog/index.ts";
+} from "./feedback/dialog/index.ts";
+
+// 聊天组件
+import {
+  tpl_chat_action_bar,
+  tpl_chat_attachment,
+  tpl_chat_branch_picker,
+  tpl_chat_composer,
+  tpl_chat_edit_composer,
+  tpl_chat_error,
+  tpl_chat_loading,
+  tpl_chat_message,
+  tpl_chat_message_part,
+  tpl_chat_model_selector,
+  tpl_chat_reasoning,
+  tpl_chat_sources,
+  tpl_chat_suggestions,
+  tpl_chat_thread,
+  tpl_chat_thread_header,
+  tpl_chat_thread_list,
+  tpl_chat_thread_list_item,
+  tpl_chat_tool_call,
+  tpl_chat_welcome,
+} from "./chat/index.ts";
 
 // 基础组件
-import { tpl_accordion } from "./accordion/tpl.ts";
+import { tpl_accordion } from "./data-display/accordion/tpl.ts";
 import { tpl_avatar } from "../element/avatar/index.ts";
-import { tpl_drawer, tpl_drawer_form } from "./drawer/tpl.ts";
-import { tpl_dropdown } from "./dropdown/tpl.ts";
-import { tpl_footer } from "./footer/tpl.ts";
-import { tpl_frame_manager } from "./frame-manager/tpl.ts";
-import { tpl_header, tpl_header_preview } from "./header/tpl.ts";
-import { tpl_main } from "./main/tpl.ts";
-import { tpl_menus } from "./menus/tpl.ts";
-import { tpl_message } from "./message/tpl.ts";
+import { tpl_drawer, tpl_drawer_form } from "./feedback/drawer/tpl.ts";
+import { tpl_dropdown } from "./forms/dropdown/tpl.ts";
+import { tpl_footer } from "./layout/footer/tpl.ts";
+import { tpl_frame_manager } from "./layout/frame-manager/tpl.ts";
+import { tpl_header, tpl_header_preview } from "./layout/header/tpl.ts";
+import { tpl_main } from "./layout/main/tpl.ts";
+import { tpl_menus } from "./navigation/menus/tpl.ts";
+import { tpl_message } from "./feedback/message/tpl.ts";
 import { tpl_model3d } from "../element/model3d/index.ts";
-import { tpl_module_steps } from "./module/tpl.ts";
-import { tpl_open_folder } from "./open-folder/tpl.ts";
+import { tpl_module_steps } from "./layout/module/tpl.ts";
+import { tpl_open_folder } from "./navigation/open-folder/tpl.ts";
 import { tpl_progress } from "../element/progress/index.ts";
 import { tpl_tooltip } from "../element/tooltip/index.ts";
 import { tpl_video } from "../element/video/index.ts";
 import { tpl_rate } from "../element/rate/index.ts";
-import { tpl_statistic } from "./statistic/tpl.ts";
+import { tpl_statistic } from "./data-display/statistic/tpl.ts";
 
 export {
   message,
@@ -170,29 +193,62 @@ export {
   tpl_video,
   tpl_rate,
   tpl_statistic,
+  // 聊天
+  tpl_chat_thread,
+  tpl_chat_thread_header,
+  tpl_chat_thread_list,
+  tpl_chat_thread_list_item,
+  tpl_chat_welcome,
+  tpl_chat_message,
+  tpl_chat_message_part,
+  tpl_chat_action_bar,
+  tpl_chat_branch_picker,
+  tpl_chat_attachment,
+  tpl_chat_reasoning,
+  tpl_chat_tool_call,
+  tpl_chat_sources,
+  tpl_chat_error,
+  tpl_chat_loading,
+  tpl_chat_edit_composer,
+  tpl_chat_composer,
+  tpl_chat_model_selector,
+  tpl_chat_suggestions,
 };
 
-export type { DialogField, DialogOptions, DialogResult } from "./dialog/index.ts";
-export type { ShellData, ThreadData, ThreadMessage } from "./layout/tpl.ts";
-export type { AccordionData, AccordionItem } from "./accordion/tpl.ts";
+export type { DialogField, DialogOptions, DialogResult } from "./feedback/dialog/index.ts";
+export type { ShellData, ThreadData, ThreadMessage } from "./layout/shell/tpl.ts";
+export type { AccordionData, AccordionItem } from "./data-display/accordion/tpl.ts";
 export type { AvatarData } from "../element/avatar/index.ts";
-export type { DrawerData } from "./drawer/tpl.ts";
-export type { TableAction, TableCell, TableColumn, TableData, TableRow, TableToolbarData } from "./table/tpl.ts";
-export type { DropdownData, DropdownItem } from "./dropdown/tpl.ts";
-export type { FooterData, FooterLink } from "./footer/tpl.ts";
-export type { FrameManagerData } from "./frame-manager/tpl.ts";
-export type { HeaderData, HeaderNavItem } from "./header/tpl.ts";
-export type { MainData } from "./main/tpl.ts";
-export type { MenusData, MenuItem } from "./menus/tpl.ts";
-export type { MessageData, MessageType } from "./message/tpl.ts";
+export type { DrawerData } from "./feedback/drawer/tpl.ts";
+export type { TableAction, TableCell, TableColumn, TableData, TableRow, TableToolbarData } from "./data-display/table/tpl.ts";
+export type { DropdownData, DropdownItem } from "./forms/dropdown/tpl.ts";
+export type { FooterData, FooterLink } from "./layout/footer/tpl.ts";
+export type { FrameManagerData } from "./layout/frame-manager/tpl.ts";
+export type { HeaderData, HeaderNavItem } from "./layout/header/tpl.ts";
+export type { MainData } from "./layout/main/tpl.ts";
+export type { MenusData, MenuItem } from "./navigation/menus/tpl.ts";
+export type { MessageData, MessageType } from "./feedback/message/tpl.ts";
 export type { Model3DData } from "../element/model3d/index.ts";
-export type { ModuleStep, ModuleStepsData } from "./module/tpl.ts";
-export type { OpenFolderData, OpenFolderPathItem } from "./open-folder/tpl.ts";
+export type { ModuleStep, ModuleStepsData } from "./layout/module/tpl.ts";
+export type { OpenFolderData, OpenFolderPathItem } from "./navigation/open-folder/tpl.ts";
 export type { ProgressData } from "../element/progress/index.ts";
 export type { TooltipData, TooltipPosition } from "../element/tooltip/index.ts";
 export type { VideoData, VideoTrack } from "../element/video/index.ts";
 export type { RateData } from "../element/rate/types.ts";
-export type { StatisticData } from "./statistic/tpl.ts";
+export type { StatisticData } from "./data-display/statistic/tpl.ts";
+export type {
+  ChatAttachment,
+  ChatAttachmentKind,
+  ChatMessage,
+  ChatMessagePart,
+  ChatModel,
+  ChatReasoning,
+  ChatRole,
+  ChatSource,
+  ChatSuggestion,
+  ChatThread,
+  ChatToolCall,
+} from "./chat/types.ts";
 export type {
   NavItem,
   TabItem,

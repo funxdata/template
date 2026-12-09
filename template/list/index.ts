@@ -1,4 +1,4 @@
-import type { TableColumn, TableRow } from "@/comps/table/tpl.ts";
+import type { TableColumn, TableRow } from "@/comps/data-display/table/tpl.ts";
 import type { PageAction, PageBase, PaginationInfo, TabItem } from "@/types/page.ts";
 
 /** 列表页数据：标题 + tabs + 操作 + 表格 + 分页。 */

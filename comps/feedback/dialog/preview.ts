@@ -1,6 +1,6 @@
 import type { DialogPreview as DialogPreviewType } from "./type.ts";
 import { dialog_preview } from "./tpl.ts";
-import { getTpl } from "../utils/tpl.ts";
+import { getTpl } from "../../utils/tpl.ts";
 /** 图片预览对话框。 */
 export const DialogPreview:DialogPreviewType = async (node:HTMLImageElement)=>{
     const popup = document.getElementById("popup") as HTMLElement;

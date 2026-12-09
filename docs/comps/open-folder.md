@@ -1,6 +1,6 @@
 # open-folder 目录选择
 
-`comps/open-folder/tpl.ts` 提供 `tpl_open_folder`：按钮组 + 路径面包屑 + 内容区 + 底部操作。
+`comps/navigation/open-folder/tpl.ts` 提供 `tpl_open_folder`：按钮组 + 路径面包屑 + 内容区 + 底部操作。
 
 ## 用法
 

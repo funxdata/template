@@ -1,6 +1,6 @@
 import { selecttpl } from "./tpl.ts"
 import type { selecttpltype,select_option_type,callback } from "./types.ts"
-import { getTpl } from "../utils/tpl.ts";
+import { getTpl } from "../../utils/tpl.ts";
 /** 渲染下拉选择并绑定选择回调。 */
 export const select_option:select_option_type = async (node:HTMLElement,cfg_data:selecttpltype,cb:callback)=>{
     node.innerHTML = await getTpl().renderString(selecttpl,cfg_data)

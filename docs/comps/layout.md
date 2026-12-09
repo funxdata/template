@@ -1,6 +1,6 @@
 # layout 布局
 
-`comps/layout/tpl.ts` 提供三栏壳、会话区与单条消息。
+`comps/layout/shell/tpl.ts` 提供三栏壳、会话区与单条消息。
 
 ## 模板
 

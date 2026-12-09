@@ -1,109 +1,25 @@
 import type { PagesRouterInfo } from "@funxdata/pages/routtype";
 import type { Tpl } from "@funxdata/pages/tplstype";
 import { registerTemplates } from "./templates.ts";
+import {
+  DOC_GROUPS,
+  docPaths,
+  moduleName,
+  PREVIEW_MODULES,
+  type DocItem,
+} from "./docs-index.ts";
+import { bindPreview, fillDemoMedia, renderTemplates } from "./hydrate.ts";
+import { renderPreview } from "./preview.ts";
 
 /**
  * 文档站入口：加载 docs 目录下的 Markdown，按 guide / ele / comps / template 分类展示。
  *
  * 路由由 `@funxdata/pages` 的 `GlobalPagesRouter` 管理：
  * 每个模块注册一个路由，`hook` 负责渲染文档。
+ *
+ * 每个模块另有独立的预览页 `/<模块名>`（如 `/chat`、`/accordion`），
+ * 由 `src/preview.ts` 渲染，文档里 html 代码块上方的「预览」按钮直接跳过去。
  */
-
-type DocItem = {
-  key: string;
-  title: string;
-  /** 相对 docs/ 的路径，不含 .md */
-  path: string;
-};
-
-type DocGroup = {
-  key: string;
-  title: string;
-  items: DocItem[];
-};
-
-const DOC_GROUPS: DocGroup[] = [
-  {
-    key: "guide",
-    title: "Guide 指南",
-    items: [
-      { key: "index", title: "文档入口", path: "guide/index" },
-      { key: "architecture", title: "三层结构", path: "guide/architecture" },
-      { key: "standards", title: "项目规范", path: "guide/standards" },
-      { key: "layout", title: "布局体系", path: "guide/layout" },
-      { key: "style-binding", title: "样式契约", path: "guide/style-binding" },
-      { key: "publishing", title: "发布流程", path: "guide/publishing" },
-    ],
-  },
-  {
-    key: "ele",
-    title: "Ele 元素",
-    items: [
-      { key: "link", title: "Link / button", path: "ele/link" },
-      { key: "icon", title: "icon 图标", path: "ele/icon" },
-      { key: "label", title: "label 表单标签", path: "ele/label" },
-      { key: "images", title: "images 图片预览", path: "ele/images" },
-      { key: "avatar", title: "avatar 头像", path: "ele/avatar" },
-      { key: "loading", title: "loading 加载", path: "ele/loading" },
-      { key: "model3d", title: "model3d 3D", path: "ele/model3d" },
-      { key: "progress", title: "progress 进度", path: "ele/progress" },
-      { key: "tooltip", title: "tooltip 提示", path: "ele/tooltip" },
-      { key: "video", title: "video 视频", path: "ele/video" },
-      { key: "rate", title: "rate 评分", path: "ele/rate" },
-    ],
-  },
-  {
-    key: "comps",
-    title: "Comps 组件",
-    items: [
-      { key: "page", title: "page 页面骨架", path: "comps/page" },
-      { key: "nav", title: "nav 导航", path: "comps/nav" },
-      { key: "card", title: "card 卡片", path: "comps/card" },
-      { key: "form", title: "form 表单", path: "comps/form" },
-      { key: "dialog", title: "dialog 对话框", path: "comps/dialog" },
-      { key: "layout", title: "layout 布局", path: "comps/layout" },
-      { key: "chat", title: "chat 聊天", path: "comps/chat" },
-      { key: "chat-input", title: "chat-input 输入", path: "comps/chat-input" },
-      { key: "pagination", title: "pagination 分页", path: "comps/pagination" },
-      { key: "select", title: "select 选择", path: "comps/select" },
-      { key: "message", title: "message 提示", path: "comps/message" },
-      { key: "formate", title: "formate 格式化", path: "comps/formate" },
-      { key: "utils", title: "utils 工具", path: "comps/utils" },
-      { key: "accordion", title: "accordion 折叠", path: "comps/accordion" },
-      { key: "drawer", title: "drawer 抽屉", path: "comps/drawer" },
-      { key: "dropdown", title: "dropdown 下拉", path: "comps/dropdown" },
-      { key: "footer", title: "footer 页脚", path: "comps/footer" },
-      { key: "frame-manager", title: "frame-manager 框架", path: "comps/frame-manager" },
-      { key: "header", title: "header 页头", path: "comps/header" },
-      { key: "main", title: "main 主内容", path: "comps/main" },
-      { key: "menus", title: "menus 菜单", path: "comps/menus" },
-      { key: "module", title: "module 步骤", path: "comps/module" },
-      { key: "open-folder", title: "open-folder 目录", path: "comps/open-folder" },
-      { key: "table", title: "table 表格", path: "comps/table" },
-      { key: "field", title: "field 表单字段", path: "comps/field" },
-      { key: "statistic", title: "statistic 统计", path: "comps/statistic" },
-    ],
-  },
-  {
-    key: "template",
-    title: "Template 页面",
-    items: [
-      { key: "app", title: "app 应用壳", path: "template/app" },
-      { key: "material", title: "material 素材", path: "template/material" },
-      { key: "project", title: "project 项目", path: "template/project" },
-      { key: "workspace", title: "workspace 工作区", path: "template/workspace" },
-      { key: "setting", title: "setting 设置", path: "template/setting" },
-      { key: "docs", title: "docs 文档页", path: "template/docs" },
-      { key: "chat", title: "chat 聊天页", path: "template/chat" },
-      { key: "list", title: "list 列表页", path: "template/list" },
-      { key: "form", title: "form 表单页", path: "template/form" },
-      { key: "dashboard", title: "dashboard 工作台", path: "template/dashboard" },
-      { key: "result", title: "result 结果页", path: "template/result" },
-      { key: "exception", title: "exception 异常页", path: "template/exception" },
-      { key: "detail", title: "detail 详情页", path: "template/detail" },
-    ],
-  },
-];
 
 /** 旧演示地址 -> 文档路径 */
 const ALIASES: Record<string, string> = {
@@ -113,6 +29,9 @@ const ALIASES: Record<string, string> = {
   setting: "template/setting",
   docs: "guide/index",
 };
+
+/** 预览模块路由的 script 占位，见 src/preview-page.ts。 */
+const PREVIEW_SCRIPT = "/src/preview-page.ts";
 
 const app = document.getElementById("app") as HTMLElement;
 // deno-lint-ignore no-explicit-any
@@ -134,23 +53,58 @@ if (TplToHtml) {
 }
 
 /** 侧栏只展示当前路由所属分类。 */
+const categoryTitles: Record<string, string> = {
+  layout: "Layout 布局",
+  navigation: "Navigation 导航",
+  "data-display": "Data display 数据展示",
+  forms: "Forms 表单",
+  feedback: "Feedback 反馈",
+  chat: "Chat 聊天",
+  utils: "Utils 工具",
+};
+
+const linkHtml = (item: DocItem, active: string): string => `
+  <li>
+    <a class="doc-aside-link ${item.path === active ? "is-active" : ""}"
+       href="/${item.path}"
+       ${item.path === active ? 'aria-current="page"' : ""}>${item.title}</a>
+  </li>`;
+
 const navHtml = (active: string): string => {
   const group = DOC_GROUPS.find((item) =>
     item.items.some((doc) => doc.path === active)
   ) ?? DOC_GROUPS[0];
 
+  if (!group.items.some((item) => item.group)) {
+    return `
+      <div class="doc-aside-group">
+        <p class="doc-aside-group-title">${group.title}</p>
+        <ul class="doc-aside-list">
+          ${group.items.map((item) => linkHtml(item, active)).join("")}
+        </ul>
+      </div>`;
+  }
+
+  const categories: Array<{ key: string; title: string; items: DocItem[] }> = [];
+  for (const item of group.items) {
+    const key = item.group || "other";
+    let category = categories.find((entry) => entry.key === key);
+    if (!category) {
+      category = { key, title: categoryTitles[key] || key, items: [] };
+      categories.push(category);
+    }
+    category.items.push(item);
+  }
+
   return `
-    <div class="doc-aside-group">
-      <p class="doc-aside-group-title">${group.title}</p>
-      <ul class="doc-aside-list">
-        ${group.items.map((item) => `
-          <li>
-            <a class="doc-aside-link ${item.path === active ? "is-active" : ""}"
-               href="/${item.path}"
-               ${item.path === active ? 'aria-current="page"' : ""}>${item.title}</a>
-          </li>`).join("")}
-      </ul>
-    </div>`;
+    ${categories.map((category) => `
+      <details class="doc-aside-group"${category.items.some((item) => item.path === active) ? " open" : ""}>
+        <summary class="doc-aside-group-title">${category.title}</summary>
+        <ul class="doc-aside-list">
+          ${category.items.map((item) => linkHtml(item, active)).join("")}
+        </ul>
+      </details>`).join("")}
+  `;
 };
 
 const shell = (active: string): string => `
@@ -196,7 +150,7 @@ const shell = (active: string): string => `
   </main>
 </div>`;
 
-/** 全屏浮层类组件的根类名，预览时放进固定高度的展示框。 */
+/** 全屏浮层类组件的根类名，内联预览时放进固定高度的展示框。 */
 const OVERLAY_CLASSES = [
   "vg-image-preview",
   "vg-dialog",
@@ -213,20 +167,40 @@ const isOverlayDemo = (root: HTMLElement): boolean =>
     el.style.position === "fixed"
   );
 
-/** 为正文中的 html 代码块插入「预览」按钮和默认隐藏的预览容器。 */
-const attachPreviews = (root: HTMLElement): void => {
+/**
+ * 为正文中的 html 代码块插入「预览」按钮。
+ *
+ * - `template/*` 的整页模板：新开标签页打开 `/<模块名>`，整页预览；
+ * - `ele` / `comps`：就地展开示例，它们本身就是页面的一部分，留在当前文档里看效果即可。
+ */
+const attachPreviews = (root: HTMLElement, docPath: string): void => {
+  const category = docPath.split("/")[0];
+  const module = category === "template" ? PREVIEW_MODULES[moduleName(docPath)] : undefined;
+
   for (const code of root.querySelectorAll<HTMLElement>("pre > code.language-html")) {
     const pre = code.parentElement;
     if (!pre) continue;
+
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "vg-btn btn-size-sm";
+
+    if (module) {
+      toggle.textContent = `预览 /${module.name}`;
+      toggle.title = `新标签页打开 ${location.origin}/${module.name}`;
+      toggle.addEventListener("click", () => {
+        // deno lint 的 no-window 规则要求走 globalThis
+        globalThis.open(new URL(`/${module.name}`, location.origin).toString(), "_blank", "noopener");
+      });
+      pre.before(toggle);
+      continue;
+    }
 
     const preview = document.createElement("div");
     preview.className = "doc-preview";
     preview.hidden = true;
     preview.innerHTML = code.textContent ?? "";
 
-    const toggle = document.createElement("button");
-    toggle.type = "button";
-    toggle.className = "vg-btn btn-size-sm";
     toggle.textContent = "预览";
     toggle.addEventListener("click", () => {
       const open = preview.hidden;
@@ -248,10 +222,6 @@ const attachPreviews = (root: HTMLElement): void => {
   }
 };
 
-const docPaths = new Set(DOC_GROUPS.flatMap((group) =>
-  group.items.map((item) => item.path)
-));
-
 /** 把文档内的相对 .md 链接转换为文档站路由。 */
 const rewriteLinks = (root: HTMLElement, currentPath: string): void => {
   for (const link of root.querySelectorAll<HTMLAnchorElement>('a[href$=".md"]')) {
@@ -264,207 +234,16 @@ const rewriteLinks = (root: HTMLElement, currentPath: string): void => {
   }
 };
 
-const DEMO_VIDEO = "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4";
+let loadToken = 0;
 
-/** 为示例中的本地占位图片/视频填充可访问的演示资源。 */
-const fillDemoMedia = (root: HTMLElement): void => {
-  root.querySelectorAll<HTMLImageElement>("img").forEach((img, index) => {
-    const src = img.getAttribute("src") || "";
-    if (!src || (src.startsWith("/") && !src.startsWith("//"))) {
-      img.src = `https://picsum.photos/seed/funxdata-${index + 1}/800/600`;
-    }
-  });
-
-  root.querySelectorAll<HTMLVideoElement>("video").forEach((video) => {
-    const source = video.querySelector("source");
-    const src = source?.getAttribute("src") || "";
-    if (source && (!src || src.startsWith("/"))) {
-      source.src = DEMO_VIDEO;
-      video.load();
-    }
-    const poster = video.getAttribute("poster") || "";
-    if (!poster || poster.startsWith("/")) {
-      video.poster = "https://picsum.photos/seed/funxdata-video/800/450";
-    }
-  });
-};
-
-/** 绑定预览内的基础交互，让文档示例可以点击操作。 */
-const bindPreview = (root: HTMLElement): void => {
-  // 示例链接不触发文档站路由
-  root.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => {
-    link.addEventListener("click", (event) => event.preventDefault());
-  });
-
-  // 手风琴：初始按 select 展开，点击标题切换
-  root.querySelectorAll<HTMLElement>(".vg-accordion-li").forEach((item) => {
-    const content = item.querySelector<HTMLElement>(".vg-accordion-content");
-    if (content) content.hidden = !item.classList.contains("select");
-  });
-  root.querySelectorAll<HTMLElement>(".vg-accordion-title").forEach((title) => {
-    title.addEventListener("click", () => {
-      const item = title.closest<HTMLElement>(".vg-accordion-li");
-      if (!item) return;
-      const open = item.classList.toggle("select");
-      title.setAttribute("aria-expanded", open ? "true" : "false");
-      const content = item.querySelector<HTMLElement>(".vg-accordion-content");
-      if (content) content.hidden = !open;
-    });
-  });
-
-  // 下拉菜单 / 自定义 select
-  root.querySelectorAll<HTMLElement>(".vg-dropdown-title").forEach((trigger) => {
-    trigger.addEventListener("click", () => {
-      const dropdown = trigger.closest<HTMLElement>(".vg-dropdown");
-      const content = dropdown?.querySelector<HTMLElement>(".vg-dropdown-content");
-      if (!content) return;
-      const open = content.classList.toggle("hide") === false;
-      trigger.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-  });
-
-  // 旧项目表格/表单使用的 vg-dropdowns 结构
-  root.querySelectorAll<HTMLElement>(".vg-dropdowns-title").forEach((trigger) => {
-    trigger.addEventListener("click", () => {
-      const content = trigger
-        .closest<HTMLElement>(".vg-dropdowns-modules, .vg-dropdowns")
-        ?.querySelector<HTMLElement>(".vg-dropdowns-content");
-      if (content) content.classList.toggle("hide");
-    });
-  });
-
-  // 标签页
-  root.querySelectorAll<HTMLElement>(".vg-tabs a, .vg-tabs button").forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const parent = tab.closest<HTMLElement>(".vg-tabs");
-      if (!parent) return;
-      parent.querySelectorAll(".select").forEach((el) => el.classList.remove("select"));
-      tab.classList.add("select");
-    });
-  });
-
-  // 菜单
-  root.querySelectorAll<HTMLElement>(".vg-menus-li").forEach((item) => {
-    item.addEventListener("click", () => {
-      const parent = item.closest<HTMLElement>(".vg-menus");
-      if (!parent) return;
-      parent.querySelectorAll(".select").forEach((el) => el.classList.remove("select"));
-      item.classList.add("select");
-    });
-  });
-
-  // 抽屉关闭
-  root.querySelectorAll<HTMLElement>("[data-drawer-close]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const layer = button.closest<HTMLElement>(".vg-drawers-container");
-      if (layer) layer.hidden = true;
-    });
-  });
-
-  // 对话框关闭
-  root.querySelectorAll<HTMLElement>(".vg-dialog-box").forEach((box) => {
-    box.querySelectorAll<HTMLElement>(".vg-dialog-header .vg-icon, .vg-dialog-footer .vg-btn")
-      .forEach((button) => {
-        button.addEventListener("click", () => {
-          box.hidden = true;
-        });
-      });
-  });
-
-  // 图片预览：关闭与缩放
-  root.querySelectorAll<HTMLElement>(".vg-image-preview").forEach((layer) => {
-    layer.querySelectorAll<HTMLElement>("[data-image-action]").forEach((button) => {
-      button.addEventListener("click", () => {
-        const action = button.dataset.imageAction;
-        if (action === "close") {
-          layer.hidden = true;
-          const preview = layer.closest<HTMLElement>(".doc-preview");
-          preview?.classList.remove("doc-preview-stage");
-          return;
-        }
-        const img = layer.querySelector<HTMLImageElement>(".vg-image-preview-img img");
-        if (!img) return;
-        const current = Number(img.dataset.zoom || "1");
-        if (action === "zoom-in" || action === "zoom-out") {
-          const next = action === "zoom-in"
-            ? Math.min(current + 0.2, 3)
-            : Math.max(current - 0.2, 0.4);
-          img.dataset.zoom = String(next);
-          img.style.transform = `scale(${next})`;
-        }
-      });
-    });
-  });
-
-  // 提示条点击关闭
-  root.querySelectorAll<HTMLElement>(".vg-message").forEach((message) => {
-    message.style.cursor = "pointer";
-    message.addEventListener("click", () => message.remove());
-  });
-
-  // 评分
-  root.querySelectorAll<HTMLElement>(".vg-rate").forEach((rate) => {
-    const items = Array.from(rate.querySelectorAll<HTMLElement>(".vg-rate-item"));
-    const update = (value: number) => {
-      rate.setAttribute("aria-valuenow", String(value));
-      items.forEach((item, index) => {
-        const active = index < value;
-        item.classList.toggle("select", active);
-        item.style.color = active ? "#f7ba2a" : "";
-      });
-      const text = rate.querySelector<HTMLElement>(".vg-rate-text");
-      if (text) text.textContent = `${value} 分`;
-    };
-    items.forEach((item) => {
-      item.addEventListener("click", () => update(Number(item.dataset.value || "0")));
-    });
-    update(Number(rate.getAttribute("aria-valuenow") || "0"));
-  });
-
-  // 分页按钮
-  root.querySelectorAll<HTMLElement>(".vg-paginations-btn").forEach((button) => {
-    button.addEventListener("click", () => {
-      if (button.hasAttribute("disabled")) return;
-      const input = button.closest(".vg-paginations")?.querySelector<HTMLInputElement>("input");
-      if (!input) return;
-      const step = button.querySelector(".icon-left") ? -1 : 1;
-      input.value = String(Math.max(1, Number(input.value || "1") + step));
-    });
-  });
-
-  // 预览页头遮罩
-  root.querySelectorAll<HTMLElement>(".vg-headers-preview-overlay").forEach((overlay) => {
-    overlay.addEventListener("click", () => {
-      const container = overlay.closest<HTMLElement>(".vg-headers-preview-container");
-      if (container) container.classList.remove("select");
-    });
-  });
-};
-
-/** 渲染 data-tpl 占位，并启用媒体填充与交互。 */
+/** 渲染内联预览里的 `data-tpl` 占位，并启用媒体填充与交互。 */
 const hydrate = async (root: HTMLElement): Promise<void> => {
   for (const preview of root.querySelectorAll<HTMLElement>(".doc-preview")) {
-    if (TplToHtml) {
-      const placeholders = Array.from(preview.querySelectorAll<HTMLElement>("[data-tpl]"));
-      for (const placeholder of placeholders) {
-        const name = placeholder.dataset.tpl;
-        if (!name) continue;
-        try {
-          const data = JSON.parse(placeholder.dataset.data || "{}");
-          placeholder.outerHTML = await TplToHtml.renderAsync(name, data);
-        } catch (error) {
-          console.warn("[docs] template render failed", name, error);
-          placeholder.textContent = `模板渲染失败：${name}`;
-        }
-      }
-    }
-
+    await renderTemplates(preview, TplToHtml);
     fillDemoMedia(preview);
     bindPreview(preview);
   }
 };
-
-let loadToken = 0;
 
 const load = async (path: string): Promise<void> => {
   const token = ++loadToken;
@@ -479,7 +258,7 @@ const load = async (path: string): Promise<void> => {
     const html = await marked.parse(md);
     if (token !== loadToken) return;
     body.innerHTML = html;
-    attachPreviews(body);
+    attachPreviews(body, path);
     await hydrate(body);
     rewriteLinks(body, path);
     if (main) main.scrollTop = 0;
@@ -525,6 +304,17 @@ if (!marked) {
       const route = router.on(`/${item.path}`, item.title);
       if (route) route.hook = () => renderDoc(item.path);
     }
+  }
+
+  // 整页模板预览页：/<模块名>，例如 /chat、/dashboard
+  //
+  // GlobalPagesRouter 对一级路径会走 script 分支（loadjs），否则会去找子路由并停住；
+  // 这里给一个空模块占位，渲染仍由 hook -> renderPreview 完成。
+  for (const module of Object.values(PREVIEW_MODULES)) {
+    const route = router.on(`/${module.name}`, `${module.name} 预览`);
+    if (!route) continue;
+    route.loadjs = PREVIEW_SCRIPT;
+    route.hook = () => renderPreview(module.name);
   }
 
   // 根路径默认进入 guide 首页。

@@ -1,6 +1,6 @@
 # dialog 对话框
 
-`comps/dialog/` 提供提示、确认、多字段表单模板，以及等待用户操作的 `openDialog()`。
+`comps/feedback/dialog/` 提供提示、确认、多字段表单模板，以及等待用户操作的 `openDialog()`。
 
 ## 模板
 

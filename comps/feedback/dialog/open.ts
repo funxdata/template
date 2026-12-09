@@ -1,5 +1,5 @@
 import { tpl_dialog_alert, tpl_dialog_confirm, tpl_dialog_form } from "./extra.ts";
-import { getTpl } from "../utils/tpl.ts";
+import { getTpl } from "../../utils/tpl.ts";
 
 /** 表单字段配置。 */
 export type DialogField = {

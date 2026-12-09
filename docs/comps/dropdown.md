@@ -1,6 +1,6 @@
 # dropdown 下拉菜单
 
-`comps/dropdown/tpl.ts` 提供 `tpl_dropdown`：触发器 + 菜单项，支持危险项与分隔线。
+`comps/forms/dropdown/tpl.ts` 提供 `tpl_dropdown`：触发器 + 菜单项，支持危险项与分隔线。
 
 ## 用法
 

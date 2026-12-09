@@ -1,6 +1,6 @@
 # nav 导航
 
-`comps/nav/tpl.ts` 提供应用侧栏、标签页与面包屑。
+`comps/navigation/nav/tpl.ts` 提供应用侧栏、标签页与面包屑。
 
 ## 模板
 

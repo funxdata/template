@@ -1,6 +1,6 @@
 # drawer 抽屉
 
-`comps/drawer/tpl.ts` 提供 `tpl_drawer`：遮罩 + 内容容器，适合侧边持续编辑。
+`comps/feedback/drawer/tpl.ts` 提供 `tpl_drawer`：遮罩 + 内容容器，适合侧边持续编辑。
 
 ## 用法
 

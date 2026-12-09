@@ -1,6 +1,6 @@
 # table 表格
 
-`comps/table/tpl.ts` 提供旧项目常用的表格结构：`vg-tables` + 表头 + 行 + 操作列，
+`comps/data-display/table/tpl.ts` 提供旧项目常用的表格结构：`vg-tables` + 表头 + 行 + 操作列，
 以及表格工具栏 `tpl_table_set` / `tpl_table_setting`。
 
 ## 用法

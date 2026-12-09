@@ -1,10 +1,10 @@
 # 布局体系（借鉴 study_ui）
 
-本文件说明 template 从 `study_ui/assistant-ui` 与 `study_ui/tailwindcss` 吸收了什么、
+本文件说明 template 从 `study_ui/piksel` 与 `study_ui/tailwindcss` 吸收了什么、
 刻意没有吸收什么，以及对应的类和变量。
 
 > 说明：`study_ui` 目录目前只有 `.git`，工作树为空；这里借鉴的是其在
-> `project/chat_ui` 中已经落地的 `aui-*` 结构类，以及 Tailwind 的尺度体系。
+> `project/chat_ui` 中已经落地的聊天结构类，以及 Tailwind 的尺度体系。
 
 ---
 
@@ -12,8 +12,8 @@
 
 | 来源 | 吸收 | 不吸收 |
 | --- | --- | --- |
-| assistant-ui Thread | 固定头 + 滚动消息区 + 底部 composer 的四段式；`--thread-max-width` 内容宽度；侧栏 + 主区 + 可选右栏 | `animate-in`、`fade-in`、`slide-in-*`、`transition-*`、`active:scale-*`、折叠/展开动画 |
-| assistant-ui 消息 | 用户右对齐气泡、助手无气泡、消息组间距 | 操作栏入场动画、hover 缩放 |
+| Piksel UI Thread | 固定头 + 滚动消息区 + 底部 composer 的四段式；`--thread-max-width` 内容宽度；侧栏 + 主区 + 可选右栏 | `animate-in`、`fade-in`、`slide-in-*`、`transition-*`、`active:scale-*`、折叠/展开动画 |
+| Piksel UI 消息 | 用户右对齐气泡、助手无气泡、消息组间距 | 操作栏入场动画、hover 缩放 |
 | TailwindCSS | spacing 0.25rem 基准、`h-12`、`w-65`、`gap-y-6`、`auto-fill minmax()` 网格、640/768/1024/1280 断点 | utility 类本身（template 用语义类 `tpl-*`） |
 | chat_ui 现有页面 | 内容区 `flex-1 min-h-0 overflow-y-auto`、页头/底部 `shrink-0`、卡片网格 | 内联 style 与超长 utility 串 |
 
@@ -91,7 +91,7 @@
 | `tpl-thread-welcome` | 空会话欢迎语 |
 
 对应的模板组件：`tpl_shell`、`tpl_thread`、`tpl_thread_message`
-（`comps/layout/tpl.ts`）。
+（`comps/layout/shell/tpl.ts`）。
 
 ---
 

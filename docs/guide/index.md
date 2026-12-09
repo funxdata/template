@@ -49,6 +49,24 @@ deno task view
 
 详见 [`architecture.md`](./architecture.md)。
 
+## 页面预览
+
+只有 `template/*` 的整页模块有独立预览页；`ele` / `comps` 的示例仍在文档页里就地展开，
+因为它们是页面的一部分，`template` 才是 ele + comps 的组合，需要整页才能看出布局与交互。
+
+文档里 html 代码块上方的「预览」按钮会在同一个浏览器里新开标签页，打开
+`http://<host>/<模块名>`（不带 guide / ele / comps / template 前缀），例如：
+
+| 地址 | 内容 |
+| --- | --- |
+| `/chat` | `template/chat` 的整页模板（侧栏 + 消息流 + 输入区） |
+| `/dashboard` | `template/dashboard` 的工作台 |
+| `/list` | `template/list` 的列表页 |
+
+- 整页模板的演示数据在 `src/preview-data.ts`，改数据即可验证不同的组合方式；
+- 顶部可返回文档、切换其他页面模块，方便连续验证；
+- `comps/chat` 与 `template/chat` 同名时，`/chat` 指向整页模板。
+
 ## 规范与约定
 
 - [项目规范](./standards.md)：项目定位、目录职责与开发规范

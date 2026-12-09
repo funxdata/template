@@ -1,7 +1,7 @@
 import type { Tpl } from "@funxdata/pages/tplstype";
 import { chattpl } from "@/template/chat/index.ts";
 import { aside_header,aside_body, aside_footer,screen_header,screen_body,screen_footer } from "@/comps/chat/index.ts";
-import { chatinput_tpl } from "@/comps/chat-input/index.ts";
+import { chatinput_tpl } from "@/comps/chat/input/index.ts";
 
 // deno-lint-ignore no-explicit-any
 const TplToHtml = (globalThis as any)["TplToHtml"] as Tpl;

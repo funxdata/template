@@ -1,6 +1,6 @@
 # form 表单
 
-`comps/form/tpl.ts` 提供搜索框、输入行、表单行与上传行。
+`comps/forms/form/tpl.ts` 提供搜索框、输入行、表单行与上传行。
 
 ## 模板
 

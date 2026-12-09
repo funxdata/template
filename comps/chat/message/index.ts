@@ -11,7 +11,7 @@ export const tpl_chat_message = `
       <span class="text-sm font-medium"><%= it.name || (it.role === 'user' ? '你' : it.role === 'system' ? '系统' : '助手') %></span>
       <% if (it.createdAt) { %><span class="font-size-12 text-muted-foreground"><%= it.createdAt %></span><% } %>
     </div>
-    <div class="tpl-chat-bubble p-3 rounded-xl <%= it.role === 'user' ? 'bg-gray-50' : 'bg-background border' %>">
+    <div class="tpl-chat-bubble p-3 rounded-xl <%= it.role === 'user' ? 'bg-gray-50' : 'bg-background border' %>" data-chat-bubble>
       <% if (it.parts && it.parts.length) { %>
         <% ;it.parts.forEach(function(part){ %>
           <%~ include("tpl_chat_message_part", part) %>
@@ -27,6 +27,16 @@ export const tpl_chat_message = `
         </div>
       <% } %>
     </div>
+    <% if (it.role === 'user' && it.actions !== false) { %>
+      <div class="tpl-chat-action-bar flex items-center gap-2">
+        <button class="vg-btn btn-icons btn-size-sm" type="button" data-chat-action="edit" aria-label="编辑消息">
+          <i class="vg-icon icon-edit" aria-hidden="true"></i>
+        </button>
+        <button class="vg-btn btn-icons btn-size-sm" type="button" data-chat-action="copy" aria-label="复制">
+          <i class="vg-icon icon-copy" aria-hidden="true"></i>
+        </button>
+      </div>
+    <% } %>
     <% if (it.role === 'assistant' && it.actions !== false) { %>
       <%~ include("tpl_chat_action_bar", it) %>
     <% } %>

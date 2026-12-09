@@ -122,7 +122,7 @@ const shell = (active: string): string => `
             const activeGroup = active.startsWith(`${group.key}/`);
             return `<a href="/${group.items[0].path}"
                        data-nav="${group.key}"
-                       class="${activeGroup ? "is-active" : ""}">${group.key}</a>`;
+                       class="nav-li${activeGroup ? " select" : ""}">${group.key}</a>`;
           }).join("")}
         </nav>
         <div class="doc-actions">

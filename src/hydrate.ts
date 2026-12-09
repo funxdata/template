@@ -17,6 +17,11 @@ export const fillDemoMedia = (root: HTMLElement): void => {
     if (!src || (src.startsWith("/") && !src.startsWith("//"))) {
       img.src = `https://picsum.photos/seed/funxdata-${index + 1}/800/600`;
     }
+    // 外网图片不可用时用透明占位，避免卡片出现破图图标
+    img.addEventListener("error", () => {
+      img.src =
+        "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'%3E%3C/svg%3E";
+    }, { once: true });
   });
 
   root.querySelectorAll<HTMLVideoElement>("video").forEach((video) => {
@@ -56,6 +61,477 @@ export const renderTemplates = async (root: HTMLElement, tpl?: Tpl): Promise<voi
   }
 };
 
+/** 生成一个聊天操作按钮（动态追加的消息用）。 */
+const chatButton = (action: string, label: string, icon: string): HTMLButtonElement => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "vg-btn btn-icons btn-size-sm";
+  button.dataset.chatAction = action;
+  button.setAttribute("aria-label", label);
+  const iconEl = document.createElement("i");
+  iconEl.className = `vg-icon ${icon}`;
+  iconEl.setAttribute("aria-hidden", "true");
+  button.append(iconEl);
+  return button;
+};
+
+/**
+ * 聊天模板交互。
+ *
+ * 统一走事件委托，动态追加的消息、附件也能直接响应。交互只做演示：
+ * 发送后模拟一条助手回复，业务侧接入时替换 `send()` 里的定时器即可。
+ */
+const bindChat = (root: HTMLElement): void => {
+  const composer = root.querySelector<HTMLElement>("[data-chat-composer]");
+  const input = composer?.querySelector<HTMLTextAreaElement>("[data-chat-input]");
+  const messages = root.querySelector<HTMLElement>("[data-chat-messages]");
+  const threadItems = root.querySelector<HTMLElement>("[data-chat-thread-items]");
+  const threadTitle = root.querySelector<HTMLElement>("[data-chat-thread-title]");
+  // 只要这块区域里出现聊天钩子就绑定，操作栏、附件这类独立示例也能交互
+  if (!root.querySelector("[data-chat-action], [data-chat-suggestion], [data-model], [data-thread-id]")) {
+    return;
+  }
+
+  const scrollToEnd = () => {
+    if (messages) messages.scrollTop = messages.scrollHeight;
+  };
+
+  const autoGrow = () => {
+    if (!input) return;
+    const max = Number(input.dataset.chatMaxHeight || 220) || 220;
+    // 全局样式把 .vg-textarea-value 设成 flex:1，会按 flex 分配高度、忽略显式 height；
+    // 这里改成 0 0 auto，让 textarea 的高度由内容决定，同时用内联 max-height 覆盖 10rem 上限。
+    input.style.flex = "0 0 auto";
+    input.style.maxHeight = `${max}px`;
+    input.style.height = "auto";
+    input.style.height = `${Math.min(input.scrollHeight, max)}px`;
+    input.style.overflowY = input.scrollHeight > max ? "auto" : "hidden";
+  };
+
+  const sendButton = (): HTMLButtonElement | null =>
+    composer?.querySelector<HTMLButtonElement>(
+      '[data-chat-action="send"], [data-chat-action="stop"]',
+    ) ?? null;
+
+  const setSendState = () => {
+    const button = sendButton();
+    if (!button || !input) return;
+    const idle = button.dataset.chatAction === "send";
+    const disabled = idle && !input.value.trim();
+    button.disabled = disabled;
+    button.setAttribute("aria-disabled", String(disabled));
+  };
+
+  const setStreaming = (streaming: boolean) => {
+    const button = sendButton();
+    if (!button) return;
+    button.dataset.chatAction = streaming ? "stop" : "send";
+    button.textContent = streaming ? "停止" : "发送";
+    button.setAttribute("aria-label", streaming ? "停止生成" : "发送消息");
+    if (streaming) button.disabled = false;
+    else setSendState();
+  };
+
+  const headNode = (role: "user" | "assistant"): HTMLElement => {
+    const head = document.createElement("div");
+    head.className = "flex items-center gap-2";
+    const avatar = document.createElement("span");
+    avatar.className = "vg-avatar avatar-size-sm";
+    const bg = document.createElement("span");
+    bg.className = "vg-avatar-bg";
+    bg.textContent = role === "user" ? "U" : "AI";
+    avatar.append(bg);
+    const name = document.createElement("span");
+    name.className = "text-sm font-medium";
+    name.textContent = role === "user" ? "你" : "助手";
+    head.append(avatar, name);
+    return head;
+  };
+
+  const appendMessage = (role: "user" | "assistant", text: string): void => {
+    if (!messages) return;
+    messages.querySelector(".tpl-chat-welcome")?.remove();
+
+    const row = document.createElement("div");
+    row.className = role === "user" ? "flex justify-end" : "flex justify-start";
+
+    const article = document.createElement("article");
+    article.className = "tpl-chat-message flex flex-col gap-2";
+    article.dataset.role = role;
+
+    const bubble = document.createElement("div");
+    bubble.className = role === "user"
+      ? "tpl-chat-bubble p-3 rounded-xl bg-gray-50"
+      : "tpl-chat-bubble p-3 rounded-xl bg-background border";
+    bubble.dataset.chatBubble = "1";
+    const paragraph = document.createElement("p");
+    paragraph.className = "text-sm";
+    paragraph.textContent = text;
+    bubble.append(paragraph);
+
+    article.append(headNode(role), bubble);
+
+    if (role === "assistant") {
+      const bar = document.createElement("div");
+      bar.className = "tpl-chat-action-bar flex items-center gap-2";
+      const like = chatButton("like", "有帮助", "icon-thumb-up");
+      const dislike = chatButton("dislike", "没帮助", "icon-thumb-down");
+      like.setAttribute("aria-pressed", "false");
+      dislike.setAttribute("aria-pressed", "false");
+      bar.append(
+        chatButton("copy", "复制", "icon-copy"),
+        chatButton("regenerate", "重新生成", "icon-anew"),
+        like,
+        dislike,
+        chatButton("more", "更多", "icon-dots"),
+      );
+      article.append(bar);
+    }
+
+    row.append(article);
+    messages.append(row);
+    scrollToEnd();
+  };
+
+  const appendLoading = (): HTMLElement | null => {
+    if (!messages) return null;
+    const node = document.createElement("div");
+    node.className = "tpl-chat-loading flex items-center gap-2 p-2 text-sm text-muted-foreground";
+    node.dataset.chatLoading = "1";
+    const icon = document.createElement("i");
+    icon.className = "vg-icon icon-tip icon-spin";
+    icon.setAttribute("aria-hidden", "true");
+    const text = document.createElement("span");
+    text.textContent = "正在思考…";
+    node.append(icon, text);
+    messages.append(node);
+    scrollToEnd();
+    return node;
+  };
+
+  const removeLoading = () => {
+    messages?.querySelectorAll("[data-chat-loading]").forEach((node) => node.remove());
+  };
+
+  const send = () => {
+    if (!input) return;
+    const text = input.value.trim();
+    if (!text) return;
+    appendMessage("user", text);
+    input.value = "";
+    autoGrow();
+    setStreaming(true);
+    // 发送后保留焦点，方便连续输入
+    input.focus();
+    const loading = appendLoading();
+    globalThis.setTimeout(() => {
+      loading?.remove();
+      appendMessage("assistant", "（演示）消息已发送，接入业务时把这里换成流式返回即可。");
+      setStreaming(false);
+    }, 1200);
+  };
+
+  const activateThread = (item: HTMLElement, clearMessages = false) => {
+    for (const node of threadItems?.querySelectorAll<HTMLElement>("[data-thread-id]") ?? []) {
+      node.classList.remove("is-active");
+      node.removeAttribute("aria-current");
+    }
+    item.classList.add("is-active");
+    item.setAttribute("aria-current", "page");
+    const label = item.querySelector<HTMLElement>(".text-sm") ?? item;
+    if (threadTitle) threadTitle.textContent = (label.textContent || "").trim();
+    if (!clearMessages || !messages) return;
+    messages.innerHTML = `<div class="tpl-chat-welcome flex flex-col items-center justify-center gap-2 p-4 text-center">
+      <i class="vg-icon icon-tip font-size-24" aria-hidden="true"></i>
+      <p class="font-medium">开始新的对话</p>
+      <p class="text-sm text-muted-foreground">输入消息开始，或从建议里选一个。</p>
+    </div>`;
+  };
+
+  const createThread = () => {
+    if (!threadItems) return;
+    const item = document.createElement("button");
+    item.type = "button";
+    item.className = "tpl-chat-thread-item flex items-center justify-between p-2 rounded-lg text-left w-100%";
+    item.dataset.threadId = `thread-${Date.now()}`;
+    const title = document.createElement("span");
+    title.className = "text-sm text-overflow";
+    title.textContent = "新对话";
+    const time = document.createElement("span");
+    time.className = "font-size-12 text-muted-foreground";
+    time.textContent = "刚刚";
+    item.append(title, time);
+    threadItems.prepend(item);
+    activateThread(item, true);
+  };
+
+  const chooseModel = (item: HTMLElement) => {
+    const dropdown = item.closest<HTMLElement>(".vg-dropdowns-modules");
+    if (!dropdown) return;
+    const label = dropdown.querySelector<HTMLElement>(".vg-dropdowns-title .vg-btn span") ??
+      dropdown.querySelector<HTMLElement>(".vg-dropdowns-title .vg-btn");
+    const name = item.querySelector("span")?.textContent?.trim() ?? "";
+    if (label && name) label.textContent = name;
+    dropdown.querySelector<HTMLElement>(".vg-dropdowns-content")?.classList.add("hide");
+    dropdown.querySelector<HTMLElement>(".vg-dropdowns-title")
+      ?.setAttribute("aria-expanded", "false");
+  };
+
+  const addAttachment = () => {
+    if (!composer) return;
+    let list = composer.querySelector<HTMLElement>("[data-chat-attachments]");
+    if (!list) {
+      list = document.createElement("div");
+      list.className = "flex flex-wrap gap-2";
+      list.dataset.chatAttachments = "1";
+      composer.querySelector("textarea")?.before(list);
+    }
+    const node = document.createElement("div");
+    node.className = "tpl-chat-attachment flex items-center gap-2 p-2 border rounded-lg";
+    node.dataset.attachment = "1";
+    const icon = document.createElement("i");
+    icon.className = "vg-icon icon-file-info";
+    icon.setAttribute("aria-hidden", "true");
+    const name = document.createElement("span");
+    name.className = "text-sm";
+    name.textContent = `附件-${list.children.length + 1}.png`;
+    node.append(icon, name, chatButton("remove-attachment", "移除附件", "icon-close"));
+    list.append(node);
+  };
+
+  const toggleTool = (button: HTMLElement) => {
+    const body = button.closest<HTMLElement>("[data-tool-call]")
+      ?.querySelector<HTMLElement>("[data-tool-body]");
+    if (!body) return;
+    const open = body.hidden;
+    body.hidden = !open;
+    button.setAttribute("aria-expanded", String(open));
+    button.classList.toggle("is-collapsed", !open);
+  };
+
+  const editMessage = (button: HTMLElement) => {
+    const message = button.closest<HTMLElement>(".tpl-chat-message");
+    if (!message || message.querySelector("[data-chat-edit-composer]")) return;
+    const bubble = message.querySelector<HTMLElement>("[data-chat-bubble]");
+    const value = bubble?.querySelector("p")?.textContent ?? bubble?.textContent ?? "";
+
+    const editor = document.createElement("div");
+    editor.className = "tpl-chat-edit-composer flex flex-col gap-2 p-2 border rounded-lg";
+    editor.dataset.chatEditComposer = "1";
+    editor.innerHTML = `<textarea class="vg-textarea-value" rows="3" aria-label="编辑消息" data-chat-edit-input></textarea>
+      <div class="flex justify-end gap-2">
+        <button class="vg-btn btn-size-sm" type="button" data-chat-action="cancel-edit">取消</button>
+        <button class="vg-btn btn-type-brand btn-size-sm" type="button" data-chat-action="save-edit">保存</button>
+      </div>`;
+
+    const textarea = editor.querySelector<HTMLTextAreaElement>("textarea");
+    if (textarea) {
+      textarea.value = value;
+      textarea.style.height = "auto";
+      textarea.style.height = `${Math.min(textarea.scrollHeight, 200)}px`;
+    }
+    (bubble ?? message).after(editor);
+    textarea?.focus();
+  };
+
+  const finishEdit = (button: HTMLElement, save: boolean) => {
+    const editor = button.closest<HTMLElement>("[data-chat-edit-composer]");
+    if (!editor) return;
+    const bubble = editor.closest<HTMLElement>(".tpl-chat-message")
+      ?.querySelector<HTMLElement>("[data-chat-bubble]");
+    const value = editor.querySelector<HTMLTextAreaElement>("textarea")?.value ?? "";
+    if (save && bubble) {
+      const paragraph = bubble.querySelector("p");
+      if (paragraph) paragraph.textContent = value;
+      else bubble.textContent = value;
+    }
+    editor.remove();
+  };
+
+  const retry = (button: HTMLElement) => {
+    const error = button.closest<HTMLElement>(".tpl-chat-error");
+    const loading = appendLoading();
+    if (!error) return;
+    if (loading) error.replaceWith(loading);
+    else error.remove();
+    globalThis.setTimeout(() => loading?.remove(), 1200);
+  };
+
+  const copyMessage = (button: HTMLElement) => {
+    const message = button.closest<HTMLElement>(".tpl-chat-message");
+    const text = (message?.querySelector("[data-chat-bubble]")?.textContent ??
+      message?.textContent ?? "").trim();
+    const original = button.getAttribute("aria-label") || "复制";
+    const done = () => {
+      button.setAttribute("aria-label", "已复制");
+      globalThis.setTimeout(() => button.setAttribute("aria-label", original), 1200);
+    };
+    if (navigator.clipboard?.writeText) void navigator.clipboard.writeText(text).then(done, done);
+    else done();
+  };
+
+  const toggleReaction = (button: HTMLElement, like: boolean) => {
+    const bar = button.closest<HTMLElement>(".tpl-chat-action-bar");
+    const other = bar?.querySelector<HTMLElement>(
+      `[data-chat-action="${like ? "dislike" : "like"}"]`,
+    );
+    const active = !button.classList.contains("is-active");
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+    button.style.color = active ? (like ? "#00a86b" : "#e40014") : "";
+    if (!active || !other) return;
+    other.classList.remove("is-active");
+    other.setAttribute("aria-pressed", "false");
+    other.style.color = "";
+  };
+
+  const moveBranch = (button: HTMLElement, step: number) => {
+    const label = button.closest<HTMLElement>(".tpl-chat-branch-picker")?.querySelector("span");
+    if (!label) return;
+    const [index = 1, count = 1] = (label.textContent || "")
+      .split("/")
+      .map((value) => Number(value.trim()));
+    label.textContent = `${Math.min(Math.max(index + step, 1), count || 1)} / ${count || 1}`;
+  };
+
+  const toggleExpanded = (button: HTMLElement) => {
+    const open = button.getAttribute("aria-expanded") !== "true";
+    button.setAttribute("aria-expanded", String(open));
+  };
+
+  root.addEventListener("click", (event) => {
+    const target = event.target as HTMLElement | null;
+    if (!target) return;
+
+    const model = target.closest<HTMLElement>("[data-model]");
+    if (model && root.contains(model)) {
+      chooseModel(model);
+      return;
+    }
+
+    const thread = target.closest<HTMLElement>("[data-thread-id]");
+    if (thread && threadItems?.contains(thread)) {
+      activateThread(thread);
+      return;
+    }
+
+    const button = target.closest<HTMLElement>("[data-chat-action]");
+    if (!button) return;
+
+    switch (button.dataset.chatAction) {
+      case "send":
+        send();
+        break;
+      case "stop":
+        removeLoading();
+        setStreaming(false);
+        input?.focus();
+        break;
+      case "suggestion":
+        if (!input) break;
+        input.value = button.dataset.chatSuggestion || "";
+        autoGrow();
+        setSendState();
+        input.focus();
+        break;
+      case "like":
+        toggleReaction(button, true);
+        break;
+      case "dislike":
+        toggleReaction(button, false);
+        break;
+      case "copy":
+        copyMessage(button);
+        break;
+      case "regenerate": {
+        const loading = appendLoading();
+        globalThis.setTimeout(() => loading?.remove(), 1200);
+        break;
+      }
+      case "branch-prev":
+        moveBranch(button, -1);
+        break;
+      case "branch-next":
+        moveBranch(button, 1);
+        break;
+      case "more":
+      case "thread-more":
+      case "thread-settings":
+        toggleExpanded(button);
+        break;
+      case "voice": {
+        const active = button.getAttribute("aria-pressed") !== "true";
+        button.setAttribute("aria-pressed", String(active));
+        button.classList.toggle("is-active", active);
+        break;
+      }
+      case "attach":
+        addAttachment();
+        break;
+      case "remove-attachment":
+        button.closest("[data-attachment]")?.remove();
+        break;
+      case "toggle-tool":
+        toggleTool(button);
+        break;
+      case "edit":
+        editMessage(button);
+        break;
+      case "save-edit":
+        finishEdit(button, true);
+        break;
+      case "cancel-edit":
+        finishEdit(button, false);
+        break;
+      case "retry":
+        retry(button);
+        break;
+      case "new-thread":
+        createThread();
+        break;
+      default:
+        break;
+    }
+  });
+
+  if (input) {
+    input.addEventListener("input", () => {
+      autoGrow();
+      // 换行、粘贴后行高可能再变，下一帧再量一次
+      globalThis.requestAnimationFrame(autoGrow);
+      setSendState();
+    });
+    input.addEventListener("compositionend", autoGrow);
+    input.addEventListener("keydown", (event) => {
+      if (event.isComposing) return;
+      // Esc 清空输入并复原高度
+      if (event.key === "Escape") {
+        event.preventDefault();
+        input.value = "";
+        autoGrow();
+        setSendState();
+        return;
+      }
+      if (event.key !== "Enter") return;
+      // Ctrl / Cmd + Enter 始终发送；Enter 是否发送由 data-chat-enter 决定
+      const metaSend = event.ctrlKey || event.metaKey;
+      if (!metaSend && (event.shiftKey || input.dataset.chatEnter === "newline")) return;
+      event.preventDefault();
+      send();
+    });
+    autoGrow();
+    setSendState();
+  }
+
+  const search = root.querySelector<HTMLInputElement>("[data-chat-search]");
+  search?.addEventListener("input", () => {
+    const keyword = search.value.trim().toLowerCase();
+    for (const item of threadItems?.querySelectorAll<HTMLElement>("[data-thread-id]") ?? []) {
+      item.hidden = Boolean(keyword) && !(item.textContent || "").toLowerCase().includes(keyword);
+    }
+  });
+};
+
 /** 绑定预览内的基础交互，让文档示例可以点击操作。 */
 export const bindPreview = (
   root: HTMLElement,
@@ -64,6 +540,8 @@ export const bindPreview = (
   // 内联示例里的链接不触发文档站路由；预览页允许整页模板跳转到其他模块
   if (!options.allowLinks) {
     root.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => {
+      // 新窗口链接（如引用来源）保持可用
+      if (link.target === "_blank") return;
       link.addEventListener("click", (event) => event.preventDefault());
     });
   }
@@ -105,6 +583,25 @@ export const bindPreview = (
     });
   });
 
+  // 卡片 / 工具条上的「更多」菜单
+  root.querySelectorAll<HTMLElement>('[data-action="menu"]').forEach((trigger) => {
+    trigger.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const content = trigger
+        .closest<HTMLElement>(".vg-dropdowns")
+        ?.querySelector<HTMLElement>(".vg-dropdowns-content");
+      if (!content) return;
+      root.querySelectorAll<HTMLElement>(".vg-dropdowns-content").forEach((other) => {
+        if (other !== content) other.classList.add("hide");
+      });
+      content.classList.toggle("hide");
+      trigger.setAttribute(
+        "aria-expanded",
+        content.classList.contains("hide") ? "false" : "true",
+      );
+    });
+  });
+
   // 标签页
   root.querySelectorAll<HTMLElement>(".vg-tabs a, .vg-tabs button").forEach((tab) => {
     tab.addEventListener("click", () => {
@@ -112,6 +609,20 @@ export const bindPreview = (
       if (!parent) return;
       parent.querySelectorAll(".select").forEach((el) => el.classList.remove("select"));
       tab.classList.add("select");
+    });
+  });
+
+  // 整页模板的 tpl-tabs（结构与 vg-tabs 不同）
+  root.querySelectorAll<HTMLElement>(".tpl-tabs-item").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const parent = tab.closest<HTMLElement>(".tpl-tabs");
+      if (!parent) return;
+      parent.querySelectorAll<HTMLElement>(".tpl-tabs-item").forEach((item) => {
+        item.classList.remove("is-active");
+        item.setAttribute("aria-selected", "false");
+      });
+      tab.classList.add("is-active");
+      tab.setAttribute("aria-selected", "true");
     });
   });
 
@@ -193,41 +704,8 @@ export const bindPreview = (
     update(Number(rate.getAttribute("aria-valuenow") || "0"));
   });
 
-  // 聊天操作反馈
-  root.querySelectorAll<HTMLElement>("[data-chat-action]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const action = button.dataset.chatAction;
-      if (action === "like" || action === "dislike") {
-        button.classList.toggle("select");
-        button.style.color = button.classList.contains("select")
-          ? (action === "like" ? "#00a86b" : "#e40014")
-          : "";
-      }
-      if (action === "copy") {
-        const message = button.closest(".tpl-chat-message");
-        if (message && navigator.clipboard) {
-          void navigator.clipboard.writeText(message.textContent || "");
-        }
-      }
-      if (action === "branch-prev" || action === "branch-next") {
-        const picker = button.closest(".tpl-chat-branch-picker");
-        const label = picker?.querySelector("span");
-        if (label) {
-          const parts = (label.textContent || "").split("/").map((s) => Number(s.trim()));
-          const index = parts[0] || 1;
-          const count = parts[1] || 1;
-          const next = action === "branch-prev"
-            ? Math.max(1, index - 1)
-            : Math.min(count, index + 1);
-          label.textContent = `${next} / ${count}`;
-        }
-      }
-      if (action === "send" || action === "stop") {
-        button.textContent = action === "send" ? "停止" : "发送";
-        button.dataset.chatAction = action === "send" ? "stop" : "send";
-      }
-    });
-  });
+  // 聊天模板交互：发送/停止、线程、模型、建议、附件、工具折叠、编辑、重试
+  bindChat(root);
 
   // 分页按钮
   root.querySelectorAll<HTMLElement>(".vg-paginations-btn").forEach((button) => {
@@ -237,6 +715,41 @@ export const bindPreview = (
       if (!input) return;
       const step = button.querySelector(".icon-left") ? -1 : 1;
       input.value = String(Math.max(1, Number(input.value || "1") + step));
+    });
+  });
+
+  // 列表页搜索：按卡片名称过滤
+  root.querySelectorAll<HTMLInputElement>(".tpl-search input").forEach((input) => {
+    input.addEventListener("input", () => {
+      const keyword = input.value.trim().toLowerCase();
+      root.querySelectorAll<HTMLElement>(".tpl-card").forEach((card) => {
+        const name = card.querySelector<HTMLElement>(".tpl-card-name")?.textContent ?? "";
+        card.hidden = Boolean(keyword) && !name.toLowerCase().includes(keyword);
+      });
+    });
+  });
+
+  // 工具条 / 卡片按钮：给一个演示反馈（卡片「更多」菜单本身除外）
+  root.querySelectorAll<HTMLElement>("[data-action]").forEach((button) => {
+    const action = button.dataset.action;
+    if (!action || action === "menu") return;
+    button.addEventListener("click", () => {
+      button.closest<HTMLElement>(".vg-dropdowns-content")?.classList.add("hide");
+      const label = (button.textContent || "").trim() || action;
+      const message = document.createElement("div");
+      message.className = "vg-message";
+      message.textContent = `演示：${label}`;
+      message.style.cursor = "pointer";
+      message.addEventListener("click", () => message.remove());
+      document.body.append(message);
+      globalThis.setTimeout(() => message.remove(), 2000);
+    });
+  });
+
+  // 分页输入框：限制在正整数
+  root.querySelectorAll<HTMLInputElement>(".vg-paginations input").forEach((input) => {
+    input.addEventListener("change", () => {
+      input.value = String(Math.max(1, Math.floor(Number(input.value) || 1)));
     });
   });
 

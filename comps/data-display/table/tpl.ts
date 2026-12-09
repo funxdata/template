@@ -50,7 +50,7 @@ export type TableToolbarData = {
 
 /** 表格工具栏：左侧操作 + 右侧分页。 */
 export const tpl_table_set = `
-<div class="tables-set row mb-8">
+<div class="row mb-8">
   <div class="flex1 row align-center"><%~ it.left || '' %></div>
   <div class="vg-paginations"><%~ it.pagination || '' %></div>
 </div>
@@ -87,10 +87,10 @@ export const tpl_table = `
         <div class="p-20 color-gray-500"><%= it.empty || '暂无数据' %></div>
       <% } else { %>
         <% rows.forEach(function(row){ %>
-          <div class="tables-row pages-team-manage-row"<%= row.uuid ? ' data-uuid="' + row.uuid + '"' : '' %>>
+          <div class="tables-row"<%= row.uuid ? ' data-uuid="' + row.uuid + '"' : '' %>>
             <% ;(row.cells || []).forEach(function(cell){ %>
-              <div class="tables-col pages-team-manage-col<%= cell.className ? ' ' + cell.className : '' %>">
-                <div class="team-manage-namestext flex-auto row align-center color-gray-800">
+              <div class="tables-col<%= cell.className ? ' ' + cell.className : '' %>">
+                <div class="flex-auto row align-center color-gray-800">
                   <% if (cell.image) { %>
                     <img class="w-60 h-60<%= cell.imageClass ? ' ' + cell.imageClass : '' %>" src="<%= cell.image %>" alt="">
                   <% } else if (cell.html) { %>

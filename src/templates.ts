@@ -8,7 +8,7 @@ import { tpl_field, tpl_field_input, tpl_field_select, tpl_field_textarea, tpl_f
 import { tpl_table, tpl_table_set, tpl_table_setting } from "@/comps/data-display/table/tpl.ts";
 import { tpl_shell, tpl_thread, tpl_thread_message } from "@/comps/layout/shell/tpl.ts";
 import { tpl_dialog_alert, tpl_dialog_confirm, tpl_dialog_form, tpl_dialog_input } from "@/comps/feedback/dialog/extra.ts";
-import { aside_body, aside_footer, aside_header, screen_body, screen_footer, screen_header, tpl_chat_action_bar, tpl_chat_attachment, tpl_chat_branch_picker, tpl_chat_composer, tpl_chat_edit_composer, tpl_chat_error, tpl_chat_loading, tpl_chat_message, tpl_chat_message_part, tpl_chat_model_selector, tpl_chat_reasoning, tpl_chat_sources, tpl_chat_suggestions, tpl_chat_thread, tpl_chat_thread_header, tpl_chat_thread_list, tpl_chat_thread_list_item, tpl_chat_tool_call, tpl_chat_welcome } from "@/comps/chat/index.ts";
+import { tpl_chat_action_bar, tpl_chat_attachment, tpl_chat_branch_picker, tpl_chat_composer, tpl_chat_edit_composer, tpl_chat_error, tpl_chat_loading, tpl_chat_message, tpl_chat_message_part, tpl_chat_model_selector, tpl_chat_reasoning, tpl_chat_sources, tpl_chat_suggestions, tpl_chat_thread, tpl_chat_thread_header, tpl_chat_thread_list, tpl_chat_thread_list_item, tpl_chat_tool_call, tpl_chat_welcome } from "@/comps/chat/index.ts";
 import { chatinput_tpl } from "@/comps/chat/input/index.ts";
 import { tpl_accordion } from "@/comps/data-display/accordion/tpl.ts";
 import { tpl_avatar } from "@/element/avatar/index.ts";
@@ -94,12 +94,6 @@ export const templates: Record<string, string> = {
   tpl_dialog_input,
 
   // 聊天页依赖的子模板
-  chat_aside_header: aside_header,
-  chat_aside_body: aside_body,
-  chat_aside_footer: aside_footer,
-  chat_screen_header: screen_header,
-  chat_screen_body: screen_body,
-  chat_screen_footer: screen_footer,
   chat_input: chatinput_tpl,
 
   // 详细 chat 组件

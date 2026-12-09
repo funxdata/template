@@ -103,7 +103,7 @@ export const tpl_field_textarea = `
 /** 下拉选择字段。 */
 export const tpl_field_select = `
 <div class="vg-dropdowns-modules flex1" data-name="<%= it.name || '' %>">
-  <div class="vg-dropdowns-title select_title">
+  <div class="vg-dropdowns-title">
     <button class="vg-btn btn-block btn-size-lg text-left" type="button">
       <p class="mr-4 flex1 text-overflow" data-role="value"><%= it.value || it.placeholder || '请选择' %></p>
       <i class="vg-icon icon-down"></i>
@@ -149,7 +149,7 @@ export const tpl_form_section = `
 
 /** 表单底部操作。 */
 export const tpl_form_actions = `
-<div class="item-footer row">
+<div class="row">
   <button class="vg-btn btn-type-brand mr-12" type="button" data-action="submit"><%= it.submitText || '保存' %></button>
   <button class="vg-btn" type="button" data-action="cancel"><%= it.cancelText || '取消' %></button>
 </div>

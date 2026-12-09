@@ -33,13 +33,13 @@
 业务项目直接引用 stylesheet 的发布产物（版本以 stylesheet 仓库 `dytes.json` 为准）：
 
 ```html
-<!-- 基础 UI 组件 -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.2/funxui.css">
-<!-- chat 模板专用（仅调试/渲染 chat 模板时引入） -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.2/funxchat.css">
+<!-- 基础 UI 组件（整页模板只需这一个） -->
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.6/funxui.css">
+<!-- chat 模板专用（仅调试/渲染 chat 模板时引入，提供 tpl-thread-* / tpl-chat-*） -->
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.6/funxchat.css">
 <!-- 文档站专用（业务项目不要引入） -->
-<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.2/funxdocs.css">
-<!-- 图标字体（独立 icons 包） -->
+<link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.6/funxdocs.css">
+<!-- 图标字体（独立 icons 包；0.1.1 的 ic.css 以 application/octet-stream 返回，暂用 0.1.0） -->
 <link rel="stylesheet" href="https://packages.funxdata.com/webs/icons/0.1.0/ic.css">
 ```
 

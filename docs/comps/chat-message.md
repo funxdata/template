@@ -30,10 +30,11 @@
     <article class="tpl-chat-message flex flex-col gap-2">
       <div class="flex items-center gap-2"><span class="vg-avatar avatar-size-sm"><span class="vg-avatar-bg">AI</span></span><span class="text-sm font-medium">助手</span></div>
       <div class="p-3 rounded-xl border text-sm">可以拆成线程、消息和输入区。</div>
-      <div class="tpl-chat-action-bar flex items-center gap-2"><button class="vg-btn btn-icons btn-size-sm"><i class="vg-icon icon-file-info"></i></button><button class="vg-btn btn-icons btn-size-sm"><i class="vg-icon icon-arrow-up"></i></button></div>
+      <div class="tpl-chat-action-bar flex items-center gap-2"><button class="vg-btn btn-icons btn-size-sm"><i class="vg-icon icon-copy"></i></button><button class="vg-btn btn-icons btn-size-sm"><i class="vg-icon icon-anew"></i></button></div>
     </article>
   </div>
 </div>
 ```
 
-点击代码块上方的「预览」按钮查看消息结构。
+点击代码块上方的「预览」按钮查看消息结构：助手消息带复制/重新生成/点赞/点踩/更多，
+用户消息带编辑与复制，编辑保存后写回气泡。

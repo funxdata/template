@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <title>ui-template</title>
   <!-- 样式统一由 https://github.com/funxdata/stylesheet 提供；文档站滚动兜底见下方 style -->
-  <link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.2/funxmark.css">
-  <link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.2/funxui.css">
-  <link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.2/funxchat.css">
-  <link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.2/funxdocs.css">
+  <link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.6/funxmark.css">
+  <link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.6/funxui.css">
+  <link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.6/funxchat.css">
+  <link rel="stylesheet" href="https://packages.funxdata.com/webs/stylesheet/1.2.6/funxdocs.css">
   <link rel="stylesheet" href="https://packages.funxdata.com/webs/icons/0.1.0/ic.css">
   <style>
     /* 文档站滚动兜底：长文档在固定头部下由主内容区独立滚动 */
@@ -41,6 +41,12 @@
     }
     .doc-aside-group > .doc-aside-list {
       margin-top: 0.25rem;
+    }
+    /* 侧栏选中态：funxdocs 只提供 .doc-aside-link:hover，选中态由文档站补 */
+    .doc-aside-link.is-active {
+      background: color-mix(in srgb, var(--theme-brand) 10%, transparent);
+      color: var(--theme-brand);
+      font-weight: 500;
     }
 
     /* 模块预览页：/<模块名>，整页模板铺满，示例块居中留白 */

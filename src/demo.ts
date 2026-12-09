@@ -6,8 +6,12 @@ import type { SettingPageData } from "@/template/setting/index.ts";
 import type { DocsPageData } from "@/template/docs/index.ts";
 
 const LOGO = "https://uicdn.funxdata.com/assets/logo_piksel.png";
-const AVATAR = "https://book.funxdata.com/public/img/funxdata/website/feature-03.png";
-const ICON_AI = "https://book.funxdata.com/public/img/webmanage/AI.png";
+// book.funxdata.com 的图片已不可达，演示数据统一改用 picsum 的稳定 seed
+const AVATAR = "https://picsum.photos/seed/funxdata-avatar/200/200";
+const ICON_AI = "https://picsum.photos/seed/funxdata-ai/64/64";
+
+/** 演示用的模拟图片：picsum 按 seed 稳定输出同一张图，避免每次刷新都换。 */
+const PICSUM = (seed: string): string => `https://picsum.photos/seed/${seed}/800/600`;
 
 /** 侧栏导航：hash 对应演示页面 */
 export const navItems: NavItem[] = [
@@ -41,12 +45,15 @@ const materialPage: MaterialPageData = {
     { key: "doc", title: "文档" },
   ],
   items: [
-    { id: 1, uuid: "m-1", name: "品牌主视觉", cover: ICON_AI, updated_at: "2026-10-20", actions: [{ key: "rename", title: "重命名" }, { key: "delete", title: "删除", variant: "error" }] },
-    { id: 2, uuid: "m-2", name: "产品细节图", cover: AVATAR, updated_at: "2026-10-19", actions: [{ key: "rename", title: "重命名" }, { key: "delete", title: "删除", variant: "error" }] },
-    { id: 3, uuid: "m-3", name: "首页 Banner", updated_at: "2026-10-18", actions: [{ key: "rename", title: "重命名" }, { key: "delete", title: "删除", variant: "error" }] },
-    { id: 4, uuid: "m-4", name: "宣传视频", cover: AVATAR, updated_at: "2026-10-16", type_icon: ICON_AI, actions: [{ key: "rename", title: "重命名" }, { key: "delete", title: "删除", variant: "error" }] },
-    { id: 5, uuid: "m-5", name: "设计规范", updated_at: "2026-10-12" },
-    { id: 6, uuid: "m-6", name: "未命名素材", updated_at: "2026-10-08" },
+    { id: 1, uuid: "m-1", name: "品牌主视觉", cover: PICSUM("funxdata-material-keyvisual"), type_icon: ICON_AI, updated_at: "2026-10-20", actions: [{ key: "rename", title: "重命名" }, { key: "delete", title: "删除", variant: "error" }] },
+    { id: 2, uuid: "m-2", name: "产品细节图", cover: PICSUM("funxdata-material-detail"), type_icon: ICON_AI, updated_at: "2026-10-19", actions: [{ key: "rename", title: "重命名" }, { key: "delete", title: "删除", variant: "error" }] },
+    { id: 3, uuid: "m-3", name: "首页 Banner", cover: PICSUM("funxdata-material-banner"), type_icon: ICON_AI, updated_at: "2026-10-18", actions: [{ key: "rename", title: "重命名" }, { key: "delete", title: "删除", variant: "error" }] },
+    { id: 4, uuid: "m-4", name: "宣传视频", cover: PICSUM("funxdata-material-video"), type_icon: ICON_AI, updated_at: "2026-10-16", actions: [{ key: "rename", title: "重命名" }, { key: "delete", title: "删除", variant: "error" }] },
+    { id: 5, uuid: "m-5", name: "设计规范", cover: PICSUM("funxdata-material-guide"), type_icon: ICON_AI, updated_at: "2026-10-12" },
+    { id: 6, uuid: "m-6", name: "未命名素材", cover: PICSUM("funxdata-material-draft"), type_icon: ICON_AI, updated_at: "2026-10-08" },
+    { id: 7, uuid: "m-7", name: "活动主图", cover: PICSUM("funxdata-material-campaign"), type_icon: ICON_AI, updated_at: "2026-10-05" },
+    { id: 8, uuid: "m-8", name: "产品演示视频", cover: PICSUM("funxdata-material-demo"), type_icon: ICON_AI, updated_at: "2026-10-02" },
+    { id: 9, uuid: "m-9", name: "配色方案", cover: PICSUM("funxdata-material-palette"), type_icon: ICON_AI, updated_at: "2026-09-28" },
   ],
   pagination: { total: 26, amount: 3, num: 1 },
   empty: { title: "暂无素材", description: "点击右上角上传素材，或拖拽文件到这里" },
@@ -60,9 +67,12 @@ const projectPage: ProjectPageData = {
   search: { id: "project_search", placeholder: "搜索项目" },
   addCard: { key: "create-project", title: "创建项目", icon: "icon-plus" },
   items: [
-    { uuid: "p-1", name: "梵响品牌升级", cover: ICON_AI, icon: ICON_AI, updated_at: "2026-10-24 18:20", href: "#workspace" },
-    { uuid: "p-2", name: "Piksel 官网", cover: AVATAR, icon: ICON_AI, updated_at: "2026-10-22 09:10", href: "#workspace" },
-    { uuid: "p-3", name: "智能展厅", updated_at: "2026-10-18 14:05", href: "#workspace" },
+    { uuid: "p-1", name: "梵响品牌升级", cover: PICSUM("funxdata-project-brand"), icon: ICON_AI, updated_at: "2026-10-24 18:20", href: "#workspace" },
+    { uuid: "p-2", name: "Piksel 官网", cover: PICSUM("funxdata-project-website"), icon: ICON_AI, updated_at: "2026-10-22 09:10", href: "#workspace" },
+    { uuid: "p-3", name: "智能展厅", cover: PICSUM("funxdata-project-showroom"), icon: ICON_AI, updated_at: "2026-10-18 14:05", href: "#workspace" },
+    { uuid: "p-4", name: "品牌包装设计", cover: PICSUM("funxdata-project-packaging"), icon: ICON_AI, updated_at: "2026-10-15 16:30", href: "#workspace" },
+    { uuid: "p-5", name: "电商专题页", cover: PICSUM("funxdata-project-ecommerce"), icon: ICON_AI, updated_at: "2026-10-12 10:05", href: "#workspace" },
+    { uuid: "p-6", name: "视觉规范库", cover: PICSUM("funxdata-project-guideline"), icon: ICON_AI, updated_at: "2026-10-08 09:40", href: "#workspace" },
   ],
   pagination: { total: 12, amount: 2, num: 1 },
   empty: { title: "还没有项目", description: "点击「创建项目」开始第一个项目" },
@@ -82,10 +92,10 @@ const workspacePage: WorkspacePageData = {
   ],
   actions: [{ key: "new-file", title: "新建设计文件", icon: "icon-plus", variant: "brand" }],
   files: [
-    { uuid: "f-1", name: "主视觉.psd", cover: ICON_AI, updated_at_display: "2026-10-24 18:20", actions: [{ key: "edit-file", title: "编辑文件" }, { key: "view-steps", title: "查看版本" }] },
-    { uuid: "f-2", name: "包装设计.ai", cover: AVATAR, updated_at_display: "2026-10-23 11:02", actions: [{ key: "edit-file", title: "编辑文件" }, { key: "view-steps", title: "查看版本" }] },
-    { uuid: "f-3", name: "官网首页.fig", updated_at_display: "2026-10-22 16:40", actions: [{ key: "edit-file", title: "编辑文件" }, { key: "view-steps", title: "查看版本" }] },
-    { uuid: "f-4", name: "物料清单.xlsx", updated_at_display: "2026-10-20 10:15", actions: [{ key: "edit-file", title: "编辑文件" }, { key: "view-steps", title: "查看版本" }] },
+    { uuid: "f-1", name: "主视觉.psd", cover: PICSUM("funxdata-file-keyvisual"), updated_at_display: "2026-10-24 18:20", actions: [{ key: "edit-file", title: "编辑文件" }, { key: "view-steps", title: "查看版本" }] },
+    { uuid: "f-2", name: "包装设计.ai", cover: PICSUM("funxdata-file-packaging"), updated_at_display: "2026-10-23 11:02", actions: [{ key: "edit-file", title: "编辑文件" }, { key: "view-steps", title: "查看版本" }] },
+    { uuid: "f-3", name: "官网首页.fig", cover: PICSUM("funxdata-file-homepage"), updated_at_display: "2026-10-22 16:40", actions: [{ key: "edit-file", title: "编辑文件" }, { key: "view-steps", title: "查看版本" }] },
+    { uuid: "f-4", name: "物料清单.xlsx", cover: PICSUM("funxdata-file-bom"), updated_at_display: "2026-10-20 10:15", actions: [{ key: "edit-file", title: "编辑文件" }, { key: "view-steps", title: "查看版本" }] },
   ],
   empty: { title: "暂无设计文件", description: "点击「新建设计文件」上传或创建" },
 };

@@ -34,7 +34,7 @@ const html = tpl.renderString(tpl_model3d, {
 ```html
 <div class="vg-model3d" aria-label="产品模型">
   <div class="vg-model3d-loading">
-    <i class="vg-icon icon-loading icon-spin" aria-hidden="true"></i>
+    <i class="vg-icon icon-anew icon-spin" aria-hidden="true"></i>
     <span>加载中…</span>
   </div>
   <div class="vg-model3d-fallback">当前浏览器不支持 3D 预览</div>

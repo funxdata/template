@@ -1,36 +1,56 @@
 # issues · 记录
 
-本目录保留待处理与已处理问题。待处理项同步自 GitHub Issues，关闭后保留结论。
+本目录只保留待处理问题；条目实现并核对通过后，按约定删除对应文件，只在这里留结论。
 
-最后核对：2026-12-09，版本 `0.1.15`。
+最后核对：2026-12-09，版本 `0.1.17`。
 
 ## 待处理
 
-当前没有待处理项。#2–#20 已在本地完成实现，等待线上关闭。
+当前没有待处理项。
 
-## 已处理
+## 外部需求
 
-| # | 组件 | 条目 | 实现 |
+| 编号 | 目标仓库 | 标题 | 本地文件 | 状态 |
+| --- | --- | --- | --- | --- |
+| 021 | `funxdata/icons` | chat 图标需求：补充 image / loading / send / stop / refresh / more | [`021-chat-icons.md`](./021-chat-icons.md) | 待提交（图标已就绪，等 CDN MIME 修复） |
+| 022 | `funxdata/stylesheet` | 整页模板样式缺失（扫描总览，已拆三条） | [`022-page-template-styles.md`](./022-page-template-styles.md) | 已修复（1.2.5） |
+| 023 | `funxdata/stylesheet` | 整页模板 `tpl-*` 语义类缺失（78 个） | [`023-stylesheet-tpl-classes.md`](./023-stylesheet-tpl-classes.md) | 已修复（1.2.5，[#30](https://github.com/funxdata/stylesheet/issues/30) closed） |
+| 024 | `funxdata/stylesheet` | 整页模板工具类缺失 | [`024-stylesheet-tool-classes.md`](./024-stylesheet-tool-classes.md) | 已修复（1.2.5，[#31](https://github.com/funxdata/stylesheet/issues/31) closed） |
+| 025 | `funxdata/stylesheet` | 组件模板 `vg-*` 类缺失 | [`025-stylesheet-vg-classes.md`](./025-stylesheet-vg-classes.md) | 已修复（1.2.5，[#32](https://github.com/funxdata/stylesheet/issues/32) closed） |
+
+`funxdata/stylesheet` 的 #30 / #31 / #32 已于 2026-12-09 修复并关闭，
+`@funxdata/template` 已把引用升级到 `1.2.5` 并在 `/app`、`/project` 验证通过。
+`funxdata/icons` 的条目等 CDN `Content-Type` 修复后再提交。
+
+## 已归档
+
+线上 #2–#20 共 19 个组件的实现、导出、注册与文档已在本地核对通过（2026-12-09），
+条目文件已删除，结论如下：
+
+| # | 组件 | 实现 | 文档 |
 | --- | --- | --- | --- |
-| 2 | accordion | [`002-accordion.md`](./002-accordion.md) | `comps/accordion/tpl.ts` |
-| 3 | avatar | [`003-avatar.md`](./003-avatar.md) | `element/avatar/index.ts` |
-| 4 | drawer | [`004-drawer.md`](./004-drawer.md) | `comps/drawer/tpl.ts` |
-| 5 | dropdown | [`005-dropdown.md`](./005-dropdown.md) | `comps/dropdown/tpl.ts` |
-| 6 | footer | [`006-footer.md`](./006-footer.md) | `comps/footer/tpl.ts` |
-| 7 | frame-manager | [`007-frame-manager.md`](./007-frame-manager.md) | `comps/frame-manager/tpl.ts` |
-| 8 | header | [`008-header.md`](./008-header.md) | `comps/header/tpl.ts` |
-| 9 | label | [`009-label.md`](./009-label.md) | `element/label/index.ts` |
-| 10 | main | [`010-main.md`](./010-main.md) | `comps/main/tpl.ts` |
-| 11 | menus | [`011-menus.md`](./011-menus.md) | `comps/menus/tpl.ts` |
-| 12 | message | [`012-message.md`](./012-message.md) | `comps/message/tpl.ts` |
-| 13 | model3d | [`013-model3d.md`](./013-model3d.md) | `element/model3d/index.ts` |
-| 14 | module | [`014-module.md`](./014-module.md) | `comps/module/tpl.ts` |
-| 15 | open-folder | [`015-open-folder.md`](./015-open-folder.md) | `comps/open-folder/tpl.ts` |
-| 16 | progress | [`016-progress.md`](./016-progress.md) | `element/progress/index.ts` |
-| 17 | tooltip | [`017-tooltip.md`](./017-tooltip.md) | `element/tooltip/index.ts` |
-| 18 | video | [`018-video.md`](./018-video.md) | `element/video/index.ts` |
-| 19 | icon | [`019-icon.md`](./019-icon.md) | `element/icon/index.ts` |
-| 20 | images | [`020-images.md`](./020-images.md) | `element/images/index.ts` |
+| 2 | accordion | `comps/data-display/accordion/tpl.ts` | `docs/comps/accordion.md` |
+| 3 | avatar | `element/avatar/index.ts` | `docs/ele/avatar.md` |
+| 4 | drawer | `comps/feedback/drawer/tpl.ts` | `docs/comps/drawer.md` |
+| 5 | dropdown | `comps/forms/dropdown/tpl.ts` | `docs/comps/dropdown.md` |
+| 6 | footer | `comps/layout/footer/tpl.ts` | `docs/comps/footer.md` |
+| 7 | frame-manager | `comps/layout/frame-manager/tpl.ts` | `docs/comps/frame-manager.md` |
+| 8 | header | `comps/layout/header/tpl.ts` | `docs/comps/header.md` |
+| 9 | label | `element/label/index.ts` | `docs/ele/label.md` |
+| 10 | main | `comps/layout/main/tpl.ts` | `docs/comps/main.md` |
+| 11 | menus | `comps/navigation/menus/tpl.ts` | `docs/comps/menus.md` |
+| 12 | message | `comps/feedback/message/tpl.ts` | `docs/comps/message.md` |
+| 13 | model3d | `element/model3d/index.ts` | `docs/ele/model3d.md` |
+| 14 | module | `comps/layout/module/tpl.ts` | `docs/comps/module.md` |
+| 15 | open-folder | `comps/navigation/open-folder/tpl.ts` | `docs/comps/open-folder.md` |
+| 16 | progress | `element/progress/index.ts` | `docs/ele/progress.md` |
+| 17 | tooltip | `element/tooltip/index.ts` | `docs/ele/tooltip.md` |
+| 18 | video | `element/video/index.ts` | `docs/ele/video.md` |
+| 19 | icon | `element/icon/index.ts` | `docs/ele/icon.md` |
+| 20 | images | `element/images/index.ts` | `docs/ele/images.md` |
+
+核对项：实现文件存在、`comps/index.ts` / `element/index.ts` 已导出、`src/templates.ts`
+已注册、对应文档存在。
 
 ## 线上同步
 
@@ -38,6 +58,5 @@
 - 同步时过滤 PR（含 dependabot），只记录真实 issue。
 - 条目文件名沿用线上 issue 编号，格式 `NNN-<slug>.md`；本地新增且无线上编号时，
   取当前最大编号 + 1（当前最大为 #20）。
-- 保留原始描述与线上讨论，并补充「位置 / 现状 / 影响 / 建议 / 验收标准」。
-- 最近同步（2026-12-09）：线上 #2–#20 共 19 个 open issue；本地已全部实现并记录
-  「处理结果」，等待 GitHub 关闭。#1 `fix more` 为已关闭 PR，按约定不收录。
+- 保留原始描述与线上讨论，并补充「位置 / 现状 / 影响 / 建议 / 验收标准」；
+  处理完成后在条目末尾补「处理结果」，核对通过即删除条目文件。

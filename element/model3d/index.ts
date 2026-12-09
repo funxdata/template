@@ -15,7 +15,7 @@ export const tpl_model3d = `
 <div class="vg-model3d"<%= it.label ? ' aria-label="' + it.label + '"' : '' %>>
   <% if (it.loading) { %>
     <div class="vg-model3d-loading">
-      <i class="vg-icon icon-loading icon-spin" aria-hidden="true"></i>
+      <i class="vg-icon icon-anew icon-spin" aria-hidden="true"></i>
       <span>加载中…</span>
     </div>
   <% } %>

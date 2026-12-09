@@ -1,5 +1,3 @@
-import { aside_header, aside_body, aside_footer } from "./legacy/asides.ts";
-import { screen_header, screen_body, screen_footer } from "./legacy/screen.ts";
 import { tpl_chat_thread } from "./thread/index.ts";
 import { tpl_chat_thread_header } from "./thread/header.ts";
 import { tpl_chat_thread_list } from "./thread/list.ts";
@@ -21,12 +19,6 @@ import { tpl_chat_model_selector } from "./composer/model-selector.ts";
 import { tpl_chat_suggestions } from "./composer/suggestions.ts";
 
 export {
-  aside_header,
-  aside_body,
-  aside_footer,
-  screen_header,
-  screen_body,
-  screen_footer,
   // 线程
   tpl_chat_thread,
   tpl_chat_thread_header,

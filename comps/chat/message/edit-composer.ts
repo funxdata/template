@@ -1,7 +1,7 @@
 /** tpl_chat_edit_composer */
 export const tpl_chat_edit_composer = `
-<div class="tpl-chat-edit-composer flex flex-col gap-2 p-2 border rounded-lg">
-  <textarea class="vg-textarea-value" rows="3"><%= it.value || '' %></textarea>
+<div class="tpl-chat-edit-composer flex flex-col gap-2 p-2 border rounded-lg" data-chat-edit-composer>
+  <textarea class="vg-textarea-value" rows="3" aria-label="编辑消息" data-chat-edit-input><%= it.value || '' %></textarea>
   <% if (it.discardedReplies) { %>
     <p class="font-size-12 text-muted-foreground">保存后将丢弃 <%= it.discardedReplies %> 条回复</p>
   <% } %>

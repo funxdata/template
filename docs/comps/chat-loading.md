@@ -12,7 +12,7 @@
 
 ```html
 <div class="tpl-chat-loading flex items-center gap-2 p-2 text-sm text-muted-foreground">
-  <i class="vg-icon icon-tip icon-spin"></i>
+  <i class="vg-icon icon-anew icon-spin"></i>
   <span>正在思考…</span>
 </div>
 ```

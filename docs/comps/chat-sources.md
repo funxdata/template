@@ -13,13 +13,13 @@
 ## 效果
 
 ```html
-<div class="tpl-chat-sources p-2 border rounded-lg">
+<div class="tpl-chat-sources p-2 border rounded-lg" data-chat-sources>
   <p class="text-sm font-medium">引用来源</p>
   <ol class="flex flex-col gap-2 mt-2">
-    <li class="text-sm"><a href="#">1. Piksel UI Thread</a><p class="font-size-12 text-muted-foreground">线程原语与消息片段。</p></li>
-    <li class="text-sm"><a href="#">2. Piksel UI Composer</a><p class="font-size-12 text-muted-foreground">输入区附件与模型选择。</p></li>
+    <li class="text-sm"><a href="#" target="_blank" rel="noreferrer">1. Piksel UI Thread</a><p class="font-size-12 text-muted-foreground">线程原语与消息片段。</p></li>
+    <li class="text-sm"><a href="#" target="_blank" rel="noreferrer">2. Piksel UI Composer</a><p class="font-size-12 text-muted-foreground">输入区附件与模型选择。</p></li>
   </ol>
 </div>
 ```
 
-点击代码块上方的「预览」按钮查看引用来源。
+点击代码块上方的「预览」按钮查看引用来源；条目链接在新标签页打开。

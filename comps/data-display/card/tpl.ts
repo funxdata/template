@@ -162,7 +162,7 @@ export const tpl_project_card_v2 = `
 /** 旧项目文件/文件夹卡：cards-content-files。 */
 export const tpl_file_card = `
 <div class="cards-content-files"<%= it.uuid ? ' uuid="' + it.uuid + '"' : '' %> title="<%= it.title || '' %>" extra="<%= it.extra || '' %>" type="<%= it.type || 'file' %>">
-  <p class="images"><img class="images-folder" src="<%= it.cover || '' %>" alt=""></p>
+  <p><img src="<%= it.cover || '' %>" alt=""></p>
   <p class="names"><%= it.name %></p>
   <div class="toolicons"><i class="vg-icon icon-dots"></i>
     <% if (it.actions && it.actions.length) { %>
@@ -180,8 +180,8 @@ export const tpl_file_card = `
 
 /** 旧项目新建项目卡。 */
 export const tpl_project_add_card = `
-<div class="pages-project-addproject" role="button" tabindex="0" data-action="<%= it.key || 'create-project' %>">
-  <div class="addproject-container">
+<div role="button" tabindex="0" data-action="<%= it.key || 'create-project' %>">
+  <div>
     <i class="vg-icon <%= it.icon || 'icon-plus' %>"></i>
     <p class="text mt-8"><%= it.title || '创建项目' %></p>
   </div>

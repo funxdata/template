@@ -7,8 +7,9 @@ export const tpl_chat_thread_list = `
       <i class="vg-icon icon-plus" aria-hidden="true"></i>
     </button>
   </div>
-  <input class="vg-input input-size-sm" placeholder="搜索对话" data-chat-action="search-thread">
-  <div class="flex flex-col gap-2">
+  <input class="vg-input input-size-sm" type="search" placeholder="搜索对话"
+         aria-label="搜索对话" autocomplete="off" data-chat-search>
+  <div class="flex flex-col gap-2" data-chat-thread-items>
     <% ;(it.items || []).forEach(function(item){ %>
       <%~ include("tpl_chat_thread_list_item", item) %>
     <% }) %>

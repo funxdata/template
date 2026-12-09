@@ -28,5 +28,5 @@ const html = tpl.renderString(tpl_icon, {
 ```html
 <i class="vg-icon icon-home icon-size-md" aria-hidden="true"></i>
 <i class="vg-icon icon-search icon-size-lg" aria-hidden="true"></i>
-<i class="vg-icon icon-loading icon-spin" role="img" aria-label="加载中"></i>
+<i class="vg-icon icon-anew icon-spin" role="img" aria-label="加载中"></i>
 ```

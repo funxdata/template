@@ -33,18 +33,58 @@ const chatPreview: ChatPageData = {
     { role: "user", content: "帮我用 template 组合一个聊天页。" },
     {
       role: "assistant",
-      content: "用 chattpl 打底，再把 comps/chat 的线程、消息、输入区拼进来即可。",
+      branches: { index: 1, count: 2 },
+      parts: [
+        { type: "text", text: "用 chattpl 打底，再把 comps/chat 的线程、消息、输入区拼进来即可。" },
+        {
+          type: "reasoning",
+          reasoning: {
+            title: "思考过程",
+            duration: "2s",
+            content: "先看 chattpl 的组合方式，再决定消息片段里放哪些子模板。",
+          },
+        },
+        {
+          type: "tool",
+          tool: {
+            name: "read_file",
+            status: "success",
+            duration: "0.3s",
+            args: '{"path":"comps/chat/thread/index.ts"}',
+            result: '<p class="text-sm">已读取 tpl_chat_thread：线程列表 + 消息流 + 输入区。</p>',
+          },
+        },
+        {
+          type: "sources",
+          sources: [
+            {
+              title: "chat-thread 文档",
+              url: "https://jsr.io/@funxdata/template",
+              snippet: "线程模板的组合方式与数据契约",
+            },
+          ],
+        },
+        { type: "code", language: "ts", code: 'const html = await tpl.renderStringAsync(chattpl, data);' },
+      ],
     },
     { role: "user", content: "输入区可以带附件吗？" },
     {
       role: "assistant",
       content: "可以，composer 的 attachments 会渲染成 tpl_chat_attachment。",
       createdAt: "刚刚",
+      attachments: [{ name: "设计稿.png", size: "182 KB", kind: "image" }],
     },
   ],
   composer: {
     placeholder: "输入消息，回车发送…",
-    model: { name: "Fable 5.1" },
+    model: {
+      name: "Fable 5.1",
+      options: [
+        { id: "fable-51", name: "Fable 5.1", meta: "128k" },
+        { id: "fable-50", name: "Fable 5.0", meta: "64k" },
+      ],
+    },
+    attachments: [{ name: "需求说明.md", size: "12 KB", kind: "document" }],
   },
   welcome: {
     title: "开始新的对话",

@@ -1,7 +1,7 @@
 export const selecttpl = 
 `
 <div class="vg-dropdowns-modules dropdowns-width-lg mr-8">
-<div class="vg-dropdowns-title select_title">
+<div class="vg-dropdowns-title">
  <% if (it.option_uid != "") { %>
     <% it.option_data.forEach(function(item){ %>
         <% if (it.option_uid == item.uuid) { %>
@@ -17,7 +17,7 @@ export const selecttpl =
     </button>
 <% } %>
 </div>
-<ul class="vg-dropdowns-content select-content hide">
+<ul class="vg-dropdowns-content hide">
     <li class="vg-dropdowns-li">重新选择</li>
     <% it.option_data.forEach(function(item){ %>
         <li class="vg-dropdowns-li"  data-uuid="<%=item.uuid%>"><%=item[it.field_name]%></li>

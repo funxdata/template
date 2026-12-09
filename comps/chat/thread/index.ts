@@ -6,7 +6,7 @@ export const tpl_chat_thread = `
   <% } %>
   <section class="flex flex-col flex-1">
     <%~ include("tpl_chat_thread_header", it.header || {}) %>
-    <div class="flex flex-col flex-1 gap-2 p-3 overflow-y set-scrollbar">
+    <div class="flex flex-col flex-1 gap-2 p-3 overflow-y set-scrollbar" data-chat-messages aria-live="polite">
       <% if (!it.messages || !it.messages.length) { %>
         <%~ include("tpl_chat_welcome", it.welcome || {}) %>
       <% } else { %>

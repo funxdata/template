@@ -148,7 +148,7 @@ export const tpl_list_page = `
   </div>
   <div class="vg-card-tables row rowcolumn flex1 bg-gray-50 p-10 gap-10">
     <% if (it.tabs) { %><div class="bg-white prow-8 pcol-20 border-radius-lg"><%~ it.tabs %></div><% } %>
-    <div class="manage-setting-content row rowcolumn flex1 bg-white p-20 border-radius-lg">
+    <div class="row rowcolumn flex1 bg-white p-20 border-radius-lg">
       <%~ it.toolbar || '' %>
       <%~ it.table %>
     </div>

@@ -1,5 +1,3 @@
-import type { ImagePreviewData } from "./types.ts";
-
 /**
  * 图片预览层：`vg-image-preview`。
  * 关闭、缩放、切换由行为层通过 `data-image-action` 绑定。

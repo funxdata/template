@@ -8,7 +8,7 @@
 
 | 线上 | 标题 | 本地文件 | 状态 |
 | --- | --- | --- | --- |
-| [#21](https://github.com/funxdata/template/issues/21) | 页面接入需求：整页模板插槽、动作/卡片透传与 chat composer | [`026-project-integration-slots.md`](./026-project-integration-slots.md) | open（2026-12-10 核对，0 评论，6 条需求均未实现） |
+| [#21](https://github.com/funxdata/template/issues/21) | 页面接入需求：整页模板插槽、动作/卡片透传与 chat composer | [`026-project-integration-slots.md`](./026-project-integration-slots.md) | open（0.1.19 业务侧验证 4/6 通过；`tpl_page*` 未导出、`tpl_add_card` id 转义待修复） |
 
 ## 外部需求
 
@@ -19,7 +19,7 @@
 | 023 | `funxdata/stylesheet` | 整页模板 `tpl-*` 语义类缺失（78 个） | [`023-stylesheet-tpl-classes.md`](./023-stylesheet-tpl-classes.md) | 已修复（1.2.5，[#30](https://github.com/funxdata/stylesheet/issues/30) closed） |
 | 024 | `funxdata/stylesheet` | 整页模板工具类缺失 | [`024-stylesheet-tool-classes.md`](./024-stylesheet-tool-classes.md) | 已修复（1.2.5，[#31](https://github.com/funxdata/stylesheet/issues/31) closed） |
 | 025 | `funxdata/stylesheet` | 组件模板 `vg-*` 类缺失 | [`025-stylesheet-vg-classes.md`](./025-stylesheet-vg-classes.md) | 已修复（1.2.5，[#32](https://github.com/funxdata/stylesheet/issues/32) closed） |
-| 026 | `funxdata/template` | 页面结构接入需求：命名插槽、动作/卡片透传、chat 自定义 composer | [`026-project-integration-slots.md`](./026-project-integration-slots.md) | open（2026-12-10 核对：0 评论，6 条需求均未实现；[#21](https://github.com/funxdata/template/issues/21)） |
+| 026 | `funxdata/template` | 页面结构接入需求：命名插槽、动作/卡片透传、chat 自定义 composer | [`026-project-integration-slots.md`](./026-project-integration-slots.md) | open（0.1.19 验证 4/6 通过，2 项待修复；[#21](https://github.com/funxdata/template/issues/21)） |
 
 `funxdata/stylesheet` 的 #30 / #31 / #32 已于 2026-12-09 修复并关闭，
 `@funxdata/template` 已把引用升级到 `1.2.5` 并在 `/app`、`/project` 验证通过。

@@ -3,7 +3,7 @@
 - 目标仓库：`funxdata/template`（<https://github.com/funxdata/template/issues>）
 - 线上 issue：<https://github.com/funxdata/template/issues/21>
 - 提出方：`dytescn/ui`（chat_ui / init_ui / material_ui / plugins_ui / setting_ui / workspace_ui）
-- 状态：**已实现，待线上验证**（0.1.19 已发布到 JSR；线上 #21 仍 open，等待业务侧验证后关闭）
+- 状态：**部分实现**（0.1.19 已发布；业务侧验证 4/6 通过，2 项待修复，线上 #21 保持 open）
 - 参考版本：`@funxdata/template` 0.1.18
 - 关联：本文是接入 6 个实际业务页面时发现的缺口汇总，不涉及样式（样式问题提交到 stylesheet）
 
@@ -145,22 +145,29 @@ init_ui 的侧栏除了菜单，还有“当前设计软件选择器”（`#all-
 
 ---
 
-## 现状核对（0.1.18，2026-12-10）
+## 业务侧验证（0.1.19，2026-12-10）
 
-逐条对照当前模板，六条需求**均未实现**（第 6 条只满足了一半）：
+在 `dytescn/ui` 使用 `@funxdata/pages@0.0.38` + `@funxdata/template@0.1.19` 实测：
 
-| # | 需求 | 现状 |
+| # | 需求 | 结果 |
 | --- | --- | --- |
-| 1 | 整页模板命名插槽 / 独立骨架 | 未实现：`material_tpl` / `project_tpl` / `workspace_tpl` / `setting_tpl` 仍写死页头、工具条、网格；没有 `slots` / `bodyTpl`，也没有可单独 include 的 `tpl_page` / `tpl_page_body` |
-| 2 | `tpl_action` / `tpl_add_card` 透传 | 未实现：`tpl_action` 只输出 `href` / `data-action`；`tpl_add_card` 只输出 `data-action`，没有 `id` / `className` / `attrs` |
-| 3 | `tpl_page_toolbar` 任意插槽 | 未实现：只支持 `search` / `filters` / `toolbarActions` / `pagination` |
-| 4 | `tpl_app_aside` 底部插槽 | 未实现：只有 `user` 一个底部区域，没有 `footerTpl` / `extraTpl` |
-| 5 | chat 可替换 composer / thread body | 未实现：`chattpl` → `tpl_chat_thread` → `tpl_chat_composer` 固定 include；0.1.18 虽增强了 composer 的自动增高、快捷键、附件、模型选择，但仍无法替换 |
-| 6 | `tpl_media_card` 动作布局 | 部分满足：卡片根节点已有 `data-uuid`；`actions` 仍固定为 `vg-dropdowns`，没有 `actionsLayout` |
+| 1 | 整页模板插槽 / 独立骨架 | **部分通过**：`material_tpl` 等整页模板的 `slots.header/toolbar/body` 与 `pageAttrs/bodyAttrs` 可用；但 `tpl_page` / `tpl_page_body` / `tpl_page_section` 没有从 `uicomps` 导出，公开入口拿不到 |
+| 2 | `tpl_action` / `tpl_add_card` 透传 | **部分通过**：`tpl_action` 的 `id` / `className` / `attrs` 正确；`tpl_add_card` 的 `id` 被 `<%=` 转义成 `id=&quot;add-btn&quot;`，`attrs` 正常 |
+| 3 | `tpl_page_toolbar` 左右插槽 | 通过：`slots.toolbarLeft` / `slots.toolbarRight` 正常 |
+| 4 | `tpl_app_aside` extra/footer 插槽 | 通过：`slots.extra` / `slots.footer` 正常 |
+| 5 | chat composer / thread body 插槽 | 通过：`chattpl` 的 `threadList` / `header` / `message` / `welcome` / `composer` 插槽正常，`chat_ui` 已据此完成迁移 |
+| 6 | `tpl_media_card` inline actions | 通过：`actionsLayout: "inline"` 输出 `tpl-card-tools-inline`，动作 `id` 正常 |
 
-建议优先级：1 / 2 / 3 影响 material_ui、plugins_ui、setting_ui、workspace_ui、init_ui
-五个业务包，优先处理；4、6 次之；5 建议先补文档说明 `chattpl` 的适用范围，
-再决定是否做 composer 插槽。
+复现 1：`tpl_page` 不在 `@funxdata/template/uicomps` 的导出列表中。
+
+复现 2：
+
+```ts
+const html = await tpl.renderString(tpl_add_card, {
+  key: "add", title: "新建", id: "add-btn", attrs: { "data-a": "b" },
+});
+// id=&quot;add-btn&quot; data-a="b"
+```
 
 ## 影响
 

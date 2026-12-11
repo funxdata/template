@@ -2,6 +2,10 @@
 
 `comps/layout/page/tpl.ts` 提供页面级骨架：页头、工具条、区块头、空状态与设置列表。
 
+```ts
+import { tpl_page, tpl_page_body, tpl_page_section } from "@funxdata/template/uicomps";
+```
+
 ## 模板
 
 | 模板 | 数据 | 说明 |

@@ -14,6 +14,9 @@ import { DialogBox, DialogPreview, openDialog } from "./feedback/dialog/index.ts
 // 页面骨架
 import {
   tpl_action,
+  tpl_page,
+  tpl_page_body,
+  tpl_page_section,
   tpl_page_header,
   tpl_page_toolbar,
   tpl_section_header,
@@ -124,6 +127,9 @@ export {
   openDialog,
   // 页面骨架
   tpl_action,
+  tpl_page,
+  tpl_page_body,
+  tpl_page_section,
   tpl_page_header,
   tpl_page_toolbar,
   tpl_section_header,

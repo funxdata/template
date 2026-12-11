@@ -104,9 +104,10 @@ export const tpl_design_card = `
 /** 新建卡片：接收 { key, title, icon?, id?, className?, attrs? } */
 export const tpl_add_card = `
 <% var attrs = function(obj){ if (!obj) return ''; return Object.keys(obj).map(function(k){ return ' ' + k + '="' + String(obj[k]).split(String.fromCharCode(34)).join('&quot;') + '"'; }).join(''); }; %>
+<% var extra = (it.id ? ' id="' + it.id + '"' : '') + attrs(it.attrs); %>
 <button class="tpl-add-card<%= it.className ? ' ' + it.className : '' %>"
         type="button"
-        data-action="<%= it.key %>"<%= it.id ? ' id="' + it.id + '"' : '' %><%~ attrs(it.attrs) %>>
+        data-action="<%= it.key %>"<%~ extra %>>
   <i class="vg-icon <%= it.icon || 'icon-plus' %> tpl-add-card-icon"></i>
   <span class="tpl-add-card-text"><%= it.title %></span>
 </button>

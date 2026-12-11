@@ -10,11 +10,11 @@
 
 ## 外部需求
 
-已全部关闭并移除本地文件（2026-12-11）：
+已核对并移除本地文件（2026-12-11）：
 
 | 编号 | 目标仓库 | 线上 | 结论 |
 | --- | --- | --- | --- |
-| 021 | `funxdata/icons` | [#2](https://github.com/funxdata/icons/issues/2) closed | 图标 0.1.2 已就绪；`ic.css` 仍为 `application/octet-stream`，template 继续固定 0.1.0 |
+| 021 | `funxdata/icons` | [#2](https://github.com/funxdata/icons/issues/2) open | 图标 0.1.2 已就绪；`ic.css` 仍为 `application/octet-stream`，2026-12-11 复核未修复并重开，等待发布侧修正；template 继续固定 0.1.0 |
 | 022–025 | `funxdata/stylesheet` | [#30](https://github.com/funxdata/stylesheet/issues/30) / [#31](https://github.com/funxdata/stylesheet/issues/31) / [#32](https://github.com/funxdata/stylesheet/issues/32) closed | 1.2.5 已修复，template 已升级并验证通过 |
 
 ## 已归档

@@ -137,3 +137,6 @@ dist
 publish*
 # Reasonix local config
 .reasonix/
+
+# 本地 issue 记录，不入库
+issues/

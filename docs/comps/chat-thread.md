@@ -13,19 +13,25 @@
 
 `tpl_chat_thread` 支持命名插槽，每个插槽可以是 `{ html }` 或 `{ tpl, data }`：
 
-| 插槽 | 作用 |
-| --- | --- |
-| `threadList` | 替换左侧会话列表 |
-| `header` | 替换线程头部 |
-| `message` | 替换单条消息（只支持 `tpl`，`data` 缺省为当前消息） |
-| `welcome` | 替换空消息时的欢迎页 |
-| `composer` | 替换底部输入区；富文本编辑器可以在这里接入 |
+| 插槽 | 默认数据 | 作用 |
+| --- | --- | --- |
+| `threadList` | 外层 `it` | 替换左侧会话列表，可读取 `it.threads` |
+| `header` | 外层 `it` | 替换线程头部，可读取 `it.header` |
+| `message` | 单条 `message` | 替换单条消息，`slot.data` 可覆盖；支持 `{ html }` 与 `{ tpl }` |
+| `welcome` | 外层 `it` | 替换空消息时的欢迎页，可读取 `it.welcome` |
+| `composer` | 外层 `it` | 替换底部输入区；富文本编辑器可以在这里接入，可读取 `it.composer` |
+
+数据优先级：`slot.html` > `slot.data` > 默认数据（`threadList` / `header` /
+`welcome` / `composer` 用外层 `it`，`message` 用当前消息）。
 
 ```ts
 const html = tpl.renderString(tpl_chat_thread, {
+  title: "设计聊天页",
   threads: [],
   messages: [],
   slots: {
+    // 不传 data 时，插槽模板拿到的 it 就是外层页面数据
+    header: { tpl: "my_header" },
     composer: { tpl: "my_composer", data: { placeholder: "富文本输入…" } },
   },
 });

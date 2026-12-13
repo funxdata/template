@@ -124,3 +124,43 @@ import { registerTemplates } from "./templates.ts"; // 或者业务侧维护注�
 
 线上加载顺序建议：`funxui.css` → `funxchat.css`（如需）→ `funxdocs.css`（文档站）→
 `icons` 的 `ic.css`，保证基础控件样式先加载，再叠加模板与文档布局。
+
+---
+
+## 6. 禁止用 `.replace` 渲染模板
+
+模板字符串包含 `<%= ... %>` / `<%~ ... %>` / `<% ... %>` 语法，必须交给
+`@funxdata/pages` 的 `Tpl` 编译执行：
+
+```ts
+const html = tpl.renderString(tpl_dialog_alert, { title, message });
+// 或
+const html = await tpl.renderStringAsync(app_tpl, pageData);
+```
+
+禁止用 `String.replace` 替换占位符：
+
+```ts
+// 反例
+dialog_alert_tpl
+  .replace("<%=it.title%>", title)
+  .replace("<%=it.message%>", message);
+```
+
+原因：
+
+- `String.replace` 的替换串里 `$&`、`$'`、`` $` `` 有特殊含义，用户内容可能被误解析；
+- 不会做 HTML 转义，`<%=` 的转义语义丢失；
+- 模板格式一变化（空格、单双引号、`<%~`）替换就失效，且不会报错；
+- 条件、循环、`include` 等语法完全无法执行。
+
+需要局部 HTML 时，用 `include` 或插槽：
+
+```ts
+tpl.renderString(tpl_page, {
+  slots: { body: { html: renderedContent } },
+});
+```
+
+新增/迁移代码时，把这条约束和 [`migration.md`](../template/migration.md)
+一起检查。

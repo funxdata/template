@@ -24,6 +24,7 @@
 | result | [`result.md`](./result.md) |
 | exception | [`exception.md`](./exception.md) |
 | detail | [`detail.md`](./detail.md) |
+| migration | [`migration.md`](./migration.md) |
 
 ---
 

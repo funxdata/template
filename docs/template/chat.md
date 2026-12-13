@@ -25,11 +25,11 @@
     suggestions?: ChatSuggestion[];
   };
   slots?: {
-    threadList?: Slot;
-    header?: Slot;
-    message?: Slot;   // 只支持 tpl
-    welcome?: Slot;
-    composer?: Slot;  // 可替换为富文本编辑器
+    threadList?: Slot;   // 默认数据为外层 it（可读 it.threads）
+    header?: Slot;       // 默认数据为外层 it（可读 it.header）
+    message?: Slot;      // 默认数据为单条 message，支持 { html } / { tpl, data }
+    welcome?: Slot;      // 默认数据为外层 it（可读 it.welcome）
+    composer?: Slot;     // 默认数据为外层 it（可读 it.composer），可替换为富文本编辑器
   };
 }
 ```

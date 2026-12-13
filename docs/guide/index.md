@@ -72,5 +72,6 @@ deno task view
 - [项目规范](./standards.md)：项目定位、目录职责与开发规范
 - [布局体系](./layout.md)：布局约定与无动画约定
 - [样式来源与 class 契约](./style-binding.md)：`tpl-*`、`vg-*`、`icon-*` 的来源
+- [模板注册与依赖](./template-registration.md)：`registerTemplateSet`、依赖表与动态模板
 - [JSR 发布](./publishing.md)：发布流程、评分项与入口文档要求
 - [skills](../../skills/README.md)：开发过程中的预览与验证、模板不写内联样式

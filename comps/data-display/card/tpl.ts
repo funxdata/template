@@ -11,7 +11,8 @@ export const tpl_media_card = `
     <div class="tpl-card-tools<%= inlineActions ? ' tpl-card-tools-inline' : '' %>">
       <% if (inlineActions) { %>
         <% actions.forEach(function(action){ %>
-          <%~ include("tpl_action", action) %>
+          <% var actionCls = 'tpl-card-action' + (action.className ? ' ' + action.className : ''); %>
+          <%~ include("tpl_action", Object.assign({}, action, { className: actionCls })) %>
         <% }) %>
       <% } else { %>
         <div class="vg-dropdowns">

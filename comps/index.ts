@@ -6,7 +6,7 @@
 import { message } from "./feedback/message/index.ts";
 import { formatfileSize } from "./utils/formate/size.ts";
 import { DxDate } from "./utils/formate/date.ts";
-import { pagination } from "./navigation/pagination/index.ts";
+import { pagination, tpl_pagination } from "./navigation/pagination/index.ts";
 import { select_option } from "./forms/select/index.ts";
 import { loading_tpl } from "../element/loading/index.ts";
 import { DialogBox, DialogPreview, openDialog } from "./feedback/dialog/index.ts";
@@ -114,12 +114,18 @@ import { tpl_tooltip } from "../element/tooltip/index.ts";
 import { tpl_video } from "../element/video/index.ts";
 import { tpl_rate } from "../element/rate/index.ts";
 import { tpl_statistic } from "./data-display/statistic/tpl.ts";
+import {
+  tpl_alert,
+  tpl_page_error,
+  tpl_page_loading,
+} from "./feedback/state/tpl.ts";
 
 export {
   message,
   formatfileSize,
   DxDate,
   pagination,
+  tpl_pagination,
   select_option,
   loading_tpl,
   DialogBox,
@@ -199,6 +205,10 @@ export {
   tpl_video,
   tpl_rate,
   tpl_statistic,
+  // 通用状态
+  tpl_page_loading,
+  tpl_page_error,
+  tpl_alert,
   // 聊天
   tpl_chat_thread,
   tpl_chat_thread_header,

@@ -57,6 +57,7 @@ data 就是它的 `it`。
 | dialog | [`dialog.md`](./dialog.md) |
 | drawer | [`drawer.md`](./drawer.md) |
 | message | [`message.md`](./message.md) |
+| state | [`state.md`](./state.md) |
 
 ### Chat 聊天
 

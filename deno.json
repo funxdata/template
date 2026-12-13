@@ -1,12 +1,13 @@
 {
     "name": "@funxdata/template",
-    "version": "0.1.20",
+    "version": "0.2.0",
     "description": "基于 Deno + @funxdata/pages 的前端结构模板与组件规范库",
     "license": "MIT",
     "exports": {
       "./uiele":"./element/index.ts",
       "./uicomps":"./comps/index.ts",
       "./uitpl":"./template/index.ts",
+      "./templates":"./comps/registry.ts",
       "./uieletypes":"./types/element.ts",
       "./uicompstypes":"./types/comps.ts",
       "./uipagetypes":"./types/page.ts",
@@ -23,7 +24,8 @@
             "index.html",
             ".prettierrc",
             "plugin",
-            "src"
+            "src",
+            "tests"
         ]
     },
     "lint": {
@@ -34,7 +36,9 @@
     "tasks": {
         "view": "deno run --allow-sys --allow-net --allow-read  --allow-run --allow-env --allow-ffi jsr:@funxdata/toolkit/view",
         "pack":"deno run --allow-net --allow-read --allow-write --allow-env --allow-ffi --allow-run jsr:@funxdata/toolkit/pack",
-        "release":"deno run --allow-net --allow-read  --allow-run --allow-ffi --allow-env --allow-sys jsr:@funxdata/toolkit/release"
+        "release":"deno run --allow-net --allow-read  --allow-run --allow-ffi --allow-env --allow-sys jsr:@funxdata/toolkit/release",
+        "test": "deno test -A tests/",
+        "check:classes": "deno run -A src/check-class-contract.ts"
     },
     "imports": {
         "@/": "./",

@@ -20,3 +20,11 @@ export const pagination: string = `
     <span class="number">合计<span id="pagination_amount"><%= it.amount %></span>页</span>
 </div>
 `;
+
+/**
+ * 分页模板的注册名。
+ *
+ * `tpl_page_toolbar` 与 `list_tpl` 通过 `include("tpl_pagination", ...)` 引用，
+ * 因此注册名必须与模板本体一起导出，避免下游只拿到 `pagination` 而报模板缺失。
+ */
+export const tpl_pagination: string = pagination;

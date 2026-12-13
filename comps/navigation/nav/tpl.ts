@@ -76,12 +76,21 @@ export const tpl_breadcrumbs = `
 </ul>
 `;
 
-/** 兼容旧项目的 vg-tabs 标签页。 */
+/** 兼容旧项目的 vg-tabs 标签页：保留 vg-tabs-li / select，内部输出 tab 语义。 */
 export const tpl_vg_tabs = `
-<ul class="vg-tabs<%= it.className ? ' ' + it.className : '' %>"<%= it.id ? ' id="' + it.id + '"' : '' %>>
+<ul class="vg-tabs<%= it.className ? ' ' + it.className : '' %>"<%= it.id ? ' id="' + it.id + '"' : '' %> role="tablist">
   <% ;(it.items || []).forEach(function(item){ %>
     <li class="vg-tabs-li<%= item.active ? ' select' : '' %>"<%= item.key ? ' data-tab="' + item.key + '"' : '' %>>
-      <% if (item.href) { %><a href="<%= item.href %>"><%= item.title %></a><% } else { %><%= item.title %><% } %>
+      <% if (item.href) { %>
+        <a href="<%= item.href %>"
+           role="tab"
+           aria-selected="<%= item.active ? 'true' : 'false' %>"<% if (item.disabled) { %> aria-disabled="true" tabindex="-1"<% } %>><%= item.title %></a>
+      <% } else { %>
+        <button type="button"
+                class="vg-tabs-btn"
+                role="tab"
+                aria-selected="<%= item.active ? 'true' : 'false' %>"<%= item.disabled ? ' disabled' : '' %>><%= item.title %></button>
+      <% } %>
     </li>
   <% }) %>
 </ul>

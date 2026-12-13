@@ -21,13 +21,13 @@ deno run -A src/check-class-contract.ts
 
 | 类名 | 输出模板 | 样式归属 | 状态 | 备注 |
 | --- | --- | --- | --- | --- |
-| `is-end` | `comps/layout/shell/tpl.ts` | stylesheet | 待补/可移除：发送按钮右对齐 |
-| `set-avatar` | `comps/forms/form/tpl.ts` | stylesheet | 待补：独立头像尺寸 |
-| `tpl-aside-extra` | `comps/navigation/nav/tpl.ts` | stylesheet | 待补：贴底/分隔线 |
-| `tpl-card-action` | `comps/data-display/card/tpl.ts` | stylesheet | 待定：文字操作按钮 |
-| `tpl-card-tools-inline` | `comps/data-display/card/tpl.ts` | stylesheet | 待补：static 布局、opacity:1 |
-| `vg-menus` | `comps/navigation/menus/tpl.ts` | stylesheet | 待补：ul reset |
-| `vg-tabs-btn` | `comps/navigation/nav/tpl.ts` | stylesheet | 待补：按钮重置与 disabled |
+| `is-end` | `comps/layout/shell/tpl.ts` | stylesheet | 已覆盖（stylesheet 1.2.11） |
+| `set-avatar` | `comps/forms/form/tpl.ts` | stylesheet | 已覆盖（stylesheet 1.2.11） |
+| `tpl-aside-extra` | `comps/navigation/nav/tpl.ts` | stylesheet | 已覆盖（stylesheet 1.2.11） |
+| `tpl-card-action` | `comps/data-display/card/tpl.ts` | stylesheet | 已覆盖（stylesheet 1.2.11） |
+| `tpl-card-tools-inline` | `comps/data-display/card/tpl.ts` | stylesheet | 已覆盖（stylesheet 1.2.11） |
+| `vg-menus` | `comps/navigation/menus/tpl.ts` | stylesheet | 已覆盖（stylesheet 1.2.11） |
+| `vg-tabs-btn` | `comps/navigation/nav/tpl.ts` | stylesheet | 已覆盖（stylesheet 1.2.11） |
 
 ## 结构类（`tpl-*`）
 
@@ -39,7 +39,7 @@ deno run -A src/check-class-contract.ts
 | `tpl-alert-title` | `comps/feedback/state/tpl.ts` | 已登记 |
 | `tpl-app` | `template/app/index.ts` | 已登记 |
 | `tpl-app-main` | `template/app/index.ts` | 已登记 |
-| `tpl-aside-extra` | `comps/navigation/nav/tpl.ts` | 待补 |
+| `tpl-aside-extra` | `comps/navigation/nav/tpl.ts` | 已覆盖（stylesheet 1.2.11） |
 | `tpl-aside-footer` | `comps/navigation/nav/tpl.ts` | 已登记 |
 | `tpl-aside-item-icon` | `comps/navigation/nav/tpl.ts` | 已登记 |
 | `tpl-aside-item-title` | `comps/navigation/nav/tpl.ts` | 已登记 |
@@ -186,7 +186,7 @@ deno run -A src/check-class-contract.ts
 | `vg-input` | `comps/chat/thread/list.ts`, `comps/feedback/dialog/extra.ts`, `comps/feedback/dialog/tpl.ts` 等 | 已登记 |
 | `vg-input-group` | `comps/feedback/dialog/extra.ts` | 已登记 |
 | `vg-main-doc` | `comps/layout/main/tpl.ts` | 已登记 |
-| `vg-menus` | `comps/navigation/menus/tpl.ts` | 待补 |
+| `vg-menus` | `comps/navigation/menus/tpl.ts` | 已覆盖（stylesheet 1.2.11） |
 | `vg-module-steps` | `comps/layout/module/tpl.ts` | 已登记 |
 | `vg-module-steps-body` | `comps/layout/module/tpl.ts` | 已登记 |
 | `vg-module-steps-button` | `comps/layout/module/tpl.ts` | 已登记 |
@@ -207,7 +207,7 @@ deno run -A src/check-class-contract.ts
 | `vg-tables-body` | `comps/data-display/table/tpl.ts` | 已登记 |
 | `vg-tables-header` | `comps/data-display/table/tpl.ts` | 已登记 |
 | `vg-tabs` | `comps/forms/form/tpl.ts` | 已登记 |
-| `vg-tabs-btn` | `comps/navigation/nav/tpl.ts` | 待补 |
+| `vg-tabs-btn` | `comps/navigation/nav/tpl.ts` | 已覆盖（stylesheet 1.2.11） |
 | `vg-tabs-li` | `comps/forms/form/tpl.ts` | 已登记 |
 | `vg-textarea` | `comps/forms/form/tpl.ts` | 已登记 |
 | `vg-textarea-value` | `comps/chat/composer/index.ts`, `comps/chat/message/edit-composer.ts`, `comps/forms/form/tpl.ts` | 已登记 |
@@ -250,7 +250,7 @@ deno run -A src/check-class-contract.ts
 | 类名 | 输出位置 | 状态 |
 | --- | --- | --- |
 | `avatar-size-sm` | `comps/chat/message/index.ts`, `comps/data-display/card/tpl.ts` | 已登记 |
-| `set-avatar` | `comps/forms/form/tpl.ts` | 待补 |
+| `set-avatar` | `comps/forms/form/tpl.ts` | 已覆盖（stylesheet 1.2.11） |
 | `set-scrollbar` | `comps/chat/input/tpl.ts`, `comps/chat/thread/index.ts`, `comps/feedback/drawer/tpl.ts` | 已登记 |
 
 ## 原子类与工具类
@@ -325,7 +325,7 @@ deno run -A src/check-class-contract.ts
 | `icons` | `comps/navigation/menus/tpl.ts` | 已登记 |
 | `input-size-lg` | `comps/forms/form/tpl.ts` | 已登记 |
 | `input-size-sm` | `comps/chat/thread/list.ts` | 已登记 |
-| `is-end` | `comps/layout/shell/tpl.ts` | 待补 |
+| `is-end` | `comps/layout/shell/tpl.ts` | 已覆盖（stylesheet 1.2.11） |
 | `items-center` | `comps/chat/composer/index.ts`, `comps/chat/message/action-bar.ts`, `comps/chat/message/attachment.ts` 等 | 已登记 |
 | `justify-between` | `comps/chat/composer/index.ts`, `comps/chat/message/tool-call.ts`, `comps/chat/thread/header.ts` 等 | 已登记 |
 | `justify-center` | `comps/chat/input/tpl.ts`, `comps/chat/thread/welcome.ts`, `template/exception/index.ts` 等 | 已登记 |

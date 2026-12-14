@@ -410,3 +410,200 @@ Deno.test("registerTemplateSet 对未定义模板抛出带名字的错误", () =
     "模板未定义",
   );
 });
+
+Deno.test("所有模板渲染结果不含被转义的属性片段", () => {
+  for (const name of Object.keys(templates)) {
+    const html = tpl.renderString(
+      `<%~ include("${name}", it) %>`,
+      fixtureFor(name),
+    );
+    assert(
+      !html.includes('="&quot;'),
+      `${name} 输出含属性片段转义（="&quot;）`,
+    );
+  }
+});
+
+Deno.test("tpl_vg_tabs 的 id 与 data-tab 不被转义", () => {
+  const html = tpl.renderString(
+    `<%~ include("tpl_vg_tabs", it) %>`,
+    {
+      id: "setting_tab",
+      items: [{ key: "base", href: "?categories=base", title: "基础" }],
+    },
+  );
+  assert(html.includes('id="setting_tab"'));
+  assert(html.includes('data-tab="base"'));
+  assert(!html.includes("&quot;"));
+});
+
+Deno.test("动态 id / data-* / uuid 属性按原值输出", () => {
+  const cases: Array<[string, Record<string, unknown>, string[]]> = [
+    [
+      "tpl_chat_message",
+      { role: "user", content: "内容", id: "m1" },
+      ['data-message-id="m1"'],
+    ],
+    [
+      "tpl_media_card",
+      {
+        id: "1",
+        name: "素材",
+        actions: [{ key: "rename", title: "重命名", id: "act1" }],
+        actionsLayout: "dropdown",
+      },
+      ['data-action="rename"', 'id="act1"'],
+    ],
+    [
+      "tpl_project_card_v2",
+      { uuid: "p1", name: "项目" },
+      ['uuid="p1"'],
+    ],
+    [
+      "tpl_file_card",
+      {
+        uuid: "f1",
+        name: "文件",
+        actions: [{ key: "rename", title: "重命名" }],
+      },
+      ['uuid="f1"', 'data-action="rename"'],
+    ],
+    [
+      "tpl_table",
+      {
+        id: "t1",
+        columns: [{ title: "列" }],
+        rows: [
+          {
+            uuid: "r1",
+            cells: [{ text: "值" }],
+            actions: [{ key: "edit", title: "编辑" }],
+          },
+        ],
+      },
+      ['id="t1"', 'data-uuid="r1"', 'data-action="edit"'],
+    ],
+    [
+      "tpl_dropdown",
+      { menuId: "menu", trigger: "更多", items: [] },
+      ['aria-controls="menu"', 'id="menu"'],
+    ],
+    [
+      "tpl_field_input",
+      { name: "n", value: "旧值" },
+      ['value="旧值"'],
+    ],
+    [
+      "tpl_module_steps",
+      { key: "step", steps: [], current: 0 },
+      ['id="step"'],
+    ],
+    [
+      "tpl_avatar",
+      { href: "/u", alt: "头像", src: "/a.png" },
+      ['href="/u"', 'aria-label="头像"'],
+    ],
+    [
+      "tpl_model3d",
+      { label: "模型" },
+      ['aria-label="模型"'],
+    ],
+    [
+      "tpl_tooltip",
+      { id: "tip", content: "提示", position: "top", trigger: "<b>触发</b>" },
+      ['id="tip"'],
+    ],
+    [
+      "tpl_video",
+      { src: "/v.mp4", poster: "/p.png", label: "视频" },
+      ['poster="/p.png"', 'aria-label="视频"'],
+    ],
+  ];
+
+  for (const [name, data, expectedList] of cases) {
+    const html = tpl.renderString(`<%~ include("${name}", it) %>`, data);
+    for (const expected of expectedList) {
+      assert(html.includes(expected), `${name} 缺少 ${expected}`);
+    }
+    assert(!html.includes('="&quot;'), `${name} 输出含属性片段转义`);
+  }
+});
+
+Deno.test("属性值中的引号只转义值，不转义整段属性", () => {
+  const tabs = tpl.renderString(
+    `<%~ include("tpl_vg_tabs", it) %>`,
+    { id: 'a"b', items: [{ key: 'k"1', title: "A" }] },
+  );
+  assert(tabs.includes('id="a&quot;b"'));
+  assert(tabs.includes('data-tab="k&quot;1"'));
+  assert(!tabs.includes('="&quot;'));
+
+  const message = tpl.renderString(
+    `<%~ include("tpl_chat_message", it) %>`,
+    { role: "user", content: "内容", id: 'a"b' },
+  );
+  assert(message.includes('data-message-id="a&quot;b"'));
+  assert(!message.includes('="&quot;'));
+
+  const input = tpl.renderString(
+    `<%~ include("tpl_field_input", it) %>`,
+    { name: "n", value: 'a"b' },
+  );
+  assert(input.includes('value="a&quot;b"'));
+  assert(!input.includes('="&quot;'));
+
+  const dropdown = tpl.renderString(
+    `<%~ include("tpl_dropdown", it) %>`,
+    { menuId: 'm"1', trigger: "更多", items: [] },
+  );
+  assert(dropdown.includes('aria-controls="m&quot;1"'));
+  assert(dropdown.includes('id="m&quot;1"'));
+  assert(!dropdown.includes('="&quot;'));
+});
+
+Deno.test("静态 aria-* 属性片段不被转义", () => {
+  const listItem = tpl.renderString(
+    `<%~ include("tpl_chat_thread_list_item", it) %>`,
+    { id: "t1", title: "会话", active: true },
+  );
+  assert(listItem.includes('aria-current="page"'));
+
+  const header = tpl.renderString(
+    `<%~ include("tpl_header", it) %>`,
+    { nav: [{ title: "首页", href: "/", active: true }] },
+  );
+  assert(header.includes('aria-current="page"'));
+
+  const drawer = tpl.renderString(
+    `<%~ include("tpl_drawer", it) %>`,
+    { title: "抽屉", open: false, body: "内容" },
+  );
+  assert(drawer.includes('aria-hidden="true"'));
+
+  const menus = tpl.renderString(
+    `<%~ include("tpl_menus", it) %>`,
+    { items: [{ title: "首页", href: "/", active: true }] },
+  );
+  assert(menus.includes('aria-current="page"'));
+
+  const accordion = tpl.renderString(
+    `<%~ include("tpl_accordion", it) %>`,
+    {
+      key: "acc",
+      items: [{ title: "标题", disabled: true, content: "内容" }],
+    },
+  );
+  assert(accordion.includes('aria-disabled="true"'));
+
+  const steps = tpl.renderString(
+    `<%~ include("tpl_module_steps", it) %>`,
+    { steps: [{ title: "步骤一" }], current: 0 },
+  );
+  assert(steps.includes('aria-current="step"'));
+
+  const openFolder = tpl.renderString(
+    `<%~ include("tpl_open_folder", it) %>`,
+    { canGoUp: false, path: [], actions: [] },
+  );
+  assert(openFolder.includes('aria-disabled="true"'));
+});

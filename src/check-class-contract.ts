@@ -23,6 +23,8 @@ const SKIP_FILES = new Set(["comps/registry.ts"]);
 export type ClassContractResult = {
   /** 类名 → 输出该类的模板文件（相对仓库根） */
   classes: Map<string, Set<string>>;
+  /** 动态片段中的 class token（`<%= ... %>` / `<% ... %>` 内的字符串字面量） */
+  dynamicClasses: Set<string>;
   /** 已登记但未在模板中出现过的类 */
   stale: Set<string>;
   /** 模板输出但未登记的类 */
@@ -31,8 +33,9 @@ export type ClassContractResult = {
   missingInCss: string[];
 };
 
-const DYNAMIC_RE = /<%[\s\S]*?%>/g;
-const CLASS_RE = /class\s*=\s*(["'])([^"']*)\1/g;
+const TAG_RE = /<%[\s\S]*?%>/g;
+const STRING_RE = /'([^'\\]*(?:\\.[^'\\]*)*)'|"([^"\\]*(?:\\.[^"\\]*)*)"/g;
+const CLASS_RE = /class\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
 const TOKEN_RE = /^[A-Za-z_][\w-]*$/;
 
 async function collectFiles(dir: string): Promise<string[]> {
@@ -50,15 +53,41 @@ async function collectFiles(dir: string): Promise<string[]> {
   return files;
 }
 
+function isClassToken(token: string): boolean {
+  // 以 `-` 结尾的 token 是动态拼接的前缀（如 `btn-size-<%= ... %>`），不算完整类名。
+  return TOKEN_RE.test(token) && !token.endsWith("-");
+}
+
 /** 从 class 属性值中提取静态 class（丢弃 `<% ... %>` 动态片段）。 */
 export function staticClasses(value: string): string[] {
   const result: string[] = [];
-  for (const part of value.split(DYNAMIC_RE)) {
+  for (const part of value.split(TAG_RE)) {
     for (const raw of part.split(/\s+/)) {
       const token = raw.trim();
       if (!token) continue;
-      if (!TOKEN_RE.test(token)) continue;
+      if (!isClassToken(token)) continue;
       result.push(token);
+    }
+  }
+  return result;
+}
+
+/**
+ * 从模板的 `<% ... %>` 动态片段中提取字符串字面量里的 class token。
+ *
+ * 例如 `class="tpl-card-tools<%= inline ? ' tpl-card-tools-inline' : '' %>"`
+ * 与 `<% var cls = 'tpl-card-action' + ... %>` 中的动态类都会被识别。
+ * 仅用于判断已登记类是否有动态输出，不参与“未登记类”检查。
+ */
+export function dynamicClasses(source: string): Set<string> {
+  const result = new Set<string>();
+  for (const tag of source.matchAll(TAG_RE)) {
+    for (const match of tag[0].matchAll(STRING_RE)) {
+      const literal = match[1] ?? match[2] ?? "";
+      for (const raw of literal.split(/\s+/)) {
+        const token = raw.trim();
+        if (token && isClassToken(token)) result.add(token);
+      }
     }
   }
   return result;
@@ -78,14 +107,17 @@ async function readRegistered(): Promise<Set<string>> {
 /** 扫描模板并比对 class 契约。 */
 export async function scanClassContract(): Promise<ClassContractResult> {
   const classes = new Map<string, Set<string>>();
+  const dynamic = new Set<string>();
 
   for (const dirName of SCAN_DIRS) {
     const files = await collectFiles(join(ROOT, dirName));
     for (const file of files) {
       const source = await Deno.readTextFile(file);
       const rel = relative(ROOT, file).replaceAll("\\", "/");
+      for (const className of dynamicClasses(source)) dynamic.add(className);
       for (const match of source.matchAll(CLASS_RE)) {
-        for (const className of staticClasses(match[2])) {
+        const value = match[1] ?? match[2] ?? "";
+        for (const className of staticClasses(value)) {
           if (!classes.has(className)) classes.set(className, new Set());
           classes.get(className)!.add(rel);
         }
@@ -101,7 +133,9 @@ export async function scanClassContract(): Promise<ClassContractResult> {
 
   const stale = new Set<string>();
   for (const className of registered) {
-    if (!classes.has(className)) stale.add(className);
+    if (!classes.has(className) && !dynamic.has(className)) {
+      stale.add(className);
+    }
   }
 
   const missingInCss: string[] = [];
@@ -113,7 +147,7 @@ export async function scanClassContract(): Promise<ClassContractResult> {
     }
   }
 
-  return { classes, stale, unregistered, missingInCss };
+  return { classes, dynamicClasses: dynamic, stale, unregistered, missingInCss };
 }
 
 function formatSources(sources: Set<string>): string {

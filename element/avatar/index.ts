@@ -16,8 +16,8 @@ export type AvatarData = {
 export const tpl_avatar = `
 <% var tag = it.href ? 'a' : 'span'; %>
 <<%= tag %> class="vg-avatar<%= it.size ? ' ' + it.size : '' %>"
-   <%= it.href ? 'href="' + it.href + '"' : '' %>
-   <%= it.alt ? 'aria-label="' + it.alt + '"' : '' %>>
+   <% if (it.href) { %>href="<%= it.href %>"<% } %>
+   <% if (it.alt) { %>aria-label="<%= it.alt %>"<% } %>>
   <% if (it.src) { %>
     <img class="vg-avatar-bg" src="<%= it.src %>" alt="<%= it.alt || '' %>">
   <% } else { %>

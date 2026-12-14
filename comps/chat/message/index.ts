@@ -1,7 +1,7 @@
 /** tpl_chat_message */
 export const tpl_chat_message = `
 <div class="flex <%= it.role === 'user' ? 'justify-end' : 'justify-start' %>">
-  <article class="tpl-chat-message flex flex-col gap-2" data-role="<%= it.role %>"<%= it.id ? ' data-message-id="' + it.id + '"' : '' %>>
+  <article class="tpl-chat-message flex flex-col gap-2" data-role="<%= it.role %>"<% if (it.id) { %> data-message-id="<%= it.id %>"<% } %>>
     <div class="flex items-center gap-2">
       <% if (it.avatar) { %>
         <img class="vg-avatar avatar-size-sm" src="<%= it.avatar %>" alt="<%= it.name || it.role %>">

@@ -74,7 +74,7 @@ export const tpl_table_setting = `
 export const tpl_table = `
 <% var rows = it.rows || []; %>
 <% var showActions = it.showActions !== false && rows.some(function(row){ return row.actions && row.actions.length; }); %>
-<div class="vg-tables rowcolumn flex-auto"<%= it.id ? ' id="' + it.id + '"' : '' %>>
+<div class="vg-tables rowcolumn flex-auto"<% if (it.id) { %> id="<%= it.id %>"<% } %>>
   <div class="vg-tables-header">
     <% ;(it.columns || []).forEach(function(column){ %>
       <div class="tables-col<%= column.width ? ' ' + column.width : '' %><%= column.className ? ' ' + column.className : '' %>"><%= column.title %></div>
@@ -87,7 +87,7 @@ export const tpl_table = `
         <div class="p-20 color-gray-500"><%= it.empty || '暂无数据' %></div>
       <% } else { %>
         <% rows.forEach(function(row){ %>
-          <div class="tables-row"<%= row.uuid ? ' data-uuid="' + row.uuid + '"' : '' %>>
+          <div class="tables-row"<% if (row.uuid) { %> data-uuid="<%= row.uuid %>"<% } %>>
             <% ;(row.cells || []).forEach(function(cell){ %>
               <div class="tables-col<%= cell.className ? ' ' + cell.className : '' %>">
                 <div class="flex-auto row align-center color-gray-800">
@@ -110,7 +110,7 @@ export const tpl_table = `
                   <ul class="vg-dropdowns-content" style="max-width:40px;">
                     <% ;(row.actions || []).forEach(function(action){ %>
                       <li class="vg-dropdowns-li<%= action.danger ? ' deletetxt' : '' %>"
-                          <%= action.key ? 'data-action="' + action.key + '"' : '' %>>
+                          <% if (action.key) { %>data-action="<%= action.key %>"<% } %>>
                         <% if (action.href) { %><a href="<%= action.href %>"><%= action.title %></a><% } else { %><%= action.title %><% } %>
                       </li>
                     <% }) %>

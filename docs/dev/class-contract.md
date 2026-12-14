@@ -17,6 +17,10 @@ deno run -A src/check-class-contract.ts
 脚本会扫描 `comps/**/*.ts` 与 `template/**/*.ts` 中 `class="..."` 的静态 token（剔除 `<% ... %>` 动态片段），
 检查是否登记在本表；未登记类会导致命令以非 0 退出。
 
+动态拼接的类（如 `class="tpl-card-tools<%= ... ? ' tpl-card-tools-inline' : '' %>"` 或
+`<% var cls = 'tpl-card-action' + ... %>`）由 `<% ... %>` 片段中的字符串字面量识别，
+用于避免“登记但模板未输出”的误报。以 `-` 结尾的片段（如 `btn-size-`）视为动态前缀，不参与校验。
+
 ## 已知缺口
 
 | 类名 | 输出模板 | 样式归属 | 状态 | 备注 |
@@ -24,8 +28,8 @@ deno run -A src/check-class-contract.ts
 | `is-end` | `comps/layout/shell/tpl.ts` | stylesheet | 已覆盖（stylesheet 1.2.11） |
 | `set-avatar` | `comps/forms/form/tpl.ts` | stylesheet | 已覆盖（stylesheet 1.2.11） |
 | `tpl-aside-extra` | `comps/navigation/nav/tpl.ts` | stylesheet | 已覆盖（stylesheet 1.2.11） |
-| `tpl-card-action` | `comps/data-display/card/tpl.ts` | stylesheet | 已覆盖（stylesheet 1.2.11） |
-| `tpl-card-tools-inline` | `comps/data-display/card/tpl.ts` | stylesheet | 已覆盖（stylesheet 1.2.11） |
+| `tpl-card-action` | `comps/data-display/card/tpl.ts` | stylesheet | 已覆盖（stylesheet 1.2.11，动态输出） |
+| `tpl-card-tools-inline` | `comps/data-display/card/tpl.ts` | stylesheet | 已覆盖（stylesheet 1.2.11，动态输出） |
 | `vg-menus` | `comps/navigation/menus/tpl.ts` | stylesheet | 已覆盖（stylesheet 1.2.11） |
 | `vg-tabs-btn` | `comps/navigation/nav/tpl.ts` | stylesheet | 已覆盖（stylesheet 1.2.11） |
 
@@ -33,14 +37,20 @@ deno run -A src/check-class-contract.ts
 
 | 类名 | 输出位置 | 状态 |
 | --- | --- | --- |
+| `tpl-add-card` | `comps/data-display/card/tpl.ts` | 已登记 |
+| `tpl-add-card-icon` | `comps/data-display/card/tpl.ts` | 已登记 |
 | `tpl-add-card-text` | `comps/data-display/card/tpl.ts` | 已登记 |
+| `tpl-alert` | `comps/feedback/state/tpl.ts` | 已登记 |
 | `tpl-alert-body` | `comps/feedback/state/tpl.ts` | 已登记 |
 | `tpl-alert-desc` | `comps/feedback/state/tpl.ts` | 已登记 |
+| `tpl-alert-icon` | `comps/feedback/state/tpl.ts` | 已登记 |
 | `tpl-alert-title` | `comps/feedback/state/tpl.ts` | 已登记 |
 | `tpl-app` | `template/app/index.ts` | 已登记 |
+| `tpl-app-aside` | `comps/navigation/nav/tpl.ts` | 已登记 |
 | `tpl-app-main` | `template/app/index.ts` | 已登记 |
 | `tpl-aside-extra` | `comps/navigation/nav/tpl.ts` | 已覆盖（stylesheet 1.2.11） |
 | `tpl-aside-footer` | `comps/navigation/nav/tpl.ts` | 已登记 |
+| `tpl-aside-item` | `comps/navigation/nav/tpl.ts` | 已登记 |
 | `tpl-aside-item-icon` | `comps/navigation/nav/tpl.ts` | 已登记 |
 | `tpl-aside-item-title` | `comps/navigation/nav/tpl.ts` | 已登记 |
 | `tpl-aside-logo` | `comps/navigation/nav/tpl.ts` | 已登记 |
@@ -62,6 +72,7 @@ deno run -A src/check-class-contract.ts
 | `tpl-chat-action-bar` | `comps/chat/message/action-bar.ts`, `comps/chat/message/index.ts` | 已登记 |
 | `tpl-chat-attachment` | `comps/chat/message/attachment.ts` | 已登记 |
 | `tpl-chat-branch-picker` | `comps/chat/message/branch-picker.ts` | 已登记 |
+| `tpl-chat-bubble` | `comps/chat/message/index.ts` | 已登记 |
 | `tpl-chat-code` | `comps/chat/message/part.ts` | 已登记 |
 | `tpl-chat-composer` | `comps/chat/composer/index.ts` | 已登记 |
 | `tpl-chat-edit-composer` | `comps/chat/message/edit-composer.ts` | 已登记 |
@@ -74,13 +85,16 @@ deno run -A src/check-class-contract.ts
 | `tpl-chat-suggestions` | `comps/chat/composer/suggestions.ts` | 已登记 |
 | `tpl-chat-thread` | `comps/chat/thread/index.ts` | 已登记 |
 | `tpl-chat-thread-header` | `comps/chat/thread/header.ts` | 已登记 |
+| `tpl-chat-thread-item` | `comps/chat/thread/list-item.ts` | 已登记 |
 | `tpl-chat-thread-list` | `comps/chat/thread/list.ts` | 已登记 |
 | `tpl-chat-tool-call` | `comps/chat/message/tool-call.ts` | 已登记 |
 | `tpl-chat-welcome` | `comps/chat/thread/welcome.ts` | 已登记 |
 | `tpl-empty` | `comps/layout/page/tpl.ts` | 已登记 |
 | `tpl-empty-desc` | `comps/layout/page/tpl.ts` | 已登记 |
+| `tpl-empty-icon` | `comps/layout/page/tpl.ts` | 已登记 |
 | `tpl-empty-title` | `comps/layout/page/tpl.ts` | 已登记 |
 | `tpl-form-row` | `comps/forms/form/tpl.ts` | 已登记 |
+| `tpl-grid` | `comps/data-display/card/tpl.ts`, `template/material/index.ts`, `template/project/index.ts`, `template/setting/index.ts`, `template/workspace/index.ts` | 已登记 |
 | `tpl-input` | `comps/forms/form/tpl.ts`, `comps/layout/page/tpl.ts` | 已登记 |
 | `tpl-input-label` | `comps/forms/form/tpl.ts` | 已登记 |
 | `tpl-input-row` | `comps/forms/form/tpl.ts` | 已登记 |
@@ -115,17 +129,20 @@ deno run -A src/check-class-contract.ts
 | `tpl-state` | `comps/feedback/state/tpl.ts` | 已登记 |
 | `tpl-state-desc` | `comps/feedback/state/tpl.ts` | 已登记 |
 | `tpl-state-error` | `comps/feedback/state/tpl.ts` | 已登记 |
+| `tpl-state-icon` | `comps/feedback/state/tpl.ts` | 已登记 |
 | `tpl-state-loading` | `comps/feedback/state/tpl.ts` | 已登记 |
 | `tpl-state-spinner` | `comps/feedback/state/tpl.ts` | 已登记 |
 | `tpl-state-title` | `comps/feedback/state/tpl.ts` | 已登记 |
 | `tpl-tabs` | `comps/navigation/nav/tpl.ts` | 已登记 |
 | `tpl-tabs-block` | `template/material/index.ts`, `template/setting/index.ts` | 已登记 |
+| `tpl-tabs-item` | `comps/navigation/nav/tpl.ts` | 已登记 |
 | `tpl-thread` | `comps/layout/shell/tpl.ts` | 已登记 |
 | `tpl-thread-bubble` | `comps/layout/shell/tpl.ts` | 已登记 |
 | `tpl-thread-composer` | `comps/layout/shell/tpl.ts` | 已登记 |
 | `tpl-thread-composer-actions` | `comps/layout/shell/tpl.ts` | 已登记 |
 | `tpl-thread-composer-box` | `comps/layout/shell/tpl.ts` | 已登记 |
 | `tpl-thread-composer-input` | `comps/layout/shell/tpl.ts` | 已登记 |
+| `tpl-thread-message` | `comps/layout/shell/tpl.ts` | 已登记 |
 | `tpl-thread-meta` | `comps/layout/shell/tpl.ts` | 已登记 |
 | `tpl-thread-scroll` | `comps/layout/shell/tpl.ts` | 已登记 |
 | `tpl-thread-stack` | `comps/layout/shell/tpl.ts` | 已登记 |
@@ -138,6 +155,7 @@ deno run -A src/check-class-contract.ts
 | --- | --- | --- |
 | `vg-accordion` | `comps/data-display/accordion/tpl.ts` | 已登记 |
 | `vg-accordion-content` | `comps/data-display/accordion/tpl.ts` | 已登记 |
+| `vg-accordion-li` | `comps/data-display/accordion/tpl.ts` | 已登记 |
 | `vg-accordion-title` | `comps/data-display/accordion/tpl.ts` | 已登记 |
 | `vg-avatar` | `comps/chat/message/index.ts`, `comps/forms/form/tpl.ts`, `comps/navigation/nav/tpl.ts` | 已登记 |
 | `vg-avatar-bg` | `comps/chat/message/index.ts`, `comps/data-display/card/tpl.ts` | 已登记 |
@@ -163,7 +181,9 @@ deno run -A src/check-class-contract.ts
 | `vg-drawers-module` | `comps/forms/form/tpl.ts` | 已登记 |
 | `vg-drawers-module-title` | `comps/forms/form/tpl.ts` | 已登记 |
 | `vg-dropdown` | `comps/forms/dropdown/tpl.ts` | 已登记 |
+| `vg-dropdown-content` | `comps/forms/dropdown/tpl.ts` | 已登记 |
 | `vg-dropdown-divider` | `comps/forms/dropdown/tpl.ts` | 已登记 |
+| `vg-dropdown-li` | `comps/forms/dropdown/tpl.ts` | 已登记 |
 | `vg-dropdown-title` | `comps/forms/dropdown/tpl.ts` | 已登记 |
 | `vg-dropdowns` | `comps/data-display/card/tpl.ts` | 已登记 |
 | `vg-dropdowns-content` | `comps/chat/composer/model-selector.ts`, `comps/data-display/card/tpl.ts`, `comps/data-display/table/tpl.ts` 等 | 已登记 |
@@ -177,6 +197,7 @@ deno run -A src/check-class-contract.ts
 | `vg-headers-doc` | `comps/layout/header/tpl.ts` | 已登记 |
 | `vg-headers-doc-actions` | `comps/layout/header/tpl.ts` | 已登记 |
 | `vg-headers-preview` | `comps/layout/header/tpl.ts` | 已登记 |
+| `vg-headers-preview-container` | `comps/layout/header/tpl.ts` | 已登记 |
 | `vg-headers-preview-logo` | `comps/layout/header/tpl.ts` | 已登记 |
 | `vg-headers-preview-menu-box` | `comps/layout/header/tpl.ts` | 已登记 |
 | `vg-headers-preview-menu-container` | `comps/layout/header/tpl.ts` | 已登记 |
@@ -186,7 +207,10 @@ deno run -A src/check-class-contract.ts
 | `vg-input` | `comps/chat/thread/list.ts`, `comps/feedback/dialog/extra.ts`, `comps/feedback/dialog/tpl.ts` 等 | 已登记 |
 | `vg-input-group` | `comps/feedback/dialog/extra.ts` | 已登记 |
 | `vg-main-doc` | `comps/layout/main/tpl.ts` | 已登记 |
+| `vg-mains` | `comps/layout/main/tpl.ts` | 已登记 |
 | `vg-menus` | `comps/navigation/menus/tpl.ts` | 已覆盖（stylesheet 1.2.11） |
+| `vg-menus-li` | `comps/navigation/menus/tpl.ts` | 已登记 |
+| `vg-message` | `comps/feedback/message/tpl.ts` | 已登记 |
 | `vg-module-steps` | `comps/layout/module/tpl.ts` | 已登记 |
 | `vg-module-steps-body` | `comps/layout/module/tpl.ts` | 已登记 |
 | `vg-module-steps-button` | `comps/layout/module/tpl.ts` | 已登记 |
@@ -201,6 +225,7 @@ deno run -A src/check-class-contract.ts
 | `vg-open-folder-content-header` | `comps/navigation/open-folder/tpl.ts` | 已登记 |
 | `vg-open-folder-content-list` | `comps/navigation/open-folder/tpl.ts` | 已登记 |
 | `vg-paginations` | `comps/data-display/table/tpl.ts` | 已登记 |
+| `vg-paginations-btn` | `comps/navigation/pagination/index.ts` | 已登记 |
 | `vg-paginations-pages` | `comps/navigation/pagination/index.ts` | 已登记 |
 | `vg-statistic` | `comps/data-display/statistic/tpl.ts` | 已登记 |
 | `vg-tables` | `comps/data-display/table/tpl.ts` | 已登记 |
@@ -358,6 +383,7 @@ deno run -A src/check-class-contract.ts
 | `name` | `comps/data-display/accordion/tpl.ts`, `comps/data-display/card/tpl.ts`, `comps/layout/header/tpl.ts` | 已登记 |
 | `names` | `comps/data-display/card/tpl.ts`, `comps/forms/dropdown/tpl.ts` | 已登记 |
 | `nav` | `comps/layout/header/tpl.ts` | 已登记 |
+| `nav-li` | `comps/layout/header/tpl.ts` | 已登记 |
 | `not-bg` | `comps/data-display/card/tpl.ts` | 已登记 |
 | `number` | `comps/navigation/pagination/index.ts` | 已登记 |
 | `outline-none` | `comps/chat/input/tpl.ts` | 已登记 |
@@ -402,5 +428,6 @@ deno run -A src/check-class-contract.ts
 | `tooltip-position-top` | `comps/chat/input/tpl.ts` | 已登记 |
 | `w-105` | `comps/forms/form/tpl.ts`, `template/detail/index.ts` | 已登记 |
 | `w-36` | `comps/chat/input/tpl.ts` | 已登记 |
+| `w-60` | `comps/data-display/table/tpl.ts` | 已登记 |
 | `w-auto` | `comps/chat/input/tpl.ts` | 已登记 |
 | `word-break-all` | `comps/chat/input/tpl.ts` | 已登记 |

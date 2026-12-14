@@ -15,6 +15,6 @@ export type TooltipData = {
 /** 提示：`vg-tooltip` + `tooltip-position-*`，默认依赖 CSS hover/focus 展示。 */
 export const tpl_tooltip = `
 <span class="vg-tooltip tooltip-position-<%= it.position || 'top' %>"
-      <%= it.id ? 'id="' + it.id + '"' : '' %>
+      <% if (it.id) { %>id="<%= it.id %>"<% } %>
       data-tip="<%= it.content %>"><%~ it.trigger %></span>
 `;

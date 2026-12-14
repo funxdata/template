@@ -26,21 +26,21 @@ export const tpl_dropdown = `
           type="button"
           aria-haspopup="menu"
           aria-expanded="<%= it.open ? 'true' : 'false' %>"
-          <%= it.menuId ? 'aria-controls="' + it.menuId + '"' : '' %>>
+          <% if (it.menuId) { %>aria-controls="<%= it.menuId %>"<% } %>>
     <span class="names"><%= it.trigger %></span>
     <i class="vg-icon icon-down" aria-hidden="true"></i>
   </button>
 
   <div class="vg-dropdown-content<%= it.open ? '' : ' hide' %>"
        role="menu"
-       <%= it.menuId ? 'id="' + it.menuId + '"' : '' %>>
+       <% if (it.menuId) { %>id="<%= it.menuId %>"<% } %>>
     <% ;(it.items || []).forEach(function(item){ %>
       <% if (item.dividerBefore) { %><div class="vg-dropdown-divider" role="separator"></div><% } %>
       <button class="vg-dropdown-li<%= item.danger ? ' deletetxt' : '' %><%= item.disabled ? ' disabled' : '' %>"
               type="button"
               role="menuitem"
               data-value="<%= item.value || '' %>"
-              <%= item.disabled ? 'disabled aria-disabled="true"' : '' %>><%= item.label %></button>
+              <% if (item.disabled) { %>disabled aria-disabled="true"<% } %>><%= item.label %></button>
     <% }) %>
   </div>
 </div>

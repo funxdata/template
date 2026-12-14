@@ -18,12 +18,12 @@ export type ModuleStepsData = {
 
 /** 模块步骤条：`vg-module-steps`，与 frame-manager 共用。 */
 export const tpl_module_steps = `
-<div class="vg-module-steps"<%= it.key ? ' id="' + it.key + '"' : '' %>>
+<div class="vg-module-steps"<% if (it.key) { %> id="<%= it.key %>"<% } %>>
   <ol class="vg-module-steps-list">
     <% ;(it.steps || []).forEach(function(step, index){ %>
       <% var state = step.status || (index === it.current ? 'current' : index < it.current ? 'done' : 'todo'); %>
       <li class="vg-module-steps-item <%= state %>"
-          <%= state === 'current' ? 'aria-current="step"' : '' %>>
+          <% if (state === 'current') { %>aria-current="step"<% } %>>
         <span class="vg-module-steps-index"><%= index + 1 %></span>
         <span class="vg-module-steps-title"><%= step.title %></span>
       </li>

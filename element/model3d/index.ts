@@ -12,7 +12,7 @@ export type Model3DData = {
 
 /** 3D 容器：只负责外层结构与加载/降级占位，不引入 3D 运行时。 */
 export const tpl_model3d = `
-<div class="vg-model3d"<%= it.label ? ' aria-label="' + it.label + '"' : '' %>>
+<div class="vg-model3d"<% if (it.label) { %> aria-label="<%= it.label %>"<% } %>>
   <% if (it.loading) { %>
     <div class="vg-model3d-loading">
       <i class="vg-icon icon-anew icon-spin" aria-hidden="true"></i>

@@ -26,7 +26,7 @@ export const tpl_accordion = `
            tabindex="<%= item.disabled ? -1 : 0 %>"
            aria-expanded="<%= item.open ? 'true' : 'false' %>"
            aria-controls="<%= panelId %>"
-           <%= item.disabled ? 'aria-disabled="true"' : '' %>>
+           <% if (item.disabled) { %>aria-disabled="true"<% } %>>
         <span class="name"><%= item.title %></span>
         <i class="vg-icon icon-down" aria-hidden="true"></i>
       </div>

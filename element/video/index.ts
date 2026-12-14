@@ -21,8 +21,8 @@ export const tpl_video = `
   <video class="video-js"
          <%= it.controls !== false ? 'controls' : '' %>
          preload="metadata"
-         <%= it.poster ? 'poster="' + it.poster + '"' : '' %>
-         <%= it.label ? 'aria-label="' + it.label + '"' : '' %>>
+         <% if (it.poster) { %>poster="<%= it.poster %>"<% } %>
+         <% if (it.label) { %>aria-label="<%= it.label %>"<% } %>>
     <source src="<%= it.src %>">
     <% ;(it.tracks || []).forEach(function(track){ %>
       <track kind="<%= track.kind || 'captions' %>"

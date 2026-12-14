@@ -12,7 +12,7 @@ export type DrawerData = {
 
 /** 抽屉：遮罩 + 内容容器，关闭由行为层绑定 `data-drawer-close`。 */
 export const tpl_drawer = `
-<div class="vg-drawers-container<%= it.open ? ' select' : '' %>"<%= it.open ? '' : ' aria-hidden="true"' %>>
+<div class="vg-drawers-container<%= it.open ? ' select' : '' %>"<% if (!it.open) { %> aria-hidden="true"<% } %>>
   <div class="vg-drawers" role="dialog" aria-modal="true" tabindex="-1" aria-label="<%= it.title || '抽屉' %>">
     <div class="vg-drawers-header">
       <span><%= it.title || '' %></span>

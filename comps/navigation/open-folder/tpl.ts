@@ -25,7 +25,7 @@ export const tpl_open_folder = `
           <button class="vg-btn btn-size-sm"
                   type="button"
                   data-action="up"
-                  <%= it.canGoUp === false ? 'disabled aria-disabled="true"' : '' %>>
+                  <% if (it.canGoUp === false) { %>disabled aria-disabled="true"<% } %>>
             <i class="vg-icon icon-left" aria-hidden="true"></i>
           </button>
         </div>

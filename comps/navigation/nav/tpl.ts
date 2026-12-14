@@ -78,9 +78,9 @@ export const tpl_breadcrumbs = `
 
 /** 兼容旧项目的 vg-tabs 标签页：保留 vg-tabs-li / select，内部输出 tab 语义。 */
 export const tpl_vg_tabs = `
-<ul class="vg-tabs<%= it.className ? ' ' + it.className : '' %>"<%= it.id ? ' id="' + it.id + '"' : '' %> role="tablist">
+<ul class="vg-tabs<%= it.className ? ' ' + it.className : '' %>"<% if (it.id) { %> id="<%= it.id %>"<% } %> role="tablist">
   <% ;(it.items || []).forEach(function(item){ %>
-    <li class="vg-tabs-li<%= item.active ? ' select' : '' %>"<%= item.key ? ' data-tab="' + item.key + '"' : '' %>>
+    <li class="vg-tabs-li<%= item.active ? ' select' : '' %>"<% if (item.key) { %> data-tab="<%= item.key %>"<% } %>>
       <% if (item.href) { %>
         <a href="<%= item.href %>"
            role="tab"

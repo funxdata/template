@@ -32,7 +32,7 @@ export const tpl_header = `
       <% it.nav.forEach(function(item){ %>
         <a class="nav-li<%= item.active ? ' select' : '' %>"
            href="<%= item.href %>"
-           <%= item.active ? 'aria-current="page"' : '' %>><%= item.title %></a>
+           <% if (item.active) { %>aria-current="page"<% } %>><%= item.title %></a>
       <% }) %>
     </nav>
   <% } %>

@@ -18,7 +18,7 @@ export const tpl_menus = `
     <li class="vg-menus-li<%= item.active ? ' select' : '' %>">
       <a class="menus-bars"
          href="<%= item.href || 'javascript:;' %>"
-         <%= item.active ? 'aria-current="page"' : '' %>>
+         <% if (item.active) { %>aria-current="page"<% } %>>
         <% if (item.icon) { %><i class="vg-icon <%= item.icon %> icons" aria-hidden="true"></i><% } %>
         <span class="text"><%= item.title %></span>
       </a>

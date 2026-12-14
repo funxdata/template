@@ -22,7 +22,7 @@ export const tpl_media_card = `
           <ul class="vg-dropdowns-content hide">
             <% actions.forEach(function(action){ %>
               <li class="vg-dropdowns-li<%= action.variant === 'error' ? ' color-error' : '' %>"
-                  data-action="<%= action.key %>"<%= action.id ? ' id="' + action.id + '"' : '' %><%~ attrs(action.attrs) %>><%= action.title %></li>
+                  data-action="<%= action.key %>"<% if (action.id) { %> id="<%= action.id %>"<% } %><%~ attrs(action.attrs) %>><%= action.title %></li>
             <% }) %>
           </ul>
         </div>
@@ -162,7 +162,7 @@ export const tpl_design_grid = `
 
 /** 旧项目项目卡：vg-cards cards-content-img。 */
 export const tpl_project_card_v2 = `
-<div class="vg-cards cards-content-img"<%= it.uuid ? ' uuid="' + it.uuid + '"' : '' %>>
+<div class="vg-cards cards-content-img"<% if (it.uuid) { %> uuid="<%= it.uuid %>"<% } %>>
   <div class="cards-images-container">
     <div class="cards-img-images"<% if (it.cover) { %> style="background-image: url('<%= it.cover %>');"<% } %>></div>
   </div>
@@ -178,7 +178,7 @@ export const tpl_project_card_v2 = `
 
 /** 旧项目文件/文件夹卡：cards-content-files。 */
 export const tpl_file_card = `
-<div class="cards-content-files"<%= it.uuid ? ' uuid="' + it.uuid + '"' : '' %> title="<%= it.title || '' %>" extra="<%= it.extra || '' %>" type="<%= it.type || 'file' %>">
+<div class="cards-content-files"<% if (it.uuid) { %> uuid="<%= it.uuid %>"<% } %> title="<%= it.title || '' %>" extra="<%= it.extra || '' %>" type="<%= it.type || 'file' %>">
   <p><img src="<%= it.cover || '' %>" alt=""></p>
   <p class="names"><%= it.name %></p>
   <div class="toolicons"><i class="vg-icon icon-dots"></i>
@@ -186,7 +186,7 @@ export const tpl_file_card = `
       <div class="vg-dropdowns">
         <ul class="vg-dropdowns-content">
           <% it.actions.forEach(function(action){ %>
-            <li class="vg-dropdowns-li<%= action.danger ? ' deletetxt' : '' %>"<%= action.key ? ' data-action="' + action.key + '"' : '' %>><%= action.title %></li>
+            <li class="vg-dropdowns-li<%= action.danger ? ' deletetxt' : '' %>"<% if (action.key) { %> data-action="<%= action.key %>"<% } %>><%= action.title %></li>
           <% }) %>
         </ul>
       </div>

@@ -85,7 +85,7 @@ export const tpl_field_input = `
 <div class="vg-input input-size-lg flex1">
   <input placeholder="<%= it.placeholder || '' %>"
          data-name="<%= it.name || '' %>"
-         <%= it.value ? 'value="' + it.value + '"' : '' %>
+         <% if (it.value) { %>value="<%= it.value %>"<% } %>
          autocomplete="off">
 </div>
 `;

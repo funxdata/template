@@ -174,12 +174,25 @@ deno run -A src/check-class-contract.ts
 | `vg-dialog-footer` | `comps/feedback/dialog/extra.ts`, `comps/feedback/dialog/tpl.ts` | 已登记 |
 | `vg-dialog-header` | `comps/feedback/dialog/extra.ts`, `comps/feedback/dialog/tpl.ts` | 已登记 |
 | `vg-drawers` | `comps/feedback/drawer/tpl.ts` | 已登记 |
+| `vg-drawers--bottom` | `comps/feedback/drawer/tpl.ts` | 已登记 |
+| `vg-drawers--dark` | `comps/feedback/drawer/tpl.ts` | 已登记 |
+| `vg-drawers--end` | `comps/feedback/drawer/tpl.ts` | 已登记 |
+| `vg-drawers--fullscreen` | `comps/feedback/drawer/tpl.ts` | 已登记 |
+| `vg-drawers--instant` | `comps/feedback/drawer/tpl.ts` | 已登记 |
+| `vg-drawers--lg` | `comps/feedback/drawer/tpl.ts` | 已登记 |
+| `vg-drawers--md` | `comps/feedback/drawer/tpl.ts` | 已登记 |
+| `vg-drawers--sheet` | `comps/feedback/drawer/tpl.ts` | 已登记 |
+| `vg-drawers--sm` | `comps/feedback/drawer/tpl.ts` | 已登记 |
+| `vg-drawers--start` | `comps/feedback/drawer/tpl.ts` | 已登记 |
+| `vg-drawers--top` | `comps/feedback/drawer/tpl.ts` | 已登记 |
+| `vg-drawers--translucent` | `comps/feedback/drawer/tpl.ts` | 已登记 |
 | `vg-drawers-body` | `comps/feedback/drawer/tpl.ts` | 已登记 |
 | `vg-drawers-container` | `comps/feedback/drawer/tpl.ts` | 已登记 |
 | `vg-drawers-footer` | `comps/feedback/drawer/tpl.ts` | 已登记 |
 | `vg-drawers-header` | `comps/feedback/drawer/tpl.ts` | 已登记 |
 | `vg-drawers-module` | `comps/forms/form/tpl.ts` | 已登记 |
 | `vg-drawers-module-title` | `comps/forms/form/tpl.ts` | 已登记 |
+| `vg-drawers-title` | `comps/feedback/drawer/tpl.ts` | 已登记 |
 | `vg-dropdown` | `comps/forms/dropdown/tpl.ts` | 已登记 |
 | `vg-dropdown-content` | `comps/forms/dropdown/tpl.ts` | 已登记 |
 | `vg-dropdown-divider` | `comps/forms/dropdown/tpl.ts` | 已登记 |

@@ -235,7 +235,7 @@ export type { DialogField, DialogOptions, DialogResult } from "./feedback/dialog
 export type { ShellData, ThreadData, ThreadMessage } from "./layout/shell/tpl.ts";
 export type { AccordionData, AccordionItem } from "./data-display/accordion/tpl.ts";
 export type { AvatarData } from "../element/avatar/index.ts";
-export type { DrawerData } from "./feedback/drawer/tpl.ts";
+export type { DrawerBackdrop, DrawerData, DrawerPlacement, DrawerSize } from "./feedback/drawer/tpl.ts";
 export type { TableAction, TableCell, TableColumn, TableData, TableRow, TableToolbarData } from "./data-display/table/tpl.ts";
 export type { DropdownData, DropdownItem } from "./forms/dropdown/tpl.ts";
 export type { FooterData, FooterLink } from "./layout/footer/tpl.ts";

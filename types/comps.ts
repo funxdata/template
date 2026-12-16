@@ -28,7 +28,7 @@ export type {
 
 export type { AccordionData, AccordionItem } from "../comps/data-display/accordion/tpl.ts";
 export type { AvatarData } from "../element/avatar/index.ts";
-export type { DrawerData } from "../comps/feedback/drawer/tpl.ts";
+export type { DrawerBackdrop, DrawerData, DrawerPlacement, DrawerSize } from "../comps/feedback/drawer/tpl.ts";
 export type { DropdownData, DropdownItem } from "../comps/forms/dropdown/tpl.ts";
 export type { FooterData, FooterLink } from "../comps/layout/footer/tpl.ts";
 export type { FrameManagerData } from "../comps/layout/frame-manager/tpl.ts";

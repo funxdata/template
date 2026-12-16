@@ -529,6 +529,55 @@ Deno.test("动态 id / data-* / uuid 属性按原值输出", () => {
   }
 });
 
+Deno.test("tpl_drawer 支持原生 dialog、位置、尺寸与变体", () => {
+  const html = tpl.renderString(`<%~ include("tpl_drawer", it) %>`, {
+    id: "settings",
+    title: "设置",
+    placement: "bottom",
+    size: "lg",
+    backdrop: "static",
+    keyboard: false,
+    scroll: true,
+    sheet: true,
+    translucent: true,
+    instant: true,
+    dark: true,
+    body: "<p>内容</p>",
+    footer: '<button class="vg-btn">保存</button>',
+  });
+  assert(html.includes("<dialog "));
+  assert(
+    html.includes(
+      'class="vg-drawers vg-drawers--bottom vg-drawers--lg vg-drawers--sheet vg-drawers--translucent vg-drawers--instant vg-drawers--dark"',
+    ),
+  );
+  assert(html.includes('id="settings"'));
+  assert(html.includes('aria-labelledby="settings-title"'));
+  assert(html.includes('data-drawer-backdrop="static"'));
+  assert(html.includes('data-drawer-keyboard="false"'));
+  assert(html.includes('data-drawer-scroll="true"'));
+  assert(html.includes('class="vg-drawers-title" id="settings-title"'));
+  assert(html.includes('class="vg-drawers-body"'));
+  assert(html.includes('class="vg-drawers-footer"'));
+  assert(!html.includes(" open>"));
+});
+
+Deno.test("tpl_drawer 兼容 side / 布尔 backdrop / open / 无标题", () => {
+  const html = tpl.renderString(`<%~ include("tpl_drawer", it) %>`, {
+    title: "",
+    side: "start",
+    backdrop: false,
+    open: true,
+    ariaLabel: "侧栏",
+    body: "<p>内容</p>",
+  });
+  assert(html.includes("vg-drawers--start"));
+  assert(html.includes('data-drawer-backdrop="false"'));
+  assert(html.includes('aria-label="侧栏"'));
+  assert(html.includes(" open>"));
+  assert(!html.includes("vg-drawers-title"));
+});
+
 Deno.test("属性值中的引号只转义值，不转义整段属性", () => {
   const tabs = tpl.renderString(
     `<%~ include("tpl_vg_tabs", it) %>`,
@@ -578,7 +627,8 @@ Deno.test("静态 aria-* 属性片段不被转义", () => {
     `<%~ include("tpl_drawer", it) %>`,
     { title: "抽屉", open: false, body: "内容" },
   );
-  assert(drawer.includes('aria-hidden="true"'));
+  assert(drawer.includes('aria-labelledby="vg-drawer-title"'));
+  assert(drawer.includes('<dialog class="vg-drawers vg-drawers--end"'));
 
   const menus = tpl.renderString(
     `<%~ include("tpl_menus", it) %>`,

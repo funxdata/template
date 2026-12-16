@@ -636,11 +636,71 @@ export const bindPreview = (
     });
   });
 
-  // 抽屉关闭
+  // 抽屉：原生 dialog 与旧容器两种结构
+  const closeDrawer = (layer: HTMLElement) => {
+    if (layer instanceof HTMLDialogElement) {
+      if (typeof layer.close === "function") layer.close();
+      else layer.removeAttribute("open");
+      return;
+    }
+    layer.hidden = true;
+  };
+
+  const openDrawer = (dialog: HTMLDialogElement) => {
+    const backdrop = dialog.dataset.drawerBackdrop;
+    const scroll = dialog.dataset.drawerScroll === "true";
+    if (scroll || backdrop === "false") {
+      if (typeof dialog.show === "function") dialog.show();
+      else dialog.setAttribute("open", "");
+    } else if (typeof dialog.showModal === "function") {
+      dialog.showModal();
+    } else {
+      dialog.setAttribute("open", "");
+    }
+  };
+
+  root.querySelectorAll<HTMLElement>("dialog.vg-drawers").forEach((dialog) => {
+    dialog.addEventListener("click", (event) => {
+      if (event.target !== dialog) return;
+      const backdrop = dialog.dataset.drawerBackdrop;
+      if (backdrop === "static" || backdrop === "false") return;
+      closeDrawer(dialog);
+    });
+    dialog.addEventListener("cancel", (event) => {
+      if (dialog.dataset.drawerKeyboard === "false") event.preventDefault();
+    });
+  });
+
+  root.querySelectorAll<HTMLElement>("[data-drawer-toggle], [data-drawer-target]").forEach(
+    (trigger) => {
+      if (trigger.matches("[data-drawer-close], .vg-drawers, dialog")) return;
+      trigger.addEventListener("click", () => {
+        const selector = trigger.dataset.drawerTarget ||
+          (trigger.dataset.drawerToggle && trigger.dataset.drawerToggle !== "true"
+            ? trigger.dataset.drawerToggle
+            : "");
+        if (!selector) return;
+        const target = document.querySelector<HTMLElement>(selector);
+        if (!target) return;
+        if (target instanceof HTMLDialogElement) {
+          if (target.open) closeDrawer(target);
+          else openDrawer(target);
+        } else if (target.classList.contains("vg-drawers-container")) {
+          target.hidden = !target.hidden;
+        }
+      });
+    },
+  );
+
   root.querySelectorAll<HTMLElement>("[data-drawer-close]").forEach((button) => {
     button.addEventListener("click", () => {
+      const dialog = button.closest<HTMLDialogElement>("dialog.vg-drawers");
+      if (dialog) {
+        closeDrawer(dialog);
+        return;
+      }
       const layer = button.closest<HTMLElement>(".vg-drawers-container");
-      if (layer) layer.hidden = true;
+      if (layer) closeDrawer(layer);
     });
   });
 

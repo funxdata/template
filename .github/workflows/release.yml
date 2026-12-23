@@ -72,5 +72,3 @@ jobs:
       - name: Publish to JSR
         if: steps.published.outputs.published == 'false'
         run: deno publish --allow-slow-types
-        env:
-          JSR_TOKEN: ${{ secrets.JSR_TOKEN }}

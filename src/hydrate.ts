@@ -474,6 +474,22 @@ const bindChat = (root: HTMLElement): void => {
       case "toggle-tool":
         toggleTool(button);
         break;
+      case "confirm-approve":
+      case "confirm-deny": {
+        const card = button.closest<HTMLElement>("[data-chat-confirm]");
+        if (!card) break;
+        const approved = button.dataset.chatAction === "confirm-approve";
+        card.dataset.status = approved ? "approved" : "denied";
+        const actions = card.querySelector<HTMLElement>(".tpl-chat-confirm-actions");
+        if (actions) {
+          const status = document.createElement("span");
+          status.className = "tpl-chat-confirm-status";
+          status.dataset.chatConfirmStatus = "1";
+          status.textContent = approved ? "已允许" : "已拒绝";
+          actions.replaceChildren(status);
+        }
+        break;
+      }
       case "edit":
         editMessage(button);
         break;

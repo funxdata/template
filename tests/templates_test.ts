@@ -227,9 +227,57 @@ const overrides: Record<string, Record<string, unknown>> = {
   tpl_chat_sources: { sources: [] },
   tpl_chat_tool_call: { name: "工具", args: "", result: "", status: "done" },
   tpl_chat_attachment: { kind: "file", name: "文件", size: "1KB" },
+  tpl_chat_image: { src: "/a.png", alt: "图片", title: "图片", caption: "说明" },
+  tpl_chat_images: {
+    images: [{ src: "/a.png", alt: "图片" }, { src: "/b.png", alt: "图片" }],
+  },
+  tpl_chat_video: {
+    src: "/v.mp4",
+    poster: "/p.png",
+    title: "视频",
+    caption: "说明",
+    tracks: [],
+  },
+  tpl_chat_confirm: {
+    title: "允许执行命令",
+    description: "助手需要访问工作目录",
+    detail: "ls -la",
+    detailLabel: "将要执行的命令",
+  },
   tpl_chat_edit_composer: { value: "内容", discardedReplies: 0 },
   tpl_chat_error: { message: "失败" },
   tpl_chat_loading: { text: "生成中" },
+
+  // 迁移自 dytescn/ui 的业务模板
+  tpl_chat_sidebar_shell: {},
+  tpl_chat_header_shell: {},
+  tpl_chat_composer_shell: {},
+  tpl_chat_message_dispatch: { role: "user", messageId: "m1", content: "内容" },
+  tpl_chat_tool_msg: { messageId: "m1", toolTitle: "工具", toolCommand: "ls", toolOutput: "ok" },
+  tpl_chat_form: {},
+  tpl_chat_user_msg: { messageId: "m1", content: "内容" },
+  tpl_chat_assistant_msg: { messageId: "m1", content: "内容" },
+  tpl_chat_header_bar: { title: "标题" },
+  tpl_chat_slidebar: { groups: [], currentUid: "t1", hasMore: true },
+  tpl_chat_slidebar_menu: { is_pinned: false, is_archived: false },
+  tpl_device_app: {
+    types: [{ value: "all", label: "全部" }],
+    activeType: "all",
+    search: { id: "device-search", placeholder: "搜索" },
+    addAction: { key: "add", title: "添加设备", variant: "brand" },
+  },
+  tpl_device_card: { lists: [] },
+  tpl_device_form: { type_options: [], name: "", device_type: "", status: "1" },
+  tpl_material_card: { lists: [] },
+  tpl_material_preview: { mode: "image", url: "/a.png", name: "素材", format_text: "png" },
+  tpl_plugin_card: { lists: [] },
+  tpl_workspace_design_card: { designfiles: [] },
+  tpl_workspace_version_list: { versions: [] },
+  tpl_workspace_screen_picker_list: { screens: [] },
+  tpl_workspace_add_source: {},
+  tpl_workspace_dir_rule: { types: [], path: "/tmp", ruleType: "path", pattern: "/tmp" },
+  tpl_design_choose: { designsofts: [] },
+  tpl_design_soft_list: { designsofts: [] },
 
   // 状态
   tpl_page_loading: { title: "加载中", description: "请稍候" },
@@ -318,6 +366,56 @@ Deno.test("tpl_media_card 的 inline / dropdown 分支输出不同操作结构",
   );
   assert(dropdown.includes("vg-dropdowns"));
   assert(dropdown.includes('data-action="rename"'));
+});
+
+Deno.test("tpl_chat_message_part 支持图片、多图、视频与对话内确认", () => {
+  const image = tpl.renderString(
+    `<%~ include("tpl_chat_message_part", it) %>`,
+    { type: "image", src: "/a.png", alt: "示例图", caption: "截图说明" },
+  );
+  assert(image.includes("tpl-chat-image"));
+  assert(image.includes('data-chat-action="preview-image"'));
+  assert(image.includes("截图说明"));
+
+  const images = tpl.renderString(
+    `<%~ include("tpl_chat_message_part", it) %>`,
+    {
+      type: "images",
+      images: [{ src: "/a.png", alt: "1" }, { src: "/b.png", alt: "2" }],
+    },
+  );
+  assert(images.includes("tpl-chat-images"));
+  assert(images.includes('data-count="2"'));
+
+  const video = tpl.renderString(
+    `<%~ include("tpl_chat_message_part", it) %>`,
+    {
+      type: "video",
+      video: { src: "/v.mp4", poster: "/p.png", title: "演示视频" },
+    },
+  );
+  assert(video.includes("tpl-chat-video"));
+  assert(video.includes("<video"));
+  assert(video.includes('poster="/p.png"'));
+  assert(video.includes('aria-label="演示视频"'));
+
+  const confirm = tpl.renderString(
+    `<%~ include("tpl_chat_message_part", it) %>`,
+    {
+      type: "confirm",
+      confirm: {
+        title: "允许写入文件",
+        description: "助手请求修改项目配置",
+        detail: "config.json",
+        danger: true,
+      },
+    },
+  );
+  assert(confirm.includes("tpl-chat-confirm"));
+  assert(confirm.includes('data-chat-action="confirm-approve"'));
+  assert(confirm.includes('data-chat-action="confirm-deny"'));
+  assert(confirm.includes("btn-type-error"));
+  assert(confirm.includes('data-danger="true"'));
 });
 
 Deno.test("tpl_chat_thread 的 slots 默认继承外层 it", () => {

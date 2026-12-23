@@ -78,8 +78,11 @@ import {
   tpl_chat_attachment,
   tpl_chat_branch_picker,
   tpl_chat_composer,
+  tpl_chat_confirm,
   tpl_chat_edit_composer,
   tpl_chat_error,
+  tpl_chat_image,
+  tpl_chat_images,
   tpl_chat_loading,
   tpl_chat_message,
   tpl_chat_message_part,
@@ -92,10 +95,55 @@ import {
   tpl_chat_thread_list,
   tpl_chat_thread_list_item,
   tpl_chat_tool_call,
+  tpl_chat_video,
   tpl_chat_welcome,
 } from "./chat/index.ts";
 
 // 基础组件
+import {
+  tpl_chat_sidebar_shell,
+  tpl_chat_header_shell,
+  tpl_chat_composer_shell,
+  tpl_chat_message_dispatch,
+  tpl_chat_tool_msg,
+  tpl_chat_form,
+  tpl_chat_user_msg,
+  tpl_chat_assistant_msg,
+  tpl_chat_header_bar,
+  tpl_chat_slidebar,
+  tpl_chat_slidebar_menu,
+} from "./chat/shells.ts";
+import {
+  tpl_device_app,
+  tpl_device_card,
+  tpl_device_form,
+} from "./business/device.ts";
+import {
+  tpl_material_card,
+  tpl_material_preview,
+} from "./business/material.ts";
+import { tpl_plugin_card } from "./business/plugin.ts";
+import {
+  tpl_workspace_design_card,
+  tpl_workspace_version_list,
+  tpl_workspace_screen_picker_list,
+  tpl_workspace_add_source,
+  tpl_workspace_dir_rule,
+  DEFAULT_COVER,
+} from "./business/workspace.ts";
+import { tpl_design_choose, tpl_design_soft_list } from "./business/design.ts";
+import {
+  icon_coreldraw,
+  icon_photoshop,
+  icon_indesign,
+  icon_illustrator,
+  icon_digitalscreen,
+  icon_default,
+  getDesignIcon,
+  getDesignIconByExtension,
+  getDesignIconByType,
+} from "./utils/design-icons.ts";
+
 import { tpl_accordion } from "./data-display/accordion/tpl.ts";
 import { tpl_avatar } from "../element/avatar/index.ts";
 import { tpl_drawer, tpl_drawer_form } from "./feedback/drawer/tpl.ts";
@@ -220,6 +268,10 @@ export {
   tpl_chat_action_bar,
   tpl_chat_branch_picker,
   tpl_chat_attachment,
+  tpl_chat_confirm,
+  tpl_chat_image,
+  tpl_chat_images,
+  tpl_chat_video,
   tpl_chat_reasoning,
   tpl_chat_tool_call,
   tpl_chat_sources,
@@ -229,6 +281,41 @@ export {
   tpl_chat_composer,
   tpl_chat_model_selector,
   tpl_chat_suggestions,
+  // 迁移自 dytescn/ui 的业务模板
+  tpl_chat_sidebar_shell,
+  tpl_chat_header_shell,
+  tpl_chat_composer_shell,
+  tpl_chat_message_dispatch,
+  tpl_chat_tool_msg,
+  tpl_chat_form,
+  tpl_chat_user_msg,
+  tpl_chat_assistant_msg,
+  tpl_chat_header_bar,
+  tpl_chat_slidebar,
+  tpl_chat_slidebar_menu,
+  tpl_device_app,
+  tpl_device_card,
+  tpl_device_form,
+  tpl_material_card,
+  tpl_material_preview,
+  tpl_plugin_card,
+  tpl_workspace_design_card,
+  tpl_workspace_version_list,
+  tpl_workspace_screen_picker_list,
+  tpl_workspace_add_source,
+  tpl_workspace_dir_rule,
+  tpl_design_choose,
+  tpl_design_soft_list,
+  DEFAULT_COVER,
+  icon_coreldraw,
+  icon_photoshop,
+  icon_indesign,
+  icon_illustrator,
+  icon_digitalscreen,
+  icon_default,
+  getDesignIcon,
+  getDesignIconByExtension,
+  getDesignIconByType,
 };
 
 export type { DialogField, DialogOptions, DialogResult } from "./feedback/dialog/index.ts";
@@ -255,9 +342,12 @@ export type { StatisticData } from "./data-display/statistic/tpl.ts";
 export type {
   ChatAttachment,
   ChatAttachmentKind,
+  ChatConfirm,
+  ChatImage,
   ChatMessage,
   ChatMessagePart,
   ChatModel,
+  ChatVideo,
   ChatReasoning,
   ChatRole,
   ChatSource,

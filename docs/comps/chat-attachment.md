@@ -8,8 +8,8 @@
 | --- | --- |
 | `name` | 文件名 |
 | `size` | 文件大小 |
-| `kind` | `image` / `document` / `audio` / `file` |
-| `url` | 附件地址 |
+| `kind` | `image` / `document` / `audio` / `video` / `file` |
+| `url` | 附件地址；`kind: "image"` 时卡片渲染为缩略图（`.tpl-chat-attachment-thumb`） |
 
 ## 效果
 

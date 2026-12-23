@@ -15,7 +15,7 @@
     placeholder?: string;
     value?: string;
     streaming?: boolean;
-    attachments?: ChatAttachment[];
+    attachments?: ChatAttachment[]; // 含 image / video 附件
     model?: ChatModel;
   };
   welcome?: {
@@ -54,6 +54,7 @@ const html = await tpl.renderStringAsync(chattpl, {
 
 - 线程：`tpl_chat_thread`、`tpl_chat_thread_list`、`tpl_chat_thread_list_item`、`tpl_chat_thread_header`
 - 消息：`tpl_chat_message`、`tpl_chat_message_part`、`tpl_chat_action_bar`、`tpl_chat_branch_picker`
+- 媒体与确认：`tpl_chat_image`、`tpl_chat_images`、`tpl_chat_video`、`tpl_chat_confirm`
 - 内容：`tpl_chat_attachment`、`tpl_chat_reasoning`、`tpl_chat_tool_call`、`tpl_chat_sources`
 - 输入：`tpl_chat_composer`、`tpl_chat_model_selector`、`tpl_chat_suggestions`
 - 状态：`tpl_chat_welcome`、`tpl_chat_error`、`tpl_chat_loading`、`tpl_chat_edit_composer`

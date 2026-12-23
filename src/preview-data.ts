@@ -65,6 +65,32 @@ const chatPreview: ChatPageData = {
           ],
         },
         { type: "code", language: "ts", code: 'const html = await tpl.renderStringAsync(chattpl, data);' },
+        {
+          type: "image",
+          src: AVATAR,
+          alt: "页面结构示意",
+          title: "布局示意",
+          caption: "线程列表 + 消息流 + 输入区",
+        },
+        {
+          type: "video",
+          video: {
+            src: "https://mdn.github.io/shared-assets/videos/flower.mp4",
+            poster: LOGO,
+            title: "演示视频",
+            caption: "消息内嵌视频播放",
+            aspect: "16-9",
+          },
+        },
+        {
+          type: "confirm",
+          confirm: {
+            title: "允许执行命令",
+            description: "助手需要在项目目录执行构建命令。",
+            detailLabel: "将要执行的命令",
+            detail: "deno task build",
+          },
+        },
       ],
     },
     { role: "user", content: "输入区可以带附件吗？" },
@@ -72,7 +98,10 @@ const chatPreview: ChatPageData = {
       role: "assistant",
       content: "可以，composer 的 attachments 会渲染成 tpl_chat_attachment。",
       createdAt: "刚刚",
-      attachments: [{ name: "设计稿.png", size: "182 KB", kind: "image" }],
+      attachments: [
+        { name: "设计稿.png", size: "182 KB", kind: "image", url: AVATAR },
+        { name: "演示.mp4", size: "1.8 MB", kind: "video" },
+      ],
     },
   ],
   composer: {

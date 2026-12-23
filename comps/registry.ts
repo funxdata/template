@@ -18,7 +18,38 @@ import { tpl_field, tpl_field_input, tpl_field_select, tpl_field_textarea, tpl_f
 import { tpl_table, tpl_table_set, tpl_table_setting } from "@/comps/data-display/table/tpl.ts";
 import { tpl_shell, tpl_thread, tpl_thread_message } from "@/comps/layout/shell/tpl.ts";
 import { tpl_dialog_alert, tpl_dialog_confirm, tpl_dialog_form, tpl_dialog_input } from "@/comps/feedback/dialog/extra.ts";
-import { tpl_chat_action_bar, tpl_chat_attachment, tpl_chat_branch_picker, tpl_chat_composer, tpl_chat_edit_composer, tpl_chat_error, tpl_chat_loading, tpl_chat_message, tpl_chat_message_part, tpl_chat_model_selector, tpl_chat_reasoning, tpl_chat_sources, tpl_chat_suggestions, tpl_chat_thread, tpl_chat_thread_header, tpl_chat_thread_list, tpl_chat_thread_list_item, tpl_chat_tool_call, tpl_chat_welcome } from "@/comps/chat/index.ts";
+import { tpl_chat_action_bar, tpl_chat_attachment, tpl_chat_branch_picker, tpl_chat_composer, tpl_chat_confirm, tpl_chat_edit_composer, tpl_chat_error, tpl_chat_image, tpl_chat_images, tpl_chat_loading, tpl_chat_message, tpl_chat_message_part, tpl_chat_model_selector, tpl_chat_reasoning, tpl_chat_sources, tpl_chat_suggestions, tpl_chat_thread, tpl_chat_thread_header, tpl_chat_thread_list, tpl_chat_thread_list_item, tpl_chat_tool_call, tpl_chat_video, tpl_chat_welcome } from "@/comps/chat/index.ts";
+import {
+  tpl_chat_sidebar_shell,
+  tpl_chat_header_shell,
+  tpl_chat_composer_shell,
+  tpl_chat_message_dispatch,
+  tpl_chat_tool_msg,
+  tpl_chat_form,
+  tpl_chat_user_msg,
+  tpl_chat_assistant_msg,
+  tpl_chat_header_bar,
+  tpl_chat_slidebar,
+  tpl_chat_slidebar_menu,
+} from "@/comps/chat/shells.ts";
+import {
+  tpl_device_app,
+  tpl_device_card,
+  tpl_device_form,
+} from "@/comps/business/device.ts";
+import {
+  tpl_material_card,
+  tpl_material_preview,
+} from "@/comps/business/material.ts";
+import { tpl_plugin_card } from "@/comps/business/plugin.ts";
+import {
+  tpl_workspace_design_card,
+  tpl_workspace_version_list,
+  tpl_workspace_screen_picker_list,
+  tpl_workspace_add_source,
+  tpl_workspace_dir_rule,
+} from "@/comps/business/workspace.ts";
+import { tpl_design_choose, tpl_design_soft_list } from "@/comps/business/design.ts";
 import { chatinput_tpl } from "@/comps/chat/input/index.ts";
 import { tpl_accordion } from "@/comps/data-display/accordion/tpl.ts";
 import { tpl_avatar } from "@/element/avatar/index.ts";
@@ -129,11 +160,19 @@ export const templateDependencies: Record<string, string[]> = {
   ],
   tpl_chat_message_part: [
     "tpl_chat_attachment",
+    "tpl_chat_image",
+    "tpl_chat_images",
+    "tpl_chat_video",
+    "tpl_chat_confirm",
     "tpl_chat_tool_call",
     "tpl_chat_reasoning",
     "tpl_chat_sources",
   ],
+  tpl_chat_images: ["tpl_chat_image"],
   tpl_chat_composer: ["tpl_chat_attachment", "tpl_chat_model_selector"],
+  // 迁移自 dytescn/ui 的业务模板
+  tpl_chat_message_dispatch: ["tpl_chat_user_msg", "tpl_chat_tool_msg", "tpl_chat_assistant_msg"],
+  tpl_device_app: ["tpl_page_header", "tpl_search", "tpl_action"],
 };
 
 /**
@@ -213,6 +252,10 @@ export const templates: Record<string, string> = {
   tpl_chat_action_bar,
   tpl_chat_branch_picker,
   tpl_chat_attachment,
+  tpl_chat_confirm,
+  tpl_chat_image,
+  tpl_chat_images,
+  tpl_chat_video,
   tpl_chat_reasoning,
   tpl_chat_tool_call,
   tpl_chat_sources,
@@ -276,6 +319,32 @@ export const templates: Record<string, string> = {
   tpl_page_loading,
   tpl_page_error,
   tpl_alert,
+
+  // 迁移自 dytescn/ui 的业务模板
+  tpl_chat_sidebar_shell,
+  tpl_chat_header_shell,
+  tpl_chat_composer_shell,
+  tpl_chat_message_dispatch,
+  tpl_chat_tool_msg,
+  tpl_chat_form,
+  tpl_chat_user_msg,
+  tpl_chat_assistant_msg,
+  tpl_chat_header_bar,
+  tpl_chat_slidebar,
+  tpl_chat_slidebar_menu,
+  tpl_device_app,
+  tpl_device_card,
+  tpl_device_form,
+  tpl_material_card,
+  tpl_material_preview,
+  tpl_plugin_card,
+  tpl_workspace_design_card,
+  tpl_workspace_version_list,
+  tpl_workspace_screen_picker_list,
+  tpl_workspace_add_source,
+  tpl_workspace_dir_rule,
+  tpl_design_choose,
+  tpl_design_soft_list,
 };
 
 /**

@@ -1,4 +1,5 @@
 import type {
+  ChatAttachment,
   ChatMessage,
   ChatModel,
   ChatSuggestion,
@@ -21,7 +22,7 @@ export type ChatPageData = {
     placeholder?: string;
     value?: string;
     streaming?: boolean;
-    attachments?: Array<{ name: string; size?: string; kind?: "image" | "document" | "file" | "audio" }>;
+    attachments?: ChatAttachment[];
     model?: ChatModel & { options?: ChatModel[] };
     /** 输入框初始行数，默认 2 */
     rows?: number;

@@ -9,6 +9,8 @@
 [`chat-welcome.md`](./chat-welcome.md)。
 
 消息：[`chat-message.md`](./chat-message.md)、[`chat-message-part.md`](./chat-message-part.md)、
+[`chat-image.md`](./chat-image.md)、[`chat-video.md`](./chat-video.md)、
+[`chat-confirm.md`](./chat-confirm.md)、
 [`chat-action-bar.md`](./chat-action-bar.md)、[`chat-branch-picker.md`](./chat-branch-picker.md)、
 [`chat-attachment.md`](./chat-attachment.md)、[`chat-edit-composer.md`](./chat-edit-composer.md)、
 [`chat-error.md`](./chat-error.md)、[`chat-loading.md`](./chat-loading.md)、
@@ -30,10 +32,13 @@
 | 线程头部 | `tpl_chat_thread_header` | 标题、模型、设置、更多 |
 | 欢迎页 | `tpl_chat_welcome` | 空状态与快捷建议 |
 | 消息 | `tpl_chat_message` | 用户 / 助手 / 系统消息 |
-| 消息片段 | `tpl_chat_message_part` | 文本、代码、图片、文件、工具、推理、来源 |
+| 消息片段 | `tpl_chat_message_part` | 文本、代码、图片、多图、视频、对话内确认、文件、工具、推理、来源 |
+| 图片 | `tpl_chat_image` / `tpl_chat_images` | 单图、说明文字、多图网格、预览触发 |
+| 视频 | `tpl_chat_video` | 16:9 内嵌视频、封面、字幕 |
+| 对话内确认 | `tpl_chat_confirm` | 权限申请 / 危险操作内联确认，替代全局大弹框 |
 | 操作栏 | `tpl_chat_action_bar` | 复制、重新生成、点赞、点踩、更多 |
 | 分支选择 | `tpl_chat_branch_picker` | 多版本回复切换 |
-| 附件 | `tpl_chat_attachment` | 图片、文档、音频、文件 |
+| 附件 | `tpl_chat_attachment` | 图片、文档、音频、视频、文件 |
 | 推理 | `tpl_chat_reasoning` | 思维链折叠 |
 | 工具调用 | `tpl_chat_tool_call` | 名称、状态、参数、结果、耗时 |
 | 引用来源 | `tpl_chat_sources` | 来源标题、链接、摘要 |
@@ -55,7 +60,7 @@
 - `comps/message` / `tpl_message`：系统提示与错误提示。
 - `comps/table`：工具结果中的结构化数据展示。
 - `comps/dialog`、`comps/drawer`：线程设置、附件预览、确认删除。
-- `element/images`：图片附件预览。
+- `element/images`：图片附件预览（图片片段的 `data-chat-action="preview-image"` 可打开 `tpl_image_preview`）。
 
 ## 用法
 

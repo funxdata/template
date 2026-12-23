@@ -8,6 +8,9 @@ import { tpl_chat_message_part } from "./message/part.ts";
 import { tpl_chat_action_bar } from "./message/action-bar.ts";
 import { tpl_chat_branch_picker } from "./message/branch-picker.ts";
 import { tpl_chat_attachment } from "./message/attachment.ts";
+import { tpl_chat_confirm } from "./message/confirm.ts";
+import { tpl_chat_image, tpl_chat_images } from "./message/image.ts";
+import { tpl_chat_video } from "./message/video.ts";
 import { tpl_chat_reasoning } from "./message/reasoning.ts";
 import { tpl_chat_tool_call } from "./message/tool-call.ts";
 import { tpl_chat_sources } from "./message/sources.ts";
@@ -31,6 +34,10 @@ export {
   tpl_chat_action_bar,
   tpl_chat_branch_picker,
   tpl_chat_attachment,
+  tpl_chat_confirm,
+  tpl_chat_image,
+  tpl_chat_images,
+  tpl_chat_video,
   tpl_chat_reasoning,
   tpl_chat_tool_call,
   tpl_chat_sources,
@@ -46,9 +53,12 @@ export {
 export type {
   ChatAttachment,
   ChatAttachmentKind,
+  ChatConfirm,
+  ChatImage,
   ChatMessage,
   ChatMessagePart,
   ChatModel,
+  ChatVideo,
   ChatReasoning,
   ChatRole,
   ChatSource,

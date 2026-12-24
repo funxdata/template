@@ -38,7 +38,10 @@ export const tpl_plugin_card = `
 
     <div class="tpl-card-body">
       <div class="tpl-card-main">
-        <p class="tpl-card-name" title="<%= row.name %>"><%= row.name %><% if (row.installed) { %><span class="tpl-card-installed-badge">已安装</span><% } %></p>
+        <p class="tpl-card-name" title="<%= row.name %>">
+          <span class="tpl-card-name-text"><%= row.name %></span>
+          <% if (row.installed) { %><span class="tpl-card-installed-badge">已安装</span><% } %>
+        </p>
         <p class="tpl-card-meta"><%= row.type_label %> · <%= row.status_text %></p>
         <% if (row.updated_at_text) { %>
           <p class="tpl-card-meta">更新于 <%= row.updated_at_text %></p>

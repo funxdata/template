@@ -19,6 +19,8 @@ export type MaterialPageData = PageBase & {
   filters?: PageAction[];
   /** 卡片与网格尺寸类型，默认 sm（紧凑） */
   size?: CardSize;
+  /** 页面标识（data-page），默认 material；插件市场等复用本布局时可覆写 */
+  dataPage?: string;
 };
 
 /** 素材管理页模板。 */
@@ -26,7 +28,7 @@ export const material_tpl: string = `
 <% var slots = it.slots || {}; %>
 <% var attrs = function(obj){ if (!obj) return ''; return Object.keys(obj).map(function(k){ return ' ' + k + '="' + String(obj[k]).split(String.fromCharCode(34)).join('&quot;') + '"'; }).join(''); }; %>
 <% var renderSlot = function(slot, fallback){ if (!slot) return include(fallback, it); if (slot.html !== undefined) return slot.html; if (slot.tpl) return include(slot.tpl, slot.data || it); return include(fallback, it); }; %>
-<div class="tpl-page" data-page="material"<%~ attrs(it.pageAttrs) %>>
+<div class="tpl-page" data-page="<%= it.dataPage || 'material' %>"<%~ attrs(it.pageAttrs) %>>
   <%~ renderSlot(slots.header, "tpl_page_header") %>
   <%~ renderSlot(slots.toolbar, "tpl_page_toolbar") %>
 

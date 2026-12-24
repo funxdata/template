@@ -88,7 +88,8 @@ const html = tpl.renderString(tpl_plugin_card, {
   <div class="tpl-card-body">
     <div class="tpl-card-main">
       <p class="tpl-card-name" title="设计协作助手">
-        设计协作助手<span class="tpl-card-installed-badge">已安装</span>
+        <span class="tpl-card-name-text">设计协作助手</span>
+        <span class="tpl-card-installed-badge">已安装</span>
       </p>
       <p class="tpl-card-meta">效率 · 已启用</p>
       <p class="tpl-card-meta">更新于 2026-10-20</p>

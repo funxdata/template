@@ -11,6 +11,7 @@
   tabs?: TabItem[];            // 全部 / 图片 / 视频 / 文档
   items?: MediaCardItem[];     // id, name, cover, type_icon, updated_at, actions, size?
   filters?: PageAction[];      // 工具条左侧筛选
+  dataPage?: string;           // 页面标识 data-page，默认 material；插件市场等复用布局时可覆写
 }
 ```
 

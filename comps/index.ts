@@ -145,6 +145,7 @@ import {
 } from "./utils/design-icons.ts";
 
 import { tpl_accordion } from "./data-display/accordion/tpl.ts";
+import { tpl_markdown_editor } from "./forms/markdown-editor/tpl.ts";
 import { tpl_avatar } from "../element/avatar/index.ts";
 import { tpl_drawer, tpl_drawer_form } from "./feedback/drawer/tpl.ts";
 import { tpl_dropdown } from "./forms/dropdown/tpl.ts";
@@ -234,6 +235,7 @@ export {
   tpl_dialog_input,
   // 基础组件
   tpl_accordion,
+  tpl_markdown_editor,
   tpl_avatar,
   tpl_drawer,
   tpl_drawer_form,
@@ -321,6 +323,7 @@ export {
 export type { DialogField, DialogOptions, DialogResult } from "./feedback/dialog/index.ts";
 export type { ShellData, ThreadData, ThreadMessage } from "./layout/shell/tpl.ts";
 export type { AccordionData, AccordionItem } from "./data-display/accordion/tpl.ts";
+export type { MarkdownEditorData } from "./forms/markdown-editor/tpl.ts";
 export type { AvatarData } from "../element/avatar/index.ts";
 export type { DrawerBackdrop, DrawerData, DrawerPlacement, DrawerSize } from "./feedback/drawer/tpl.ts";
 export type { TableAction, TableCell, TableColumn, TableData, TableRow, TableToolbarData } from "./data-display/table/tpl.ts";
@@ -356,6 +359,7 @@ export type {
   ChatToolCall,
 } from "./chat/types.ts";
 export type {
+  CardSize,
   NavItem,
   TabItem,
   PageAction,

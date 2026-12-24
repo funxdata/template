@@ -37,6 +37,9 @@ data 就是它的 `it`。
 | 模块 | 文档 |
 | --- | --- |
 | card | [`card.md`](./card.md) |
+| material-card | [`material-card.md`](./material-card.md) |
+| workspace-design-card | [`workspace-design-card.md`](./workspace-design-card.md) |
+| plugin-card | [`plugin-card.md`](./plugin-card.md) |
 | table | [`table.md`](./table.md) |
 | statistic | [`statistic.md`](./statistic.md) |
 | accordion | [`accordion.md`](./accordion.md) |
@@ -49,6 +52,7 @@ data 就是它的 `it`。
 | field | [`field.md`](./field.md) |
 | dropdown | [`dropdown.md`](./dropdown.md) |
 | select | [`select.md`](./select.md) |
+| markdown-editor | [`markdown-editor.md`](./markdown-editor.md) |
 
 ### Feedback 反馈
 
@@ -128,8 +132,21 @@ data 就是它的 `it`。
 | `tpl_media_card` | 单个 `MediaCardItem` | 素材卡，右上角操作菜单 |
 | `tpl_project_card` | 单个 `ProjectCardItem` | 整卡可点击 |
 | `tpl_design_card` | 单个 `DesignFileItem` | 设计文件卡，悬停操作 |
-| `tpl_add_card` | `{ key, title, icon? }` | 虚线新建卡 |
-| `tpl_media_grid` / `tpl_project_grid` / `tpl_design_grid` | `{ items, empty?, addCard? }` | 网格 + 空状态 |
+| `tpl_add_card` | `{ key, title, icon?, size? }` | 虚线新建卡 |
+| `tpl_media_grid` / `tpl_project_grid` / `tpl_design_grid` | `{ items, empty?, addCard?, size? }` | 网格 + 空状态 |
+
+卡片与网格支持 `size?: "sm" | "md" | "lg"`：`sm` 输出 `tpl-card--compact` / `tpl-grid--compact`，
+`md` 为默认，`lg` 输出 `tpl-card--lg` / `tpl-grid--lg`（见 [`card.md`](./card.md)）。
+
+### 业务卡片（`comps/business/`）
+
+| 文件 | 模板名 | 默认 `size` | 说明 |
+| --- | --- | --- | --- |
+| `comps/business/material.ts` | `tpl_material_card` | `sm` | 素材卡列表，支持 `it.size` 与 `row.size` |
+| `comps/business/workspace.ts` | `tpl_workspace_design_card` | `md` | 设计文件卡列表，支持 `it.size` 与 `rowitem.size` |
+| `comps/business/plugin.ts` | `tpl_plugin_card` | `lg` | 插件卡列表，支持 `it.size` 与 `row.size` |
+
+尺寸映射与 `tpl-card` / `tpl-grid` 一致，详见各自的模块文档。
 
 ### 表单（`comps/forms/form/tpl.ts`）
 
@@ -139,6 +156,7 @@ data 就是它的 `it`。
 | `tpl_input` | `{ label?, name?, type?, placeholder?, value? }` | 带标签输入 |
 | `tpl_form_row` | `{ key, title, description?, input, button? }` | 左右分栏表单行 |
 | `tpl_upload_row` | `UploadRow` | 头像 + 说明 + 上传按钮 + 隐藏 file input |
+| `tpl_markdown_editor` | `MarkdownEditorData` | 编辑 / 预览标签 + Markdown textarea + 预览区 |
 
 ### 对话框（`comps/feedback/dialog/`）
 

@@ -20,3 +20,4 @@ export type { DashboardPageData, DashboardAction, DashboardActivity } from "../t
 export type { ResultPageData, ResultAction, ResultStatus } from "../template/result/index.ts";
 export type { ExceptionPageData } from "../template/exception/index.ts";
 export type { DetailPageData, DetailItem, DetailAction } from "../template/detail/index.ts";
+export type { SkillsPageData, SkillItem } from "../template/skills/index.ts";

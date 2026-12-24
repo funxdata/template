@@ -6,11 +6,14 @@
 /** 内置默认封面（SVG data URI），cover 为空时使用，避免请求默认封面 404。 */
 export const DEFAULT_COVER = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMzIwIDIwMCI+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZWVmMmZmIi8+PHN0b3Agb2Zmc2V0PSIwLjU1IiBzdG9wLWNvbG9yPSIjZGJlYWZlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTBmMmZlIi8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjMyMCIgaGVpZ2h0PSIyMDAiIGZpbGw9InVybCgjZykiLz4KPGNpcmNsZSBjeD0iMjU2IiBjeT0iNDYiIHI9IjM0IiBmaWxsPSIjYmZkYmZlIiBvcGFjaXR5PSIwLjY1Ii8+CjxjaXJjbGUgY3g9IjQ4IiBjeT0iMTY0IiByPSI0NiIgZmlsbD0iI2M3ZDJmZSIgb3BhY2l0eT0iMC41NSIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiM2NDc0OGIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjc1Ij4KPHBhdGggZD0iTTExMiA3MmgzNGwxMiAxNGg1MGE4IDggMCAwIDEgOCA4djQwYTggOCAwIDAgMS04IDhoLTk2YTggOCAwIDAgMS04LThWODBhOCA4IDAgMCAxIDgtOHoiLz4KPC9nPgo8ZyBmaWxsPSIjNjQ3NDhiIiBvcGFjaXR5PSIwLjU1Ij4KPHJlY3QgeD0iMTI4IiB5PSIxMDYiIHdpZHRoPSI2NCIgaGVpZ2h0PSI2IiByeD0iMyIvPgo8cmVjdCB4PSIxMjgiIHk9IjEyMCIgd2lkdGg9IjQyIiBoZWlnaHQ9IjYiIHJ4PSIzIi8+CjwvZz4KPC9zdmc+";
 
-/** 设计文件卡片列表。 */
+/** 设计文件卡片列表。默认 `md` 默认尺寸。 */
 export const tpl_workspace_design_card = `
+<% var cardSizeCls = function(size){ return size === 'sm' ? ' tpl-card--compact' : (size === 'lg' ? ' tpl-card--lg' : ''); }; %>
+<% var defaultSize = it.size || 'md'; %>
 <% it.designfiles.forEach(function(rowitem){ %>
+  <% var size = rowitem.size || defaultSize; %>
   <% var cover = rowitem.cover ? ('/assets/' + rowitem.cover) : '${DEFAULT_COVER}'; %>
-  <div class="tpl-card workspace-design-card" data-uuid="<%= rowitem.uuid %>" data-name="<%= rowitem.name %>" data-type-name="<%= rowitem.design_type_name || '' %>" data-action="openFile">
+  <div class="tpl-card workspace-design-card<%= cardSizeCls(size) %>" data-uuid="<%= rowitem.uuid %>" data-name="<%= rowitem.name %>" data-type-name="<%= rowitem.design_type_name || '' %>" data-action="openFile">
     <div class="tpl-card-cover" style="background-image:url('<%= cover %>')">
       <span class="tpl-card-fileicon"><%~ rowitem.icon_svg %></span>
     </div>

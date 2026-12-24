@@ -1,5 +1,6 @@
 import type {
   BreadcrumbItem,
+  CardSize,
   DesignFileItem,
   PageBase,
   TabItem,
@@ -16,6 +17,8 @@ export type WorkspacePageData = PageBase & {
   activeTab?: string;
   breadcrumbs?: BreadcrumbItem[];
   files?: DesignFileItem[];
+  /** 卡片与网格尺寸类型，默认 md（默认） */
+  size?: CardSize;
 };
 
 /** 工作区页模板。 */
@@ -53,7 +56,7 @@ export const workspace_tpl: string = `
             <% if (slots.grid.html !== undefined) { %><%~ slots.grid.html %><% } else { %><%~ include(slots.grid.tpl, slots.grid.data || it) %><% } %>
           </div>
         <% } else { %>
-          <%~ include("tpl_design_grid", { items: it.files, empty: slots.empty || it.empty, gridAttrs: slots.grid && slots.grid.attrs, gridClassName: slots.grid && slots.grid.className }) %>
+          <%~ include("tpl_design_grid", { items: it.files, size: it.size || 'md', empty: slots.empty || it.empty, gridAttrs: slots.grid && slots.grid.attrs, gridClassName: slots.grid && slots.grid.className }) %>
         <% } %>
       </section>
     <% } %>

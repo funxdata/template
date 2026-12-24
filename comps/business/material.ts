@@ -2,10 +2,13 @@
  * 素材库业务模板（由 dytescn/ui material_ui 迁移而来）。
  */
 
-/** 素材卡片列表：封面、名称、更新时间与类型图标；删除按钮悬停显示。 */
+/** 素材卡片列表：封面、名称、更新时间与类型图标；删除按钮悬停显示。默认 `sm` 紧凑尺寸。 */
 export const tpl_material_card = `
+<% var cardSizeCls = function(size){ return size === 'sm' ? ' tpl-card--compact' : (size === 'lg' ? ' tpl-card--lg' : ''); }; %>
+<% var defaultSize = it.size || 'sm'; %>
 <% it.lists.forEach(function(row){ %>
-  <div class="tpl-card material-card" data-id="<%= row.id %>" data-uuid="<%= row.uuid %>">
+  <% var size = row.size || defaultSize; %>
+  <div class="tpl-card material-card<%= cardSizeCls(size) %>" data-id="<%= row.id %>" data-uuid="<%= row.uuid %>">
     <div class="tpl-card-tools">
       <button class="vg-btn btn-size-sm tpl-card-action material-card-delete" type="button"
               data-action="delete" title="删除" aria-label="删除">

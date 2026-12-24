@@ -48,6 +48,7 @@ deno add jsr:@funxdata/template
 | `result_tpl` | 结果页：成功/警告/失败/信息 | Element Plus Result |
 | `exception_tpl` | 异常页：403/404/500 | Arco Pro Exception |
 | `detail_tpl` | 详情页：页头/操作/描述字段 | Arco Pro Detail |
+| `skills_tpl` | skills 列表：主标题右侧添加按钮 + 标题左侧删除图标 + 手风琴头部简介 + Markdown 编辑模块 | skills 规范页 |
 
 #### 组件模板
 
@@ -57,9 +58,12 @@ deno add jsr:@funxdata/template
   `tpl_avatar`、`loading_tpl`、`tpl_model3d`、`tpl_progress`、`tpl_tooltip`、`tpl_video`、`tpl_rate`
 - 骨架：`tpl_page_header`、`tpl_page_toolbar`、`tpl_section_header`、`tpl_page_empty`、`tpl_setting_list`、`tpl_list_page`
 - 导航：`tpl_app_aside`、`tpl_tabs`、`tpl_breadcrumbs`、`tpl_vg_tabs`
-- 卡片：`tpl_media_card`、`tpl_project_card`、`tpl_design_card`、`tpl_add_card` 及三个 `*_grid`；
+- 卡片：`tpl_media_card`、`tpl_project_card`、`tpl_design_card`、`tpl_add_card` 及三个 `*_grid`，
+  支持 `size: "sm" | "md" | "lg"` 尺寸类型（`sm` 紧凑 / `md` 默认 / `lg` 大号）；
+  业务卡片 `tpl_material_card`（默认 `sm`）、`tpl_workspace_design_card`（默认 `md`）、
+  `tpl_plugin_card`（默认 `lg`）同样支持 `size` 与行内覆盖；
   旧项目卡片 `tpl_project_card_v2`、`tpl_file_card`、`tpl_project_add_card`
-- 表单：`tpl_search`、`tpl_input`、`tpl_form_row`、`tpl_upload_row`；
+- 表单：`tpl_search`、`tpl_input`、`tpl_form_row`、`tpl_upload_row`、`tpl_markdown_editor`；
   字段模板 `tpl_field`、`tpl_field_input`、`tpl_field_textarea`、`tpl_field_select`、
   `tpl_field_upload`、`tpl_form_section`、`tpl_form_actions`、`tpl_drawer_form`
 - 表格：`tpl_table`、`tpl_table_set`、`tpl_table_setting`

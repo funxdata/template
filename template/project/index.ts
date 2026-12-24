@@ -1,4 +1,5 @@
 import type {
+  CardSize,
   PageAction,
   PageBase,
   ProjectCardItem,
@@ -10,8 +11,10 @@ import type {
  */
 export type ProjectPageData = PageBase & {
   items?: ProjectCardItem[];
-  addCard?: { key: string; title: string; icon?: string };
+  addCard?: { key: string; title: string; icon?: string; size?: CardSize };
   filters?: PageAction[];
+  /** 卡片与网格尺寸类型，默认 md（默认） */
+  size?: CardSize;
 };
 
 /** 项目列表页模板。 */
@@ -33,7 +36,7 @@ export const project_tpl: string = `
             <% if (slots.grid.html !== undefined) { %><%~ slots.grid.html %><% } else { %><%~ include(slots.grid.tpl, slots.grid.data || it) %><% } %>
           </div>
         <% } else { %>
-          <%~ include("tpl_project_grid", { items: it.items, addCard: it.addCard, empty: slots.empty || it.empty, gridAttrs: slots.grid && slots.grid.attrs, gridClassName: slots.grid && slots.grid.className }) %>
+          <%~ include("tpl_project_grid", { items: it.items, addCard: it.addCard, size: it.size || 'md', empty: slots.empty || it.empty, gridAttrs: slots.grid && slots.grid.attrs, gridClassName: slots.grid && slots.grid.className }) %>
         <% } %>
       </section>
     <% } %>

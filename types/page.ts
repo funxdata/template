@@ -98,11 +98,16 @@ export type BreadcrumbItem = {
   href?: string;
 };
 
+/** 卡片尺寸类型：sm 紧凑 / md 默认 / lg 大号 */
+export type CardSize = "sm" | "md" | "lg";
+
 /** 素材/文件夹卡片 */
 export type MediaCardItem = {
   id: string | number;
   uuid?: string;
   name: string;
+  /** 卡片尺寸类型；缺省跟随所在网格/页面 */
+  size?: CardSize;
   /** 封面地址 */
   cover?: string;
   /** 类型图标地址 */
@@ -119,6 +124,8 @@ export type MediaCardItem = {
 export type ProjectCardItem = {
   uuid: string;
   name: string;
+  /** 卡片尺寸类型；缺省跟随所在网格/页面 */
+  size?: CardSize;
   cover?: string;
   /** 项目图标地址或 svg */
   icon?: string;
@@ -132,6 +139,8 @@ export type DesignFileItem = {
   id?: string;
   uuid?: string;
   name: string;
+  /** 卡片尺寸类型；缺省跟随所在网格/页面 */
+  size?: CardSize;
   cover?: string;
   /** 内联 svg 图标 */
   icon_svg?: string;

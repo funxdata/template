@@ -7,11 +7,15 @@
 ```ts
 {
   ...PageBase,
+  size?: CardSize;             // 卡片与网格尺寸，默认 sm
   tabs?: TabItem[];            // 全部 / 图片 / 视频 / 文档
-  items?: MediaCardItem[];     // id, name, cover, type_icon, updated_at, actions
+  items?: MediaCardItem[];     // id, name, cover, type_icon, updated_at, actions, size?
   filters?: PageAction[];      // 工具条左侧筛选
 }
 ```
+
+默认以 `size: "sm"` 渲染卡片与网格（输出 `tpl-grid--compact` / `tpl-card--compact`），
+传 `size: "md"` 或 `"lg"` 可调整为默认 / 大号尺寸；单个 `item.size` 可覆盖整组尺寸。
 
 ## 组合
 

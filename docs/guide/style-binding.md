@@ -63,6 +63,7 @@
 | `template/setting/index.ts` | `setting_ui`、`init_ui`、`workspace_ui` 设置页 | 页头、标签页、设置列表、设计软件分组 |
 | `template/docs/index.ts` | 模板文档页 | 页头、说明区块、设置列表样式的文档条目 |
 | `template/chat/index.ts` | `chat_ui` | 侧栏 + 消息区 + 输入区（沿用原 chat 组件） |
+| `template/skills/index.ts` | skills 规范列表 | 页头 + 手风琴 + Markdown 编辑模块 |
 
 ### 组件清单
 
@@ -76,11 +77,15 @@
 | `comps/navigation/nav/tpl.ts` | `tpl_app_aside` | `tpl-app-aside`、`tpl-aside-item` |
 | | `tpl_tabs` | `tpl-tabs`、`tpl-tabs-item` |
 | | `tpl_breadcrumbs` | `tpl-breadcrumbs` |
-| `comps/data-display/card/tpl.ts` | `tpl_media_card` | `tpl-card`、`tpl-card-cover`、`tpl-card-tools` |
+| `comps/data-display/card/tpl.ts` | `tpl_media_card` | `tpl-card`、`tpl-card-cover`、`tpl-card-tools`；`size` → `tpl-card--compact` / `tpl-card--lg` |
 | | `tpl_project_card` / `tpl_design_card` | 同上 |
-| | `tpl_media_grid` / `tpl_project_grid` / `tpl_design_grid` | `tpl-grid` |
+| | `tpl_media_grid` / `tpl_project_grid` / `tpl_design_grid` | `tpl-grid`；`size` → `tpl-grid--compact` / `tpl-grid--lg` |
+| `comps/business/material.ts` | `tpl_material_card` | `tpl-card`、`material-card`；默认 `tpl-card--compact` |
+| `comps/business/workspace.ts` | `tpl_workspace_design_card` | `tpl-card`、`workspace-design-card`；默认无尺寸类（md） |
+| `comps/business/plugin.ts` | `tpl_plugin_card` | `tpl-card`、`plugin-card`、`tpl-card-installed-badge`；默认 `tpl-card--lg` |
 | `comps/forms/form/tpl.ts` | `tpl_search` | `tpl-search` |
 | | `tpl_input` / `tpl_form_row` / `tpl_upload_row` | `tpl-input`、`tpl-form-row` |
+| `comps/forms/markdown-editor/tpl.ts` | `tpl_markdown_editor` | `tpl-tabs`、`vg-textarea`、`markdown-body` |
 | `comps/layout/shell/tpl.ts` | `tpl_shell` / `tpl_thread` / `tpl_thread_message` | `tpl-shell*`、`tpl-thread*` |
 | `comps/feedback/dialog/extra.ts` | `tpl_dialog_alert` / `tpl_dialog_confirm` / `tpl_dialog_form` | `vg-dialog-*` |
 

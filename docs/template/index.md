@@ -24,6 +24,7 @@
 | result | [`result.md`](./result.md) |
 | exception | [`exception.md`](./exception.md) |
 | detail | [`detail.md`](./detail.md) |
+| skills | [`skills.md`](./skills.md) |
 | migration | [`migration.md`](./migration.md) |
 
 ---
@@ -45,6 +46,7 @@
 | `result_tpl` | `template/result/index.ts` | 结果页 | 状态图标 → 标题/说明 → 操作 |
 | `exception_tpl` | `template/exception/index.ts` | 异常页 | 状态码 → 标题/说明 → 操作 |
 | `detail_tpl` | `template/detail/index.ts` | 详情页 | 页头 → 操作 → 描述字段 |
+| `skills_tpl` | `template/skills/index.ts` | skills 规范列表 | 页头 → 手风琴 → Markdown 编辑模块 |
 
 ---
 
@@ -69,8 +71,9 @@
 ```ts
 {
   ...PageBase,
+  size?: CardSize;             // 卡片与网格尺寸，默认 sm
   tabs?: TabItem[];            // 全部 / 图片 / 视频 / 文档
-  items?: MediaCardItem[];     // id, name, cover, type_icon, updated_at, actions
+  items?: MediaCardItem[];     // id, name, cover, type_icon, updated_at, actions, size?
   filters?: PageAction[];      // 工具条左侧筛选
 }
 ```
@@ -82,8 +85,9 @@
 ```ts
 {
   ...PageBase,
-  items?: ProjectCardItem[];   // uuid, name, cover, icon, updated_at, href
-  addCard?: { key, title, icon? };
+  size?: CardSize;             // 卡片与网格尺寸，默认 md
+  items?: ProjectCardItem[];   // uuid, name, cover, icon, updated_at, href, size?
+  addCard?: { key, title, icon?, size? };
   filters?: PageAction[];      // 已归档等
 }
 ```
@@ -95,11 +99,12 @@
 ```ts
 {
   ...PageBase,
+  size?: CardSize;             // 卡片与网格尺寸，默认 md
   project?: { uuid?, name, description? };
   tabs?: TabItem[];            // 文件 / 设置
   activeTab?: string;
   breadcrumbs?: BreadcrumbItem[];
-  files?: DesignFileItem[];    // name, cover, icon_svg, updated_at_display, actions
+  files?: DesignFileItem[];    // name, cover, icon_svg, updated_at_display, actions, size?
 }
 ```
 
@@ -134,6 +139,26 @@
 
 用于内部文档页/演示页，把「模块介绍」和「版面」放在一起。
 当前演示站由 `src/app.ts` 直接加载 `docs/` 下的 md；`docs_tpl` 保留为数据驱动说明页。
+
+### `skills_tpl`
+
+```ts
+{
+  title, subtitle?, addAction?,
+  items?: Array<{
+    key?, name, summary?,
+    content?, html?, open?, disabled?, readOnly?, rows?,
+    remove?, removeAction?
+  }>;
+  empty?: { title?, description?, icon? };
+}
+```
+
+页头右侧默认输出「添加」按钮（`addAction: false` 可隐藏，传入 `PageAction` 可覆盖）。
+每个条目头部最左侧默认输出 x 图标删除按钮（`icon-close`、`color-error`、`mr-12` 拉开间距；`remove: false` 可隐藏，`removeAction` 可改 action）。
+
+条目头部显示名称与简介，展开后内容区为 `tpl_markdown_editor`（编辑 / 预览标签 +
+textarea + 预览区）。无条目时渲染 `tpl_page_empty`。
 
 ### `app_tpl`
 

@@ -7,6 +7,7 @@ import type { ResultPageData } from "@/template/result/index.ts";
 import type { ExceptionPageData } from "@/template/exception/index.ts";
 import type { DetailPageData } from "@/template/detail/index.ts";
 import type { AppShellData } from "@/template/app/index.ts";
+import type { SkillsPageData } from "@/template/skills/index.ts";
 
 /**
  * 模块预览页的演示数据：`template/*` 的整页模板需要数据才能渲染出完整布局，
@@ -249,6 +250,51 @@ const appPreview: AppShellData = {
   pageData: pages.material_tpl,
 };
 
+const skillsPreview: SkillsPageData = {
+  title: "Skills",
+  subtitle: "项目内的开发规范与操作手册，点击条目展开查看与编辑 Markdown 内容",
+  empty: { title: "暂无 skills", description: "新规范落盘后在这里登记" },
+  items: [
+    {
+      key: "no-verify-during-dev",
+      name: "规范：开发过程中直接修改，不做自动验证",
+      summary: "开发过程中直接修改，不自行启动预览或截图；由用户通过页面确认",
+      open: true,
+      rows: 10,
+      content: [
+        "# 规范：开发过程中直接修改，不做自动验证",
+        "",
+        "- 状态：生效中（2026-12-09）",
+        "- 适用范围：本仓库的日常开发（模板、页面、路由、脚本调整）",
+        "",
+        "## 规则",
+        "",
+        "1. 用户会在本地启动并保持 `deno task view` 运行，页面由用户自己查看。",
+        "2. 开发过程中不启动 `deno task view`，不调用命令行的内置浏览器或截图验证页面。",
+        "3. 直接修改代码或模板；修改后说明变更点，按需做静态检查。",
+      ].join("\n"),
+    },
+    {
+      key: "no-inline-style",
+      name: "规范：模板只输出 class，不写内联样式",
+      summary: "模板只输出 class 与结构，不写颜色值或内联样式；样式问题转到 stylesheet",
+      rows: 10,
+      content: [
+        "# 规范：模板只输出 class，不写内联样式",
+        "",
+        "- 状态：生效中（2026-12-09）",
+        "- 适用范围：`element/**`、`comps/**`、`template/**`",
+        "",
+        "## 规则",
+        "",
+        "1. 模板只输出结构、class 与 `data-*`，不写 `style` 属性、颜色值、间距值或媒体查询。",
+        "2. 样式统一由 funxdata/stylesheet 提供。",
+        "3. class 契约以 docs/guide/style-binding.md 为准。",
+      ].join("\n"),
+    },
+  ],
+};
+
 /** 模块名 -> 整页模板与演示数据。 */
 export const PAGE_PREVIEWS: Record<string, { tpl: string; data: Record<string, unknown> }> = {
   app: { tpl: "app_tpl", data: appPreview as unknown as Record<string, unknown> },
@@ -264,4 +310,5 @@ export const PAGE_PREVIEWS: Record<string, { tpl: string; data: Record<string, u
   result: { tpl: "result_tpl", data: resultPreview as unknown as Record<string, unknown> },
   exception: { tpl: "exception_tpl", data: exceptionPreview as unknown as Record<string, unknown> },
   detail: { tpl: "detail_tpl", data: detailPreview as unknown as Record<string, unknown> },
+  skills: { tpl: "skills_tpl", data: skillsPreview as unknown as Record<string, unknown> },
 };

@@ -1,4 +1,5 @@
 import type {
+  CardSize,
   MediaCardItem,
   PageAction,
   PageBase,
@@ -16,6 +17,8 @@ export type MaterialPageData = PageBase & {
   items?: MediaCardItem[];
   /** 工具条左侧额外筛选 */
   filters?: PageAction[];
+  /** 卡片与网格尺寸类型，默认 sm（紧凑） */
+  size?: CardSize;
 };
 
 /** 素材管理页模板。 */
@@ -43,7 +46,7 @@ export const material_tpl: string = `
             </div>
           <% } %>
 
-          <%~ include("tpl_media_grid", { items: it.items, empty: slots.empty || it.empty, gridAttrs: slots.grid && slots.grid.attrs, gridClassName: slots.grid && slots.grid.className }) %>
+          <%~ include("tpl_media_grid", { items: it.items, size: it.size || 'sm', empty: slots.empty || it.empty, gridAttrs: slots.grid && slots.grid.attrs, gridClassName: slots.grid && slots.grid.className }) %>
         <% } %>
       </section>
     <% } %>

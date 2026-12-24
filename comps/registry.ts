@@ -52,6 +52,7 @@ import {
 import { tpl_design_choose, tpl_design_soft_list } from "@/comps/business/design.ts";
 import { chatinput_tpl } from "@/comps/chat/input/index.ts";
 import { tpl_accordion } from "@/comps/data-display/accordion/tpl.ts";
+import { tpl_markdown_editor } from "@/comps/forms/markdown-editor/tpl.ts";
 import { tpl_avatar } from "@/element/avatar/index.ts";
 import { tpl_drawer, tpl_drawer_form } from "@/comps/feedback/drawer/tpl.ts";
 import { tpl_dropdown } from "@/comps/forms/dropdown/tpl.ts";
@@ -70,7 +71,7 @@ import { tpl_video } from "@/element/video/index.ts";
 import { tpl_icon } from "@/element/icon/index.ts";
 import { tpl_label } from "@/element/label/index.ts";
 import { tpl_image_preview } from "@/element/images/index.ts";
-import { app_tpl, chattpl, dashboard_tpl, detail_tpl, docs_tpl, exception_tpl, form_tpl, list_tpl, material_tpl, project_tpl, result_tpl, setting_tpl, workspace_tpl } from "@/template/index.ts";
+import { app_tpl, chattpl, dashboard_tpl, detail_tpl, docs_tpl, exception_tpl, form_tpl, list_tpl, material_tpl, project_tpl, result_tpl, setting_tpl, skills_tpl, workspace_tpl } from "@/template/index.ts";
 import { tpl_rate } from "@/element/rate/index.ts";
 import { tpl_statistic } from "@/comps/data-display/statistic/tpl.ts";
 import { tpl_alert, tpl_page_error, tpl_page_loading } from "@/comps/feedback/state/tpl.ts";
@@ -110,6 +111,7 @@ export const templateDependencies: Record<string, string[]> = {
   ],
   form_tpl: ["tpl_drawer_form", "tpl_form_section", "tpl_form_actions"],
   dashboard_tpl: ["tpl_statistic"],
+  skills_tpl: ["tpl_page_header", "tpl_page_empty", "tpl_accordion", "tpl_markdown_editor"],
 
   // 页面骨架（tpl_page 的 header/toolbar/body 由 renderSlot 的 fallback 参数注入）
   tpl_page: ["tpl_page_header", "tpl_page_toolbar", "tpl_page_body"],
@@ -130,6 +132,7 @@ export const templateDependencies: Record<string, string[]> = {
   // 表单
   tpl_form_row: ["tpl_action"],
   tpl_form_section: ["tpl_field"],
+  tpl_markdown_editor: ["tpl_tabs"],
 
   // 布局
   tpl_frame_manager: ["tpl_module_steps"],
@@ -194,6 +197,7 @@ export const templates: Record<string, string> = {
   result_tpl,
   exception_tpl,
   detail_tpl,
+  skills_tpl,
 
   // 骨架
   tpl_action,
@@ -271,6 +275,7 @@ export const templates: Record<string, string> = {
 
   // 新增基础组件
   tpl_accordion,
+  tpl_markdown_editor,
   tpl_avatar,
   tpl_drawer,
   tpl_dropdown,

@@ -4,9 +4,10 @@
 /** 素材/文件夹卡片：接收单个 MediaCardItem；actionsLayout 控制操作展示方式 */
 export const tpl_media_card = `
 <% var attrs = function(obj){ if (!obj) return ''; return Object.keys(obj).map(function(k){ return ' ' + k + '="' + String(obj[k]).split(String.fromCharCode(34)).join('&quot;') + '"'; }).join(''); }; %>
+<% var cardSizeCls = function(size){ return size === 'sm' ? ' tpl-card--compact' : (size === 'lg' ? ' tpl-card--lg' : ''); }; %>
 <% var actions = it.actions || []; %>
 <% var inlineActions = it.actionsLayout === 'inline'; %>
-<div class="tpl-card" data-id="<%= it.id %>"<% if (it.uuid) { %> data-uuid="<%= it.uuid %>"<% } %>>
+<div class="tpl-card<%= cardSizeCls(it.size) %>" data-id="<%= it.id %>"<% if (it.uuid) { %> data-uuid="<%= it.uuid %>"<% } %>>
   <% if (actions.length) { %>
     <div class="tpl-card-tools<%= inlineActions ? ' tpl-card-tools-inline' : '' %>">
       <% if (inlineActions) { %>
@@ -54,7 +55,8 @@ export const tpl_media_card = `
 
 /** 项目卡片：整卡可点击，接收单个 ProjectCardItem */
 export const tpl_project_card = `
-<a class="tpl-card" href="<%= it.href || ('/workspace?puid=' + it.uuid) %>">
+<% var cardSizeCls = function(size){ return size === 'sm' ? ' tpl-card--compact' : (size === 'lg' ? ' tpl-card--lg' : ''); }; %>
+<a class="tpl-card<%= cardSizeCls(it.size) %>" href="<%= it.href || ('/workspace?puid=' + it.uuid) %>">
   <div class="tpl-card-cover"<% if (it.cover) { %> style="background-image:url('<%= it.cover %>')"<% } %>>
     <% if (it.cover) { %>
       <img src="<%= it.cover %>" alt="<%= it.name %>">
@@ -76,7 +78,8 @@ export const tpl_project_card = `
 
 /** 设计文件卡片：封面 + 名称 + 时间 + 悬停操作，接收单个 DesignFileItem */
 export const tpl_design_card = `
-<div class="tpl-card"<% if (it.uuid) { %> data-uuid="<%= it.uuid %>"<% } %>>
+<% var cardSizeCls = function(size){ return size === 'sm' ? ' tpl-card--compact' : (size === 'lg' ? ' tpl-card--lg' : ''); }; %>
+<div class="tpl-card<%= cardSizeCls(it.size) %>"<% if (it.uuid) { %> data-uuid="<%= it.uuid %>"<% } %>>
   <div class="tpl-card-cover"<% if (it.cover) { %> style="background-image:url('<%= it.cover %>')"<% } %>>
     <% if (it.icon_svg) { %>
       <span class="tpl-card-fileicon"><%~ it.icon_svg %></span>
@@ -105,8 +108,9 @@ export const tpl_design_card = `
 /** 新建卡片：接收 { key, title, icon?, id?, className?, attrs? } */
 export const tpl_add_card = `
 <% var attrs = function(obj){ if (!obj) return ''; return Object.keys(obj).map(function(k){ return ' ' + k + '="' + String(obj[k]).split(String.fromCharCode(34)).join('&quot;') + '"'; }).join(''); }; %>
+<% var addSizeCls = function(size){ return size === 'sm' ? ' tpl-add-card--compact' : (size === 'lg' ? ' tpl-add-card--lg' : ''); }; %>
 <% var extra = (it.id ? ' id="' + it.id + '"' : '') + attrs(it.attrs); %>
-<button class="tpl-add-card<%= it.className ? ' ' + it.className : '' %>"
+<button class="tpl-add-card<%= addSizeCls(it.size) %><%= it.className ? ' ' + it.className : '' %>"
         type="button"
         data-action="<%= it.key %>"<%~ extra %>>
   <i class="vg-icon <%= it.icon || 'icon-plus' %> tpl-add-card-icon"></i>
@@ -116,11 +120,13 @@ export const tpl_add_card = `
 
 /** 素材网格：接收 { items: MediaCardItem[], empty?: EmptyState | Slot, gridAttrs?, gridClassName? } */
 export const tpl_media_grid = `
+<% var cardSize = it.size || 'md'; %>
+<% var gridSizeCls = function(size){ return size === 'sm' ? ' tpl-grid--compact' : (size === 'lg' ? ' tpl-grid--lg' : ''); }; %>
 <% var gridAttrs = function(obj){ if (!obj) return ''; return Object.keys(obj).map(function(k){ return ' ' + k + '="' + String(obj[k]).split(String.fromCharCode(34)).join('&quot;') + '"'; }).join(''); }; %>
 <% if (it.items && it.items.length) { %>
-  <div class="tpl-grid<%= it.gridClassName ? ' ' + it.gridClassName : '' %>"<%~ gridAttrs(it.gridAttrs) %>>
+  <div class="tpl-grid<%= gridSizeCls(cardSize) %><%= it.gridClassName ? ' ' + it.gridClassName : '' %>"<%~ gridAttrs(it.gridAttrs) %>>
     <% it.items.forEach(function(item){ %>
-      <%~ include("tpl_media_card", item) %>
+      <%~ include("tpl_media_card", Object.assign({ size: cardSize }, item)) %>
     <% }) %>
   </div>
 <% } else { %>
@@ -131,14 +137,16 @@ export const tpl_media_grid = `
 /** 项目网格：接收 { items: ProjectCardItem[], addCard?: {...}, empty?: EmptyState | Slot, gridAttrs?, gridClassName? } */
 export const tpl_project_grid = `
 <% var projectItems = it.items || []; %>
+<% var cardSize = it.size || 'md'; %>
+<% var gridSizeCls = function(size){ return size === 'sm' ? ' tpl-grid--compact' : (size === 'lg' ? ' tpl-grid--lg' : ''); }; %>
 <% var gridAttrs = function(obj){ if (!obj) return ''; return Object.keys(obj).map(function(k){ return ' ' + k + '="' + String(obj[k]).split(String.fromCharCode(34)).join('&quot;') + '"'; }).join(''); }; %>
 <% if (projectItems.length || it.addCard) { %>
-  <div class="tpl-grid<%= it.gridClassName ? ' ' + it.gridClassName : '' %>"<%~ gridAttrs(it.gridAttrs) %>>
+  <div class="tpl-grid<%= gridSizeCls(cardSize) %><%= it.gridClassName ? ' ' + it.gridClassName : '' %>"<%~ gridAttrs(it.gridAttrs) %>>
     <% if (it.addCard) { %>
-      <%~ include("tpl_add_card", it.addCard) %>
+      <%~ include("tpl_add_card", Object.assign({ size: cardSize }, it.addCard)) %>
     <% } %>
     <% projectItems.forEach(function(item){ %>
-      <%~ include("tpl_project_card", item) %>
+      <%~ include("tpl_project_card", Object.assign({ size: cardSize }, item)) %>
     <% }) %>
   </div>
 <% } else { %>
@@ -148,11 +156,13 @@ export const tpl_project_grid = `
 
 /** 设计文件网格：接收 { items: DesignFileItem[], empty?: EmptyState | Slot, gridAttrs?, gridClassName? } */
 export const tpl_design_grid = `
+<% var cardSize = it.size || 'md'; %>
+<% var gridSizeCls = function(size){ return size === 'sm' ? ' tpl-grid--compact' : (size === 'lg' ? ' tpl-grid--lg' : ''); }; %>
 <% var gridAttrs = function(obj){ if (!obj) return ''; return Object.keys(obj).map(function(k){ return ' ' + k + '="' + String(obj[k]).split(String.fromCharCode(34)).join('&quot;') + '"'; }).join(''); }; %>
 <% if (it.items && it.items.length) { %>
-  <div class="tpl-grid<%= it.gridClassName ? ' ' + it.gridClassName : '' %>"<%~ gridAttrs(it.gridAttrs) %>>
+  <div class="tpl-grid<%= gridSizeCls(cardSize) %><%= it.gridClassName ? ' ' + it.gridClassName : '' %>"<%~ gridAttrs(it.gridAttrs) %>>
     <% it.items.forEach(function(item){ %>
-      <%~ include("tpl_design_card", item) %>
+      <%~ include("tpl_design_card", Object.assign({ size: cardSize }, item)) %>
     <% }) %>
   </div>
 <% } else { %>

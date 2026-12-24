@@ -548,6 +548,56 @@ const bindChat = (root: HTMLElement): void => {
   });
 };
 
+/** Markdown 编辑模块：编辑/预览切换，输入时用 marked 刷新预览。 */
+const bindMarkdownEditor = (root: HTMLElement): void => {
+  root.querySelectorAll<HTMLElement>("[data-markdown-editor]").forEach((editor) => {
+    const input = editor.querySelector<HTMLTextAreaElement>("[data-md-input]");
+    const preview = editor.querySelector<HTMLElement>("[data-md-preview]");
+    const panes = Array.from(editor.querySelectorAll<HTMLElement>("[data-md-pane]"));
+    if (!input || !preview) return;
+
+    let dirty = false;
+
+    const render = () => {
+      const marked = (globalThis as Record<string, unknown>)["marked"] as
+        | { parse?: (src: string) => string | Promise<string> }
+        | undefined;
+      if (!marked?.parse) {
+        preview.textContent = input.value;
+        return;
+      }
+      const source = input.value;
+      const result = marked.parse(source);
+      if (typeof result === "string") preview.innerHTML = result;
+      else {
+        void result.then((html) => {
+          if (input.value === source) preview.innerHTML = html;
+        });
+      }
+    };
+
+    const show = (key: string) => {
+      panes.forEach((pane) => {
+        pane.hidden = pane.dataset.mdPane !== key;
+      });
+      if (key === "preview" && (dirty || !preview.innerHTML.trim())) render();
+    };
+
+    editor.querySelectorAll<HTMLElement>(".tpl-tabs-item").forEach((tab) => {
+      tab.addEventListener("click", () => show(tab.dataset.tab || "edit"));
+    });
+
+    input.addEventListener("input", () => {
+      dirty = true;
+      const previewPane = panes.find((pane) => pane.dataset.mdPane === "preview");
+      if (!previewPane || !previewPane.hidden) render();
+    });
+
+    const previewPane = panes.find((pane) => pane.dataset.mdPane === "preview");
+    if (previewPane && !previewPane.hidden) render();
+  });
+};
+
 /** 绑定预览内的基础交互，让文档示例可以点击操作。 */
 export const bindPreview = (
   root: HTMLElement,
@@ -568,7 +618,9 @@ export const bindPreview = (
     if (content) content.hidden = !item.classList.contains("select");
   });
   root.querySelectorAll<HTMLElement>(".vg-accordion-title").forEach((title) => {
-    title.addEventListener("click", () => {
+    title.addEventListener("click", (event) => {
+      // 标题内的操作按钮（如最左侧删除按钮）不触发展开/收起
+      if ((event.target as Element | null)?.closest?.("[data-action]")) return;
       const item = title.closest<HTMLElement>(".vg-accordion-li");
       if (!item) return;
       const open = item.classList.toggle("select");
@@ -577,6 +629,9 @@ export const bindPreview = (
       if (content) content.hidden = !open;
     });
   });
+
+  // Markdown 编辑模块：标签切换与预览渲染
+  bindMarkdownEditor(root);
 
   // 下拉菜单 / 自定义 select
   root.querySelectorAll<HTMLElement>(".vg-dropdown-title").forEach((trigger) => {
@@ -811,7 +866,8 @@ export const bindPreview = (
     if (!action || action === "menu") return;
     button.addEventListener("click", () => {
       button.closest<HTMLElement>(".vg-dropdowns-content")?.classList.add("hide");
-      const label = (button.textContent || "").trim() || action;
+      const label = (button.textContent || "").trim() ||
+        button.getAttribute("aria-label") || action;
       const message = document.createElement("div");
       message.className = "vg-message";
       message.textContent = `演示：${label}`;

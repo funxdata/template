@@ -10,7 +10,32 @@
 | `tpl_project_card` | 单个 `ProjectCardItem` | 整卡可点击 |
 | `tpl_design_card` | 单个 `DesignFileItem` | 设计文件卡，悬停操作 |
 | `tpl_add_card` | `{ key, title, icon?, id?, className?, attrs? }` | 虚线新建卡；支持 id / data-* 透传 |
-| `tpl_media_grid` / `tpl_project_grid` / `tpl_design_grid` | `{ items, empty?, addCard?, gridAttrs?, gridClassName? }` | 网格 + 空状态（`empty` 可为 `EmptyState` 或插槽 `{ html }` / `{ tpl, data }`） |
+| `tpl_media_grid` / `tpl_project_grid` / `tpl_design_grid` | `{ items, empty?, addCard?, size?, gridAttrs?, gridClassName? }` | 网格 + 空状态（`empty` 可为 `EmptyState` 或插槽 `{ html }` / `{ tpl, data }`） |
+
+## 尺寸类型 `CardSize`
+
+卡片与网格支持 `size?: "sm" | "md" | "lg"`，用于不同宽高与尺寸：
+
+| `size` | 卡片类 | 网格类 | 新建卡类 | 说明 |
+| --- | --- | --- | --- | --- |
+| `sm` | `tpl-card--compact` | `tpl-grid--compact` | `tpl-add-card--compact` | 紧凑方形小卡（复用 stylesheet 已有 compact 样式） |
+| `md` | 无（默认 `.tpl-card`） | 无（默认 `.tpl-grid`） | 无 | 默认宽高比例 |
+| `lg` | `tpl-card--lg` | `tpl-grid--lg` | `tpl-add-card--lg` | 大号卡片；需 stylesheet 侧提供对应样式 |
+
+- 卡片模板读取 `it.size`；网格模板读取 `it.size`，同时应用到网格容器并透传给每个子卡片，子项自带 `size` 时优先。
+- 页面模板默认尺寸：`material_tpl` 为 `sm`，`project_tpl` / `workspace_tpl` 为 `md`，均支持页面级 `size` 覆盖。
+- 业务卡片默认尺寸：`tpl_material_card` 为 `sm`，`tpl_workspace_design_card` 为 `md`，
+  `tpl_plugin_card` 为 `lg`；支持 `it.size` 与行内 `row.size` 覆盖。
+  详见 [`material-card.md`](./material-card.md)、[`workspace-design-card.md`](./workspace-design-card.md)、
+  [`plugin-card.md`](./plugin-card.md)。
+- 类型 `CardSize` 定义在 `types/page.ts`，也从 `comps/index.ts` / `types/comps.ts` 导出。
+- 例：
+  ```ts
+  tpl.renderString(tpl_design_grid, {
+    size: "lg",
+    items: [{ uuid: "f-1", name: "主视觉.psd", cover: "/cover.png" }],
+  });
+  ```
 
 ## 操作分支
 

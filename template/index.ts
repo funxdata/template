@@ -16,6 +16,7 @@ import { dashboard_tpl } from "./dashboard/index.ts";
 import { result_tpl } from "./result/index.ts";
 import { exception_tpl } from "./exception/index.ts";
 import { detail_tpl } from "./detail/index.ts";
+import { skills_tpl } from "./skills/index.ts";
 
 export {
   chattpl,
@@ -31,6 +32,7 @@ export {
   result_tpl,
   exception_tpl,
   detail_tpl,
+  skills_tpl,
 };
 
 export type { AppShellData } from "./app/index.ts";
@@ -46,3 +48,4 @@ export type { DashboardPageData, DashboardAction, DashboardActivity } from "./da
 export type { ResultPageData, ResultAction, ResultStatus } from "./result/index.ts";
 export type { ExceptionPageData } from "./exception/index.ts";
 export type { DetailPageData, DetailItem, DetailAction } from "./detail/index.ts";
+export type { SkillsPageData, SkillItem } from "./skills/index.ts";

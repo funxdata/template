@@ -27,6 +27,8 @@ export type {
 };
 
 export type { AccordionData, AccordionItem } from "../comps/data-display/accordion/tpl.ts";
+export type { CardSize } from "../types/page.ts";
+export type { MarkdownEditorData } from "../comps/forms/markdown-editor/tpl.ts";
 export type { AvatarData } from "../element/avatar/index.ts";
 export type { DrawerBackdrop, DrawerData, DrawerPlacement, DrawerSize } from "../comps/feedback/drawer/tpl.ts";
 export type { DropdownData, DropdownItem } from "../comps/forms/dropdown/tpl.ts";

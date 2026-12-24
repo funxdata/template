@@ -69,6 +69,9 @@ export const DOC_GROUPS: DocGroup[] = [
       { key: "open-folder", title: "open-folder 目录", path: "comps/open-folder", group: "navigation" },
       // Data display
       { key: "card", title: "card 卡片", path: "comps/card", group: "data-display" },
+      { key: "material-card", title: "material-card 素材卡片", path: "comps/material-card", group: "data-display" },
+      { key: "workspace-design-card", title: "workspace-design-card 设计文件卡", path: "comps/workspace-design-card", group: "data-display" },
+      { key: "plugin-card", title: "plugin-card 插件卡片", path: "comps/plugin-card", group: "data-display" },
       { key: "table", title: "table 表格", path: "comps/table", group: "data-display" },
       { key: "statistic", title: "statistic 统计", path: "comps/statistic", group: "data-display" },
       { key: "accordion", title: "accordion 折叠", path: "comps/accordion", group: "data-display" },
@@ -77,6 +80,7 @@ export const DOC_GROUPS: DocGroup[] = [
       { key: "field", title: "field 表单字段", path: "comps/field", group: "forms" },
       { key: "dropdown", title: "dropdown 下拉", path: "comps/dropdown", group: "forms" },
       { key: "select", title: "select 选择", path: "comps/select", group: "forms" },
+      { key: "markdown-editor", title: "markdown-editor Markdown 编辑", path: "comps/markdown-editor", group: "forms" },
       // Feedback
       { key: "dialog", title: "dialog 对话框", path: "comps/dialog", group: "feedback" },
       { key: "drawer", title: "drawer 抽屉", path: "comps/drawer", group: "feedback" },
@@ -129,6 +133,7 @@ export const DOC_GROUPS: DocGroup[] = [
       { key: "result", title: "result 结果页", path: "template/result" },
       { key: "exception", title: "exception 异常页", path: "template/exception" },
       { key: "detail", title: "detail 详情页", path: "template/detail" },
+      { key: "skills", title: "skills 技能列表", path: "template/skills" },
     ],
   },
 ];

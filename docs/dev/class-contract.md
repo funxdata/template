@@ -28,8 +28,14 @@ deno run -A src/check-class-contract.ts
 | `is-end` | `comps/layout/shell/tpl.ts` | stylesheet | 已覆盖（stylesheet 1.2.11） |
 | `set-avatar` | `comps/forms/form/tpl.ts` | stylesheet | 已覆盖（stylesheet 1.2.11） |
 | `tpl-aside-extra` | `comps/navigation/nav/tpl.ts` | stylesheet | 已覆盖（stylesheet 1.2.11） |
+| `tpl-add-card--compact` | `comps/data-display/card/tpl.ts` | stylesheet | 已覆盖（stylesheet 1.2.11，动态输出，对应 size: sm） |
+| `tpl-add-card--lg` | `comps/data-display/card/tpl.ts` | stylesheet | 待 stylesheet（大号新建卡，对应 size: lg） |
+| `tpl-card--compact` | `comps/data-display/card/tpl.ts` | stylesheet | 已覆盖（stylesheet 1.2.11，动态输出，对应 size: sm） |
+| `tpl-card--lg` | `comps/data-display/card/tpl.ts` | stylesheet | 待 stylesheet（大号卡片，对应 size: lg） |
 | `tpl-card-action` | `comps/data-display/card/tpl.ts` | stylesheet | 已覆盖（stylesheet 1.2.11，动态输出） |
 | `tpl-card-tools-inline` | `comps/data-display/card/tpl.ts` | stylesheet | 已覆盖（stylesheet 1.2.11，动态输出） |
+| `tpl-grid--compact` | `comps/data-display/card/tpl.ts` | stylesheet | 已覆盖（stylesheet 1.2.11，动态输出，对应 size: sm） |
+| `tpl-grid--lg` | `comps/data-display/card/tpl.ts` | stylesheet | 待 stylesheet（大号网格，对应 size: lg） |
 | `vg-menus` | `comps/navigation/menus/tpl.ts` | stylesheet | 已覆盖（stylesheet 1.2.11） |
 | `vg-tabs-btn` | `comps/navigation/nav/tpl.ts` | stylesheet | 已覆盖（stylesheet 1.2.11） |
 

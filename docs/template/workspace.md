@@ -7,15 +7,18 @@
 ```ts
 {
   ...PageBase,
+  size?: CardSize;             // 卡片与网格尺寸，默认 md
   project?: { uuid?, name, description? };
   tabs?: TabItem[];            // 文件 / 设置
   activeTab?: string;
   breadcrumbs?: BreadcrumbItem[];
-  files?: DesignFileItem[];    // name, cover, icon_svg, updated_at_display, actions
+  files?: DesignFileItem[];    // name, cover, icon_svg, updated_at_display, actions, size?
 }
 ```
 
 工具条里同时放标签页、面包屑和新建按钮，窄屏自动换行。
+设计文件卡默认 `size: "md"`，传 `"sm"` 或 `"lg"` 可调整卡片与网格尺寸；`item.size`
+可单独覆盖。
 
 ## 用法
 

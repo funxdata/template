@@ -21,9 +21,13 @@ const html = tpl.renderString(tpl_accordion, {
 | 字段 | 说明 |
 | --- | --- |
 | `items[].title` | 面板标题 |
+| `items[].desc` | 头部简介，显示在标题下方（可选） |
 | `items[].content` | 内容 HTML（插槽） |
 | `items[].open` | 展开态，追加 `select` |
 | `items[].disabled` | 禁用态 |
+| `items[].remove` | 头部最左侧输出删除图标按钮 |
+| `items[].removeAction` | 删除按钮的 `data-action`，默认 `remove` |
+| `items[].removeIcon` | 删除按钮图标，默认 `icon-close`（x 型） |
 | `key` | 用于生成 `aria-controls` 的实例 key |
 
 标题输出 `aria-expanded` 与 `aria-controls`，内容区 id 与之一一对应。
@@ -34,14 +38,22 @@ const html = tpl.renderString(tpl_accordion, {
 <ul class="vg-accordion">
   <li class="vg-accordion-li select">
     <div class="vg-accordion-title">
-      <span class="name">基础设置</span>
+      <button class="vg-btn btn-icons btn-size-sm mr-12" type="button" data-action="remove" data-key="s-1" title="删除" aria-label="删除">
+        <i class="vg-icon icon-close color-error" aria-hidden="true"></i>
+      </button>
+      <div class="name">
+        <div class="font-weight-lg">基础设置</div>
+        <div class="font-size-12 color-gray-500">面板头部的简介</div>
+      </div>
       <i class="vg-icon icon-down" aria-hidden="true"></i>
     </div>
     <div class="vg-accordion-content">默认展开内容</div>
   </li>
   <li class="vg-accordion-li">
     <div class="vg-accordion-title">
-      <span class="name">高级设置</span>
+      <div class="name">
+        <div class="font-weight-lg">高级设置</div>
+      </div>
       <i class="vg-icon icon-down" aria-hidden="true"></i>
     </div>
     <div class="vg-accordion-content">点击标题展开。</div>

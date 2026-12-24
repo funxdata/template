@@ -111,6 +111,17 @@ const overrides: Record<string, Record<string, unknown>> = {
   result_tpl: { status: "success", actions: [] },
   setting_tpl: { items: [], groups: [], tabs: [] },
   workspace_tpl: { files: [], tabs: [], breadcrumbs: [], actions: [] },
+  skills_tpl: {
+    items: [
+      {
+        key: "no-inline-style",
+        name: "规范：模板只输出 class",
+        summary: "不写颜色值或内联样式",
+        content: "# 规范\n\n- 只输出 class",
+        open: true,
+      },
+    ],
+  },
 
   // 动态模板插槽：指向已注册的模板
   tpl_shell: {
@@ -180,6 +191,12 @@ const overrides: Record<string, Record<string, unknown>> = {
 
   // 元素
   tpl_accordion: { items: [], key: "acc" },
+  tpl_markdown_editor: {
+    name: "content",
+    value: "# 标题",
+    preview: "<h1>标题</h1>",
+    rows: 6,
+  },
   tpl_avatar: { src: "/a.png", text: "A" },
   tpl_image_preview: { images: [], index: 0, src: "", pdf: false, sidebar: false },
   tpl_label: { text: "标签" },

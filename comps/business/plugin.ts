@@ -2,10 +2,13 @@
  * 插件市场业务模板（由 dytescn/ui plugins_ui 迁移而来）。
  */
 
-/** 插件 / 软件卡片：已安装标记、更多操作菜单与版本提示。 */
+/** 插件 / 软件卡片：已安装标记、更多操作菜单与版本提示。默认 `lg` 大号尺寸。 */
 export const tpl_plugin_card = `
+<% var cardSizeCls = function(size){ return size === 'sm' ? ' tpl-card--compact' : (size === 'lg' ? ' tpl-card--lg' : ''); }; %>
+<% var defaultSize = it.size || 'lg'; %>
 <% it.lists.forEach(function(row){ %>
-  <div class="tpl-card plugin-card<%= row.installed ? ' is-installed' : '' %>" data-id="<%= row.uuid %>" data-uuid="<%= row.uuid %>">
+  <% var size = row.size || defaultSize; %>
+  <div class="tpl-card plugin-card<%= row.installed ? ' is-installed' : '' %><%= cardSizeCls(size) %>" data-id="<%= row.uuid %>" data-uuid="<%= row.uuid %>">
     <div class="tpl-card-tools">
       <div class="vg-dropdowns">
         <button class="vg-btn btn-icons btn-size-sm" type="button" data-action="menu" title="更多">

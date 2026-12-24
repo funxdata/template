@@ -7,13 +7,15 @@
 ```ts
 {
   ...PageBase,
-  items?: ProjectCardItem[];   // uuid, name, cover, icon, updated_at, href
-  addCard?: { key, title, icon? };
+  size?: CardSize;             // 卡片与网格尺寸，默认 md
+  items?: ProjectCardItem[];   // uuid, name, cover, icon, updated_at, href, size?
+  addCard?: { key, title, icon?, size? };
   filters?: PageAction[];      // 已归档等
 }
 ```
 
 `tpl_project_grid` 在没有项目时仍会渲染「新建卡」。
+默认 `size: "md"`，传 `"sm"` 或 `"lg"` 可调整卡片与网格尺寸；`addCard.size` / `item.size` 可单独覆盖。
 
 ## 用法
 

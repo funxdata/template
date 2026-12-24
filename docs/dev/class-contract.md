@@ -564,7 +564,6 @@ deno run -A src/check-class-contract.ts
 | `shrink-0` | `comps/chat/shells.ts` | 已登记 |
 | `slidebar-context-menu` | `comps/chat/shells.ts` | 已登记 |
 | `text-foreground` | `comps/chat/shells.ts` | 已登记 |
-| `tpl-card-installed-badge` | `comps/business/plugin.ts` | 已登记 |
 | `tpl-card-name-text` | `comps/business/plugin.ts` | 已登记 |
 | `tpl-chat-flow-call-row` | `comps/chat/shells.ts` | 已登记 |
 | `tpl-chat-flow-label` | `comps/chat/shells.ts` | 已登记 |

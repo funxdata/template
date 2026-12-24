@@ -1,7 +1,7 @@
 # plugin-card 插件卡片
 
 `comps/business/plugin.ts` 提供 `tpl_plugin_card`：插件 / 软件市场卡片列表，
-展示封面、名称、类型与状态，支持已安装标记和更多操作菜单。
+展示封面、名称、类型与状态，支持已安装高亮边框和更多操作菜单。
 
 ## 数据
 
@@ -12,7 +12,7 @@
     uuid: string;
     name: string;
     cover?: string;
-    installed?: boolean;       // 已安装，追加 is-installed 与徽标
+    installed?: boolean;       // 已安装，追加 is-installed（高亮边框）
     type_label?: string;
     status_text?: string;
     updated_at_text?: string;
@@ -89,7 +89,6 @@ const html = tpl.renderString(tpl_plugin_card, {
     <div class="tpl-card-main">
       <p class="tpl-card-name" title="设计协作助手">
         <span class="tpl-card-name-text">设计协作助手</span>
-        <span class="tpl-card-installed-badge">已安装</span>
       </p>
       <p class="tpl-card-meta">效率 · 已启用</p>
       <p class="tpl-card-meta">更新于 2026-10-20</p>

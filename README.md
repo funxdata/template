@@ -49,6 +49,7 @@ deno add jsr:@funxdata/template
 | `exception_tpl` | 异常页：403/404/500 | Arco Pro Exception |
 | `detail_tpl` | 详情页：页头/操作/描述字段 | Arco Pro Detail |
 | `skills_tpl` | skills 列表：主标题右侧添加按钮 + 标题左侧删除图标 + 手风琴头部简介 + Markdown 编辑模块 | skills 规范页 |
+| `taskflows_tpl` | 任务流编辑（画布）：页头添加步骤/保存/运行 + 画布节点与连线 + 节点插件/方法/AI 一排、参数说明单独一行 | taskflows 规范页 |
 
 #### 组件模板
 

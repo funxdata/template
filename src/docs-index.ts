@@ -134,6 +134,7 @@ export const DOC_GROUPS: DocGroup[] = [
       { key: "exception", title: "exception 异常页", path: "template/exception" },
       { key: "detail", title: "detail 详情页", path: "template/detail" },
       { key: "skills", title: "skills 技能列表", path: "template/skills" },
+      { key: "taskflows", title: "taskflows 任务流编辑", path: "template/taskflows" },
     ],
   },
 ];

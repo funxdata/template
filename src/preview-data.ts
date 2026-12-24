@@ -8,6 +8,7 @@ import type { ExceptionPageData } from "@/template/exception/index.ts";
 import type { DetailPageData } from "@/template/detail/index.ts";
 import type { AppShellData } from "@/template/app/index.ts";
 import type { SkillsPageData } from "@/template/skills/index.ts";
+import type { TaskflowsPageData } from "@/template/taskflows/index.ts";
 
 /**
  * 模块预览页的演示数据：`template/*` 的整页模板需要数据才能渲染出完整布局，
@@ -295,6 +296,49 @@ const skillsPreview: SkillsPageData = {
   ],
 };
 
+const taskflowsPreview: TaskflowsPageData = {
+  title: "新客欢迎流程",
+  subtitle: "用户注册后自动发送欢迎邮件并同步线索",
+  pluginOptions: ["用户注册", "发送欢迎邮件", "调用 AI 助手", "数据库查询", "发送短信", "更新客户标签"],
+  methodOptions: ["Webhook", "HTTP 请求", "消息推送", "SQL 查询", "脚本执行", "AI 调用"],
+  steps: [
+    {
+      key: "trigger-signup",
+      plugin: "用户注册",
+      method: "Webhook",
+      useAI: false,
+      position: { x: 16, y: 72 },
+      params: [
+        "# 输入输出参数",
+        "",
+        "- 输入：`user.signup`",
+        "- 来源：官网 / 应用",
+      ].join("\n"),
+    },
+    {
+      key: "send-welcome",
+      plugin: "发送欢迎邮件",
+      method: "消息推送",
+      useAI: true,
+      position: { x: 216, y: 72 },
+      params: [
+        "# 输入输出参数",
+        "",
+        "1. 输入：`email`、`template = welcome`",
+        "2. 输出：`message_id`",
+      ].join("\n"),
+    },
+    {
+      key: "check-plan",
+      plugin: "数据库查询",
+      method: "SQL 查询",
+      useAI: true,
+      position: { x: 416, y: 72 },
+      params: "输入：`customer_id`\n\n输出：`is_paid`、`plan`",
+    },
+  ],
+};
+
 /** 模块名 -> 整页模板与演示数据。 */
 export const PAGE_PREVIEWS: Record<string, { tpl: string; data: Record<string, unknown> }> = {
   app: { tpl: "app_tpl", data: appPreview as unknown as Record<string, unknown> },
@@ -311,4 +355,5 @@ export const PAGE_PREVIEWS: Record<string, { tpl: string; data: Record<string, u
   exception: { tpl: "exception_tpl", data: exceptionPreview as unknown as Record<string, unknown> },
   detail: { tpl: "detail_tpl", data: detailPreview as unknown as Record<string, unknown> },
   skills: { tpl: "skills_tpl", data: skillsPreview as unknown as Record<string, unknown> },
+  taskflows: { tpl: "taskflows_tpl", data: taskflowsPreview as unknown as Record<string, unknown> },
 };

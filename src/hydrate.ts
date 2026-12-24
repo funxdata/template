@@ -548,6 +548,253 @@ const bindChat = (root: HTMLElement): void => {
   });
 };
 
+/** taskflows 画布演示：节点自动布局、连线绘制、节点选中与节点配置面板切换。 */
+const bindTaskflows = (root: HTMLElement): void => {
+  const NODE_WIDTH = 168;
+
+  root.querySelectorAll<HTMLElement>("[data-taskflow-editor]").forEach((editor) => {
+    const canvas = editor.querySelector<HTMLElement>("[data-taskflow-canvas]");
+    if (!canvas) return;
+    const nodes = Array.from(editor.querySelectorAll<HTMLElement>("[data-taskflow-node]"));
+    const panels = Array.from(editor.querySelectorAll<HTMLElement>("[data-taskflow-panel-step]"));
+    if (!nodes.length) return;
+
+    // 紧凑布局：画布在上，节点配置面板在下、字段横向排成一排
+    editor.style.display = "flex";
+    editor.style.flexDirection = "column";
+    editor.style.gap = "10px";
+    editor.querySelectorAll<HTMLElement>(".tpl-taskflow-canvas-panel, .tpl-taskflow-panel")
+      .forEach((section) => {
+        section.style.padding = "10px";
+        section.style.gap = "8px";
+      });
+    const page = editor.closest<HTMLElement>(".tpl-page");
+    page?.querySelectorAll<HTMLElement>(".tpl-page-title").forEach((el) => {
+      el.style.fontSize = "16px";
+    });
+    page?.querySelectorAll<HTMLElement>(".tpl-page-subtitle").forEach((el) => {
+      el.style.fontSize = "12px";
+    });
+
+    // 演示布局：绝对定位节点；有 data-x / data-y 时按数据定位，否则按顺序横排
+    canvas.style.position = "relative";
+    canvas.style.overflow = "auto";
+    const positions = new Map<string, { x: number; y: number }>();
+    let maxX = 0;
+    let maxY = 0;
+
+    nodes.forEach((node, index) => {
+      const key = node.dataset.taskflowNode || "";
+      const rawX = node.dataset.x;
+      const rawY = node.dataset.y;
+      const x = rawX !== undefined && rawX !== "" && Number.isFinite(Number(rawX))
+        ? Number(rawX)
+        : 16 + index * (NODE_WIDTH + 32);
+      const y = rawY !== undefined && rawY !== "" && Number.isFinite(Number(rawY))
+        ? Number(rawY)
+        : 64;
+      positions.set(key, { x, y });
+
+      node.style.position = "absolute";
+      node.style.left = `${x}px`;
+      node.style.top = `${y}px`;
+      node.style.width = `${NODE_WIDTH}px`;
+      node.style.display = "flex";
+      node.style.flexDirection = "column";
+      node.style.gap = "2px";
+      node.style.padding = "8px";
+      node.style.background = "#fff";
+      node.style.border = "1px solid var(--border-color-200, #d1d9e0)";
+      node.style.borderRadius = "8px";
+      node.style.boxShadow = "0 1px 4px rgba(0, 0, 0, .06)";
+      node.style.cursor = "pointer";
+      node.style.zIndex = "1";
+
+      node.querySelectorAll<HTMLElement>("p").forEach((p) => {
+        p.style.margin = "0";
+      });
+      node.querySelectorAll<HTMLElement>(".font-size-12").forEach((el) => {
+        el.style.fontSize = "11px";
+      });
+      const nodeName = node.querySelector<HTMLElement>('[data-role="node-name"]');
+      if (nodeName) nodeName.style.fontSize = "12px";
+      const nodeDesc = node.querySelector<HTMLElement>('[data-role="node-desc"]');
+      if (nodeDesc) nodeDesc.style.fontSize = "11px";
+      node.querySelectorAll<HTMLElement>('button[data-action="delete-taskflow-step"]')
+        .forEach((button) => {
+          button.style.height = "1.25rem";
+          button.style.width = "1.25rem";
+          button.style.padding = "0";
+        });
+      node.querySelectorAll<HTMLElement>(".tpl-taskflow-port").forEach((port) => {
+        port.style.position = "absolute";
+        port.style.top = "50%";
+        port.style.width = "8px";
+        port.style.height = "8px";
+        port.style.borderRadius = "50%";
+        port.style.background = "#fff";
+        port.style.border = "2px solid var(--theme-brand, #00bd81)";
+        port.style.transform = "translateY(-50%)";
+        if (port.dataset.port === "in") port.style.left = "-5px";
+        else port.style.right = "-5px";
+      });
+
+      maxX = Math.max(maxX, x + NODE_WIDTH);
+      maxY = Math.max(maxY, y + node.offsetHeight);
+    });
+    canvas.style.minHeight = `${Math.max(200, maxY + 40)}px`;
+
+    // 连线：读取模板输出的 edge 列表，缺省按节点顺序串联
+    const svg = canvas.querySelector<SVGSVGElement>("[data-taskflow-edges]");
+    if (svg) {
+      svg.style.position = "absolute";
+      svg.style.left = "0";
+      svg.style.top = "0";
+      svg.style.pointerEvents = "none";
+      svg.style.zIndex = "0";
+      svg.setAttribute("width", String(Math.max(maxX + 24, 200)));
+      svg.setAttribute("height", String(Math.max(maxY + 24, 200)));
+
+      let edges = Array.from(editor.querySelectorAll<HTMLElement>("[data-taskflow-edge]")).map((edge) => ({
+        source: edge.dataset.source || "",
+        target: edge.dataset.target || "",
+      }));
+      if (!edges.length) {
+        const keys = nodes.map((node) => node.dataset.taskflowNode || "");
+        edges = keys.slice(1).map((key, index) => ({ source: keys[index], target: key }));
+      }
+
+      for (const edge of edges) {
+        const source = nodes.find((node) => node.dataset.taskflowNode === edge.source);
+        const target = nodes.find((node) => node.dataset.taskflowNode === edge.target);
+        const sourcePos = positions.get(edge.source);
+        const targetPos = positions.get(edge.target);
+        if (!source || !target || !sourcePos || !targetPos) continue;
+        const x1 = sourcePos.x + source.offsetWidth;
+        const y1 = sourcePos.y + source.offsetHeight / 2;
+        const x2 = targetPos.x;
+        const y2 = targetPos.y + target.offsetHeight / 2;
+        const dx = Math.max(28, Math.abs(x2 - x1) / 2);
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`);
+        path.setAttribute("class", "tpl-taskflow-edge");
+        path.setAttribute("fill", "none");
+        path.setAttribute("stroke", "#00bd81");
+        path.setAttribute("stroke-width", "1.5");
+        svg.append(path);
+      }
+    }
+
+    const select = (key: string) => {
+      nodes.forEach((node) => {
+        const active = node.dataset.taskflowNode === key;
+        node.classList.toggle("select", active);
+        node.style.borderColor = active
+          ? "var(--theme-brand, #00bd81)"
+          : "var(--border-color-200, #d1d9e0)";
+        node.style.boxShadow = active
+          ? "0 0 0 2px rgba(0, 189, 129, .18)"
+          : "0 2px 8px rgba(0, 0, 0, .06)";
+      });
+      panels.forEach((panel) => {
+        const active = panel.dataset.taskflowPanelStep === key;
+        panel.hidden = !active;
+        panel.style.display = active ? "flex" : "none";
+      });
+      canvas.dataset.taskflowSelected = key;
+    };
+
+    nodes.forEach((node) => {
+      node.addEventListener("click", (event) => {
+        if ((event.target as Element | null)?.closest?.("[data-action]")) return;
+        select(node.dataset.taskflowNode || "");
+      });
+    });
+
+    // 节点配置面板：紧凑尺寸，字段尽量横向排成一排
+    panels.forEach((panel) => {
+      const key = panel.dataset.taskflowPanelStep || "";
+      const node = nodes.find((item) => item.dataset.taskflowNode === key);
+      if (!node) return;
+      panel.style.flexDirection = "column";
+      panel.style.gap = "6px";
+      panel.style.display = panel.hidden ? "none" : "flex";
+      panel.querySelectorAll<HTMLElement>(".tpl-page-section-header").forEach((header) => {
+        header.style.gap = "8px";
+      });
+      panel.querySelectorAll<HTMLElement>(".tpl-page-section-title").forEach((title) => {
+        title.style.fontSize = "12px";
+      });
+      panel.querySelectorAll<HTMLElement>("[data-taskflow-step]").forEach((row) => {
+        row.style.gap = "8px";
+      });
+      panel.querySelectorAll<HTMLElement>(".tpl-taskflow-fields").forEach((fields) => {
+        fields.style.display = "flex";
+        fields.style.flexWrap = "wrap";
+        fields.style.alignItems = "flex-start";
+        fields.style.gap = "12px";
+        const isContent = fields.dataset.taskflowFields === "content";
+        fields.querySelectorAll<HTMLElement>(":scope > *").forEach((field) => {
+          const isUseAI = field.dataset.taskflowField === "useAI";
+          field.style.flex = isContent ? "1 1 100%" : (isUseAI ? "0 0 auto" : "1 1 120px");
+          field.style.minWidth = isContent ? "0" : (isUseAI ? "auto" : "110px");
+          field.style.gap = "4px";
+        });
+      });
+      panel.querySelectorAll<HTMLElement>(".tpl-input-label").forEach((label) => {
+        label.style.fontSize = "12px";
+      });
+      panel.querySelectorAll<HTMLInputElement | HTMLSelectElement>(".tpl-input").forEach((control) => {
+        control.style.height = "28px";
+        control.style.fontSize = "12px";
+        control.style.padding = "0 8px";
+      });
+      panel.querySelectorAll<HTMLInputElement>('input[type="checkbox"]').forEach((checkbox) => {
+        checkbox.style.width = "14px";
+        checkbox.style.height = "14px";
+        checkbox.style.margin = "0";
+      });
+      panel.querySelectorAll<HTMLElement>('[data-markdown-editor]').forEach((editorEl) => {
+        editorEl.style.gap = "4px";
+      });
+      panel.querySelectorAll<HTMLElement>(".tpl-tabs-item").forEach((tab) => {
+        tab.style.fontSize = "12px";
+        tab.style.padding = "3px 6px";
+      });
+      panel.querySelectorAll<HTMLTextAreaElement>("textarea").forEach((textarea) => {
+        textarea.style.fontSize = "12px";
+      });
+      panel.querySelectorAll<HTMLElement>(".vg-textarea").forEach((area) => {
+        area.style.padding = "4px";
+      });
+
+      const updateDesc = () => {
+        const method = panel.querySelector<HTMLSelectElement>('[data-step-field="method"]')?.value || "";
+        const useAI = panel.querySelector<HTMLInputElement>('[data-step-field="useAI"]')?.checked || false;
+        const desc = node.querySelector<HTMLElement>('[data-role="node-desc"]');
+        if (desc) {
+          desc.textContent = [method, useAI ? "AI" : ""].filter(Boolean).join(" · ") || "—";
+        }
+      };
+      panel.querySelectorAll<HTMLInputElement>('[data-step-field="plugin"]').forEach((input) => {
+        input.addEventListener("input", () => {
+          const name = node.querySelector<HTMLElement>('[data-role="node-name"]');
+          if (name) name.textContent = input.value || "未选择插件";
+        });
+      });
+      panel.querySelectorAll<HTMLSelectElement>('[data-step-field="method"]').forEach((selectEl) => {
+        selectEl.addEventListener("change", updateDesc);
+      });
+      panel.querySelectorAll<HTMLInputElement>('[data-step-field="useAI"]').forEach((checkbox) => {
+        checkbox.addEventListener("change", updateDesc);
+      });
+    });
+
+    const initial = canvas.dataset.taskflowSelected || nodes[0].dataset.taskflowNode || "";
+    select(initial);
+  });
+};
+
 /** Markdown 编辑模块：编辑/预览切换，输入时用 marked 刷新预览。 */
 const bindMarkdownEditor = (root: HTMLElement): void => {
   root.querySelectorAll<HTMLElement>("[data-markdown-editor]").forEach((editor) => {
@@ -632,6 +879,9 @@ export const bindPreview = (
 
   // Markdown 编辑模块：标签切换与预览渲染
   bindMarkdownEditor(root);
+
+  // taskflows 画布：节点布局、连线、选中与右侧面板联动
+  bindTaskflows(root);
 
   // 下拉菜单 / 自定义 select
   root.querySelectorAll<HTMLElement>(".vg-dropdown-title").forEach((trigger) => {

@@ -122,6 +122,30 @@ const overrides: Record<string, Record<string, unknown>> = {
       },
     ],
   },
+  taskflows_tpl: {
+    title: "新客欢迎流程",
+    pluginOptions: ["用户注册", "发送欢迎邮件", "数据库查询"],
+    methodOptions: ["Webhook", "消息推送", "SQL 查询"],
+    steps: [
+      {
+        key: "trigger-signup",
+        plugin: "用户注册",
+        method: "Webhook",
+        useAI: false,
+        position: { x: 16, y: 72 },
+        params: "# 输入输出参数\n\n- 输入：user.signup",
+      },
+      {
+        key: "send-welcome",
+        plugin: "发送欢迎邮件",
+        method: "消息推送",
+        useAI: true,
+        position: { x: 216, y: 72 },
+        params: "输入：email\n\n输出：message_id",
+      },
+    ],
+    edges: [{ source: "trigger-signup", target: "send-welcome" }],
+  },
 
   // 动态模板插槽：指向已注册的模板
   tpl_shell: {

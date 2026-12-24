@@ -166,6 +166,17 @@ deno run -A src/check-class-contract.ts
 | `tpl-tabs` | `comps/navigation/nav/tpl.ts` | 已登记 |
 | `tpl-tabs-block` | `template/material/index.ts`, `template/setting/index.ts` | 已登记 |
 | `tpl-tabs-item` | `comps/navigation/nav/tpl.ts` | 已登记 |
+| `tpl-taskflow-canvas` | `template/taskflows/index.ts` | 待 stylesheet（taskflows 画布） |
+| `tpl-taskflow-canvas-panel` | `template/taskflows/index.ts` | 待 stylesheet（taskflows 画布） |
+| `tpl-taskflow-edge` | `template/taskflows/index.ts` | 待 stylesheet（taskflows 画布） |
+| `tpl-taskflow-edges` | `template/taskflows/index.ts` | 待 stylesheet（taskflows 画布） |
+| `tpl-taskflow-editor` | `template/taskflows/index.ts` | 待 stylesheet（taskflows 画布） |
+| `tpl-taskflow-fields` | `template/taskflows/index.ts` | 待 stylesheet（taskflows 配置字段一排） |
+| `tpl-taskflow-node` | `template/taskflows/index.ts` | 待 stylesheet（taskflows 画布） |
+| `tpl-taskflow-nodes` | `template/taskflows/index.ts` | 待 stylesheet（taskflows 画布） |
+| `tpl-taskflow-panel` | `template/taskflows/index.ts` | 待 stylesheet（taskflows 画布） |
+| `tpl-taskflow-port` | `template/taskflows/index.ts` | 待 stylesheet（taskflows 画布） |
+| `tpl-taskflow-step-panel` | `template/taskflows/index.ts` | 待 stylesheet（taskflows 画布） |
 | `tpl-thread` | `comps/layout/shell/tpl.ts` | 已登记 |
 | `tpl-thread-bubble` | `comps/layout/shell/tpl.ts` | 已登记 |
 | `tpl-thread-composer` | `comps/layout/shell/tpl.ts` | 已登记 |
@@ -384,6 +395,7 @@ deno run -A src/check-class-contract.ts
 | `icon-paperclip` | `comps/chat/composer/index.ts` | 已登记 |
 | `icon-plus` | `comps/chat/input/tpl.ts`, `comps/chat/thread/list.ts`, `comps/forms/form/tpl.ts` 等 | 已登记 |
 | `icon-right` | `comps/chat/message/branch-picker.ts`, `comps/navigation/pagination/index.ts` | 已登记 |
+| `icon-save` | `template/taskflows/index.ts` | 已登记 |
 | `icon-search` | `comps/forms/form/tpl.ts` | 已登记 |
 | `icon-setting-horizontal` | `comps/chat/message/tool-call.ts`, `comps/chat/thread/header.ts` | 已登记 |
 | `icon-spin` | `comps/chat/message/loading.ts` | 已登记 |

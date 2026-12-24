@@ -21,3 +21,4 @@ export type { ResultPageData, ResultAction, ResultStatus } from "../template/res
 export type { ExceptionPageData } from "../template/exception/index.ts";
 export type { DetailPageData, DetailItem, DetailAction } from "../template/detail/index.ts";
 export type { SkillsPageData, SkillItem } from "../template/skills/index.ts";
+export type { TaskflowsPageData, TaskflowStep, TaskflowEdge } from "../template/taskflows/index.ts";

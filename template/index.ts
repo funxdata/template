@@ -17,6 +17,7 @@ import { result_tpl } from "./result/index.ts";
 import { exception_tpl } from "./exception/index.ts";
 import { detail_tpl } from "./detail/index.ts";
 import { skills_tpl } from "./skills/index.ts";
+import { taskflows_tpl } from "./taskflows/index.ts";
 
 export {
   chattpl,
@@ -33,6 +34,7 @@ export {
   exception_tpl,
   detail_tpl,
   skills_tpl,
+  taskflows_tpl,
 };
 
 export type { AppShellData } from "./app/index.ts";
@@ -49,3 +51,4 @@ export type { ResultPageData, ResultAction, ResultStatus } from "./result/index.
 export type { ExceptionPageData } from "./exception/index.ts";
 export type { DetailPageData, DetailItem, DetailAction } from "./detail/index.ts";
 export type { SkillsPageData, SkillItem } from "./skills/index.ts";
+export type { TaskflowsPageData, TaskflowStep, TaskflowEdge } from "./taskflows/index.ts";

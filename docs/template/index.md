@@ -25,6 +25,7 @@
 | exception | [`exception.md`](./exception.md) |
 | detail | [`detail.md`](./detail.md) |
 | skills | [`skills.md`](./skills.md) |
+| taskflows | [`taskflows.md`](./taskflows.md) |
 | migration | [`migration.md`](./migration.md) |
 
 ---
@@ -47,6 +48,7 @@
 | `exception_tpl` | `template/exception/index.ts` | 异常页 | 状态码 → 标题/说明 → 操作 |
 | `detail_tpl` | `template/detail/index.ts` | 详情页 | 页头 → 操作 → 描述字段 |
 | `skills_tpl` | `template/skills/index.ts` | skills 规范列表 | 页头 → 手风琴 → Markdown 编辑模块 |
+| `taskflows_tpl` | `template/taskflows/index.ts` | taskflows 任务流编辑 | 页头 → 画布（节点 + 连线）→ 节点配置（插件/方法/AI 一排 + 参数说明单独一行） |
 
 ---
 
@@ -159,6 +161,30 @@
 
 条目头部显示名称与简介，展开后内容区为 `tpl_markdown_editor`（编辑 / 预览标签 +
 textarea + 预览区）。无条目时渲染 `tpl_page_empty`。
+
+### `taskflows_tpl`
+
+```ts
+{
+  ...PageBase,
+  name?, description?, selectedStep?,
+  pluginOptions?: string[],
+  methodOptions?: string[],
+  steps?: Array<{
+    key?, plugin?, method?, useAI?: boolean,
+    params?, html?, position?: { x, y }, disabled?, readOnly?, rows?
+  }>;
+  edges?: Array<{ source, target, label? }>;
+  addStepAction?: PageAction | false;
+  saveAction?: PageAction | false;
+  runAction?: PageAction | false;
+}
+```
+
+页头右侧默认输出「添加步骤」「保存」「运行」；主体第一块为流程画布（节点 + SVG 连线层），
+下方为节点配置面板：插件（可输入搜索）、方法选择、是否调用 AI 排成一排，
+输入输出参数说明（Markdown）单独一行。点击画布节点切换选中步骤并编辑对应字段。
+`edges` 缺省按步骤顺序串联；无步骤时渲染 `tpl_page_empty`。
 
 ### `app_tpl`
 

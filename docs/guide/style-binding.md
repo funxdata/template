@@ -64,6 +64,7 @@
 | `template/docs/index.ts` | 模板文档页 | 页头、说明区块、设置列表样式的文档条目 |
 | `template/chat/index.ts` | `chat_ui` | 侧栏 + 消息区 + 输入区（沿用原 chat 组件） |
 | `template/skills/index.ts` | skills 规范列表 | 页头 + 手风琴 + Markdown 编辑模块 |
+| `template/taskflows/index.ts` | taskflows 任务流编辑 | 页头（添加步骤/保存/运行）+ 画布（节点/连线）+ 节点配置（插件/方法/AI 一排 + 参数说明单独一行） |
 
 ### 组件清单
 

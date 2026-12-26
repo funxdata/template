@@ -5,6 +5,7 @@
 /** 插件 / 软件卡片：已安装高亮边框、更多操作菜单与版本提示。默认 `lg` 大号尺寸。 */
 export const tpl_plugin_card = `
 <% var cardSizeCls = function(size){ return size === 'sm' ? ' tpl-card--compact' : (size === 'lg' ? ' tpl-card--lg' : ''); }; %>
+<% var coverText = function(name){ var t = String(name == null ? '' : name).trim(); if (!t) return ''; var c = Array.from(t); var p = c[0].codePointAt(0) || 0; return (p >= 0x3400 && p <= 0x9fff) ? c[0] : c.slice(0, 3).join(''); }; %>
 <% var defaultSize = it.size || 'lg'; %>
 <% it.lists.forEach(function(row){ %>
   <% var size = row.size || defaultSize; %>
@@ -32,7 +33,7 @@ export const tpl_plugin_card = `
       <% if (row.cover) { %>
         <img src="<%= row.cover %>" alt="<%= row.name %>">
       <% } else { %>
-        <i class="vg-icon icon-folder-off tpl-card-placeholder"></i>
+        <span class="tpl-card-placeholder" aria-hidden="true"><%= coverText(row.name) %></span>
       <% } %>
     </div>
 

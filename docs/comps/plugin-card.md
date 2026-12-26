@@ -23,6 +23,14 @@
 }
 ```
 
+## 封面
+
+`row.cover` 有值时渲染封面图片；没有封面图时，用名称生成占位文字：
+
+- 中文名称：取第一个字（如「设计协作助手」→「设」）；
+- 英文名称：取前三个字符（如 `coreldraw` → `cor`）；
+- 占位文字使用 `.tpl-card-placeholder` 样式，放在 `.tpl-card-cover` 内居中显示。
+
 ## 尺寸
 
 `tpl_plugin_card` 默认使用 `lg` 大号尺寸，输出 `tpl-card--lg`：
